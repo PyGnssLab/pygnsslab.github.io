@@ -79,8 +79,9 @@
     <div>
       <dt>Moving receivers</dt>
       <dd>
-        <p>The track of a vehicle relative to a base station, smoothed over the whole drive, and its velocity from the Doppler shift. The result opens in Google Earth, QGIS or any GPS program.</p>
-        <pre tabindex="0"><code>pygnsslab relative rover.rnx base.rnx <span class="opt">--mode kinematic</span> <span class="opt">--smooth</span> <span class="opt">--velocity</span> <span class="opt">--out track.kml</span></code></pre>
+        <p>The track of a vehicle relative to a base station, smoothed over the whole drive, and its velocity from the Doppler shift. The result opens in Google Earth, QGIS or any GPS program. Two antennas on one vehicle or ship give its heading and pitch.</p>
+        <pre tabindex="0"><code>pygnsslab relative rover.rnx base.rnx <span class="opt">--mode kinematic</span> <span class="opt">--smooth</span> <span class="opt">--velocity</span> <span class="opt">--out track.kml</span>
+pygnsslab relative front.rnx rear.rnx <span class="opt">--moving-base</span> <span class="opt">--length 1.067</span> <span class="opt">--out heading.csv</span></code></pre>
       </dd>
     </div>
     <div>
