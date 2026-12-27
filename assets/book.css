@@ -1,0 +1,95 @@
+/* pages of the theory book; the colours come from style.css, or from here when printed */
+
+.shelf { display: grid; grid-template-columns: 17rem minmax(0, 46rem); gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-block: 1rem 5rem; }
+.contents { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; font-size: 0.95rem; line-height: 1.4; }
+.contents summary { color: var(--ink); font-weight: 640; cursor: pointer; padding-block: 0.3rem; }
+.contents ul { list-style: none; margin: 0; padding: 0; }
+.contents > details > ul > li { color: var(--quiet); margin-top: 1rem; }
+.contents ul ul { margin-top: 0.25rem; }
+.contents ul ul li { margin: 0; }
+.contents ul ul a { display: block; color: var(--text); text-decoration: none; padding: 0.22rem 0 0.22rem 0.7rem; border-left: 3px solid transparent; }
+.contents ul ul a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--signal); }
+.contents a[aria-current] { color: var(--ink); font-weight: 620; border-left-color: var(--signal); }
+
+.text { min-width: 0; }
+.text > * + * { margin-top: 1.1rem; }
+.text h1 { font-size: clamp(2rem, 1.4rem + 2.2vw, 2.9rem); font-stretch: 112%; line-height: 1.1; margin-bottom: 1.6rem; }
+.text h2 { font-size: 1.6rem; margin-top: 3.2rem; }
+.text h3 { font-size: 1.2rem; margin-top: 2.2rem; }
+.text h2 + *, .text h3 + * { margin-top: 0.8rem; }
+.text p, .text li { max-width: none; }
+.text ul, .text ol { padding-left: 1.4rem; margin-bottom: 0; }
+.text li + li { margin-top: 0.4rem; }
+.text strong { color: var(--ink); font-weight: 640; }
+.text blockquote { margin: 1.4rem 0 0; padding: 0.9rem 1.2rem; background: var(--sky); border-radius: 6px; }
+.text code { font-size: 0.86em; }
+.text pre { margin: 1.3rem 0 0; padding: 1rem 1.2rem; overflow-x: auto; border-radius: 6px; line-height: 1.55; }
+.text pre code { font-size: 0.86rem; }
+.text pre.example { background: var(--sky); color: var(--ink); }
+.text pre.plain { background: var(--sky); color: var(--ink); }
+.text pre.output { margin-top: 0; border-radius: 0 0 6px 6px; border: 2px solid var(--sky); border-top: 0; color: var(--text); }
+.text pre.example:has(+ pre.output) { border-radius: 6px 6px 0 0; }
+.hljs-keyword, .hljs-built_in, .hljs-literal { color: var(--key); }
+.hljs-string { color: var(--string); }
+.hljs-comment { color: var(--quiet); }
+.hljs-number { color: var(--number); }
+:root { --key: #1f5fae; --string: #2b7a4f; --number: #a8580a; }
+@media (prefers-color-scheme: dark) { :root { --key: #8ebcf2; --string: #8fd0a8; --number: #f0b765; } }
+
+.formula { display: block; overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; color: var(--ink); }
+.formula .katex-display { margin: 0.5rem 0; }
+.katex { font-size: 1.08em; }
+/* room for the number of the equation: a long one scrolls instead of running into it */
+.formula .katex-html:has(> .katex-tag) { min-width: max-content; padding-inline: 3.6rem; }
+@media (max-width: 40rem) { .formula .katex-html:has(> .katex-tag) { padding-inline: 0 3.4rem; text-align: left; } .formula .katex-display { text-align: left; } .formula .katex-display > .katex { text-align: left; } }
+.text figure { margin: 1.8rem 0 0; }
+.text figure img { display: block; max-width: 100%; height: auto; background: #fff; border-radius: 6px; padding: 0.6rem; margin-inline: auto; }
+.text figcaption { margin-top: 0.7rem; max-width: none; }
+.text .scroll { margin-top: 1.4rem; }
+.text table { min-width: 0; width: auto; font-size: 0.97rem; }
+.text th, .text td { white-space: normal; text-align: left; padding: 0.5rem 1.4rem 0.5rem 0; font-size: inherit; font-weight: 400; color: var(--text); }
+.text thead th { padding-block: 0 0.45rem; color: var(--ink); font-weight: 620; }
+.text td[style*="right"], .text th[style*="right"] { padding: 0.5rem 1.4rem 0.5rem 0; }
+
+.turn { display: flex; justify-content: space-between; gap: 2rem; margin-top: 4rem !important; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.turn a { font-weight: 600; max-width: 45%; }
+.turn a[rel="next"] { text-align: right; margin-left: auto; }
+.turn span { display: block; color: var(--quiet); font-weight: 400; font-size: 0.95rem; }
+
+@media (max-width: 64rem) {
+  .shelf { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .contents { position: static; max-height: none; background: var(--sky); border-radius: 6px; padding: 0.7rem 1.1rem 0.9rem; }
+  .contents ul ul a { padding-block: 0.4rem; }
+}
+
+/* one page with everything, for paper */
+@media print {
+  .print .text pre, .print .text figure, .print .text table, .print .formula { break-inside: avoid; }
+}
+@font-face { font-family: ArchivoPrint; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+.print { --paper: #fff; --sky: #eef4fa; --ink: #0f3356; --text: #22303d; --quiet: #4d647b; --line: #c9d8e5; --signal: #ee9013;
+  margin: 0; background: #fff; color: var(--text); font: 400 10.5pt/1.5 ArchivoPrint, Arial, sans-serif; color-scheme: light; }
+.print .text > section > * + * { margin-top: 0.8rem; }
+.print .chapter { break-before: page; }
+.print h1, .print h2, .print h3 { color: var(--ink); break-after: avoid; line-height: 1.2; }
+.print .text h1 { font-size: 22pt; margin: 0 0 14pt; }
+.print .text h2 { font-size: 14.5pt; margin-top: 20pt !important; }
+.print .text h3 { font-size: 11.5pt; margin-top: 14pt !important; }
+.print p { margin: 0; orphans: 3; widows: 3; }
+.print a { color: #1f5fae; text-decoration: none; }
+.print code, .print pre { font-family: "DejaVu Sans Mono", monospace; }
+.print .text pre { padding: 7pt 9pt; white-space: pre-wrap; margin-top: 8pt; }
+.print .text pre code { font-size: 8pt; }
+.print .text pre.output { margin-top: 0 !important; }
+.print table { border-collapse: collapse; font-size: 9pt; }
+.print th, .print td { border-bottom: 1px solid var(--line); vertical-align: top; }
+.print thead th { border-bottom: 1.5px solid var(--ink); }
+.print figcaption { color: var(--quiet); font-size: 9pt; }
+.print figure img { padding: 0; }
+.print .scroll, .print .formula { overflow: visible; }
+.print .katex { font-size: 1.05em; }
+.print .formula .katex-html:has(> .katex-tag) { min-width: 0; padding-inline: 0; }
+.print .cover { height: 235mm; display: flex; flex-direction: column; justify-content: center; }
+.print .cover h1 { font-size: 40pt; font-stretch: 112%; line-height: 1.05; max-width: 12ch; margin: 0; }
+.print .cover p { font-size: 15pt; max-width: 34ch; margin-top: 18pt; }
+.print .cover .by { font-size: 10pt; color: var(--quiet); margin-top: 60pt; }
