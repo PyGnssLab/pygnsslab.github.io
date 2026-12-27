@@ -72,7 +72,7 @@
     <div>
       <dt>Positions</dt>
       <dd>
-        <p>Precise point positioning with ambiguity resolution, baselines between two receivers, network RTK and single point positioning. Static or moving, with GPS, Galileo, GLONASS and BeiDou. Simple receivers with one frequency work too.</p>
+        <p>Precise point positioning with ambiguity resolution, baselines between two receivers, network RTK and single point positioning. Static or moving, with GPS, Galileo, GLONASS and BeiDou. Simple receivers with one frequency work too, with a base station up to about 10&nbsp;km away at the level of millimetres to a centimetre.</p>
         <pre tabindex="0"><code>pygnsslab ppp WTZR <span class="opt">--date 2024-04-09</span> <span class="opt">--systems GE</span> <span class="opt">--ar</span> <span class="opt">--compare</span></code></pre>
       </dd>
     </div>
@@ -158,11 +158,12 @@
       <tr><th scope="row">Baseline, receiver treated as moving <span>24 hours, all epochs fixed, 1.6&nbsp;m between the antennas</span></th><td data-axis="East">1.3 mm</td><td data-axis="North">1.8 mm</td><td data-axis="Up">3.3 mm</td></tr>
       <tr><th scope="row">Baseline, receiver treated as moving <span>24 hours, the 99.7% of the epochs that are fixed, 9.6&nbsp;km</span></th><td data-axis="East">5.0 mm</td><td data-axis="North">5.7 mm</td><td data-axis="Up">14.5 mm</td></tr>
       <tr><th scope="row">Network of six stations <span>30 baselines of four hours, up to 103&nbsp;km, adjusted, against the EPN coordinates</span></th><td data-axis="East">0.9 mm</td><td data-axis="North">0.6 mm</td><td data-axis="Up">3.9 mm</td></tr>
-      <tr><th scope="row">One frequency only <span>daily position without a base station, eight stations on two days</span></th><td data-axis="East">24 mm</td><td data-axis="North">25 mm</td><td data-axis="Up">61 mm</td></tr>
+      <tr><th scope="row">Baseline with one frequency <span>static, two hours, 3 to 10&nbsp;km, 56 sessions</span></th><td data-axis="East">3.8 mm</td><td data-axis="North">4.6 mm</td><td data-axis="Up">10.5 mm</td></tr>
+      <tr><th scope="row">One frequency, no base station <span>daily position, eight stations on two days</span></th><td data-axis="East">24 mm</td><td data-axis="North">25 mm</td><td data-axis="Up">61 mm</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="limits">What it does not do well yet: in cities, precise point positioning resolves only a part of the epochs. With one frequency it stays at the level of centimetres. Live data streams are not supported.</p>
+  <p class="limits">What it does not do well yet: in cities, precise point positioning resolves only a part of the epochs. With one frequency it stays at the level of centimetres, and baselines beyond some 15&nbsp;km are not reliable. Live data streams are not supported.</p>
   <p><a href="https://github.com/PyGnssLab/pygnsslab#validation">All validation results</a></p>
 </section>
 
