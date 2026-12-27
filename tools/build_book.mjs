@@ -46,6 +46,15 @@ md.inline.ruler.before("escape", "math", (state, silent) => {
   state.pos = j + 1;
   return true;
 });
+// <a id="key"></a>: the address of an entry of the bibliography, the only HTML that the chapters contain
+md.inline.ruler.before("escape", "anchor", (state, silent) => {
+  const m = state.src.slice(state.pos).match(/^<a id="([a-z0-9-]+)"><\/a>/);
+  if (!m) return false;
+  if (!silent) state.push("anchor", "", 0).content = m[1];
+  state.pos += m[0].length;
+  return true;
+});
+md.renderer.rules.anchor = (t, i) => `<a id="${printing ? current.replace(".md", "") + "-" : ""}${t[i].content}"></a>`;
 md.renderer.rules.math = (t, i) => math(t[i].content, false);
 md.renderer.rules.display = (t, i) => `<span class="formula" tabindex="0">${math(t[i].content, true)}</span>`;
 md.renderer.rules.fence = (t, i) => {
@@ -56,6 +65,15 @@ md.renderer.rules.fence = (t, i) => {
 };
 const plain = (s) => s.replace(/<[^>]+>/g, "").trim();
 const slug = (s) => plain(s).toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, "").trim().replace(/\s+/g, "-");
+// addresses inside a chapter: headings and entries of the bibliography
+const addresses = {};
+function known(file, address) {
+  if (!addresses[file]) {
+    const text = fs.readFileSync(path.join(source, file), "utf8").replace(/^```[\s\S]*?^```/gm, "");
+    addresses[file] = new Set([...[...text.matchAll(/^#+ (.*)$/gm)].map((m) => slug(m[1].replace(/\$[^$]*\$/g, ""))), ...[...text.matchAll(/<a id="([^"]+)">/g)].map((m) => m[1])]);
+  }
+  return addresses[file].has(decodeURIComponent(address));
+}
 md.renderer.rules.heading_open = (t, i) => `<${t[i].tag} id="${printing ? current.replace(".md", "") + "-" : ""}${slug(t[i + 1].content.replace(/\$[^$]*\$/g, ""))}">`;
 md.renderer.rules.table_open = () => `<div class="scroll" tabindex="0"><table>\n`;
 md.renderer.rules.table_close = () => `</table></div>\n`;
@@ -65,6 +83,7 @@ md.renderer.rules.link_open = (t, i, o, e, s) => {
   const m = href.match(/^([\w-]+)\.md(#.*)?$/);
   if (m) {
     if (!fs.existsSync(path.join(source, m[1] + ".md"))) { problems++; console.error(`${current}: link to missing ${href}`); }
+    else if (m[2] && !known(m[1] + ".md", m[2].slice(1))) { problems++; console.error(`${current}: link to missing ${href}`); }
     if (printing) href = m[2] ? `#${m[1]}-${m[2].slice(1)}` : `#${m[1] === "README" ? "contents" : m[1]}`;
     else href = (m[1] === "README" ? "./" : m[1] + ".html") + (m[2] || "");
     t[i].attrSet("href", href);
