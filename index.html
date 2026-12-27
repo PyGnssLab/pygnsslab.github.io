@@ -84,10 +84,10 @@
       </dd>
     </div>
     <div>
-      <dt>Networks and frames</dt>
+      <dt>Networks, frames and maps</dt>
       <dd>
-        <p>Adjusts a network of baselines, finds the wrong ones and gives realistic error ellipses. Transforms coordinates between ITRF and ETRF and to another epoch.</p>
-        <pre tabindex="0"><code>pygnsslab transform X Y Z <span class="opt">--from IGS20</span> <span class="opt">--to ETRF2000</span> <span class="opt">--epoch 2024-04-09</span></code></pre>
+        <p>Adjusts a network of baselines, finds the wrong ones and gives realistic error ellipses. Transforms coordinates between ITRF and ETRF and to another epoch, and gives map coordinates in UTM or 3-degree zones and heights above sea level with a geoid model.</p>
+        <pre tabindex="0"><code>pygnsslab transform X Y Z <span class="opt">--from IGS20</span> <span class="opt">--to ETRF2000</span> <span class="opt">--epoch 2024-04-09</span> <span class="opt">--map utm</span> <span class="opt">--geoid</span></code></pre>
       </dd>
     </div>
     <div>
