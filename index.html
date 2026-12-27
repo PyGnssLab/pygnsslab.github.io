@@ -111,6 +111,13 @@
         <pre tabindex="0"><code>pygnsslab download obs 2024-04-09 <span class="opt">--station WTZR</span></code></pre>
       </dd>
     </div>
+    <div>
+      <dt>Your own methods</dt>
+      <dd>
+        <p>A geoid model, a map projection, a file format, a correction or a whole method of your own takes the place of a built-in one, from a plugin file and without changing the software. <a href="https://github.com/PyGnssLab/pygnsslab/blob/main/docs/extending.md">How to connect it</a></p>
+        <pre tabindex="0"><code>pygnsslab ppp WTZR <span class="opt">--date 2024-04-09</span> <span class="opt">--plugin mine.py</span> <span class="opt">--geoid mygeoid</span></code></pre>
+      </dd>
+    </div>
   </dl>
 </section>
 
