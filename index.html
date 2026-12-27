@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyGNSSLab: precise satellite positioning in Python</title>
+<meta name="description" content="Open-source Python library for precise GNSS positioning, the atmosphere and ground motion. It downloads the data, computes the position and compares it with a reference.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1d30" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="PyGNSSLab">
+<meta property="og:description" content="Precise satellite positioning in Python, open source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pygnsslab.github.io/">
+<meta property="og:image" content="https://pygnsslab.github.io/assets/img/share.png">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/data.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="brand" href="/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/img/logo-dark.svg">
+      <img src="assets/img/logo.svg" alt="PyGNSSLab" width="232" height="42">
+    </picture>
+  </a>
+  <nav aria-label="Main">
+    <a href="https://github.com/PyGnssLab/pygnsslab/blob/main/docs/guide.md">User guide</a>
+    <a href="https://github.com/PyGnssLab/pygnsslab">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero wrap">
+  <div class="lead">
+    <h1>From satellite signals to millimetres, in Python</h1>
+    <p class="sub">PyGNSSLab downloads the data, computes the position and compares it with a reference. One open-source library for precise positioning, the atmosphere and the motion of the ground.</p>
+    <div class="install">
+      <code id="install">pip install "pygnsslab[all] @ git+https://github.com/PyGnssLab/pygnsslab.git"</code>
+      <button type="button" class="copy" data-copy="install">Copy</button>
+    </div>
+    <p class="actions">
+      <a class="button" href="https://github.com/PyGnssLab/pygnsslab/blob/main/docs/guide.md">Read the user guide</a>
+      <a href="https://github.com/PyGnssLab/pygnsslab">See the code on GitHub</a>
+    </p>
+  </div>
+
+  <figure class="sky">
+    <svg id="dial" viewBox="0 0 480 480" role="img" aria-label="Sky above Wettzell with the paths of the GPS and Galileo satellites"></svg>
+    <p id="reading" class="reading">Two hours after a cold start the position is 5 mm from the reference.</p>
+    <div class="curve">
+      <div id="curve" role="img" aria-label="Position error during two hours, falling from half a metre to five millimetres"></div>
+      <input id="time" type="range" min="0" max="120" step="0.5" value="120" aria-label="Minutes since the start" disabled>
+    </div>
+    <figcaption>
+      <button type="button" id="play" class="play" hidden>Play</button>
+      <span>A real solution: the sky above Wettzell, Germany, on 9 April 2024, and the error of the position computed from it. G: GPS, E: Galileo satellites. Drag along the curve to move through the two hours.</span>
+    </figcaption>
+    <noscript><p>The animation needs JavaScript. The error falls from 53 cm to 5 cm in 14 minutes, when the integer ambiguities are resolved, and to 5 mm after two hours.</p></noscript>
+  </figure>
+</section>
+
+<section class="wrap" aria-labelledby="does">
+  <h2 id="does">What it does</h2>
+  <dl class="ledger">
+    <div>
+      <dt>Positions</dt>
+      <dd>
+        <p>Precise point positioning with ambiguity resolution, baselines between two receivers, network RTK and single point positioning. Static or moving, with GPS, Galileo, GLONASS and BeiDou.</p>
+        <pre tabindex="0"><code>pygnsslab ppp WTZR <span class="opt">--date 2024-04-09</span> <span class="opt">--systems GE</span> <span class="opt">--ar</span> <span class="opt">--compare</span></code></pre>
+      </dd>
+    </div>
+    <div>
+      <dt>Atmosphere</dt>
+      <dd>
+        <p>Water vapour above a station from the delay of the signals. Electron content of the ionosphere and how disturbed it is.</p>
+        <pre tabindex="0"><code>pygnsslab pwv POTS <span class="opt">--date 2026-10-13</span> <span class="opt">--plot vapour.png</span></code></pre>
+      </dd>
+    </div>
+    <div>
+      <dt>Ground motion</dt>
+      <dd>
+        <p>Years of daily positions, and from them the velocity of a station, its seasonal motion and the steps of earthquakes.</p>
+        <pre tabindex="0"><code>pygnsslab series MATE <span class="opt">--start 2022-12-15</span> <span class="opt">--end 2026-11-15</span> <span class="opt">--dir series</span></code></pre>
+      </dd>
+    </div>
+    <div>
+      <dt>Data</dt>
+      <dd>
+        <p>Finds and downloads observations, orbits, clocks and models from public archives. Reads and checks RINEX, SP3, ANTEX, SINEX, IONEX and more. The core needs only NumPy.</p>
+        <pre tabindex="0"><code>pygnsslab download obs 2024-04-09 <span class="opt">--station WTZR</span></code></pre>
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<section class="results" aria-labelledby="results">
+  <div class="wrap">
+    <h2 id="results">Computed with PyGNSSLab</h2>
+
+    <figure class="quake">
+      <h3>An earthquake moved Port Vila by 76 mm</h3>
+      <div id="track" role="img" aria-label="Map view of the motion of the station Port Vila from January 2023 to November 2026: a steady drift to the west, with a jump in December 2024"></div>
+      <figcaption>The GNSS station of Port Vila, Vanuatu, seen from above: one dot for every month with data, north is up. The plate carries it 59 mm to the west every year. On 17 December 2024 it jumped 44 mm west, 25 mm south and 57 mm down.</figcaption>
+    </figure>
+
+    <div class="pair">
+      <figure>
+        <h3>A car in Warsaw, second by second</h3>
+        <img src="assets/img/car-drive.webp" width="982" height="1154" loading="lazy" alt="Map of a 14 km car drive to the south of Warsaw. The route is orange where the ambiguities are not resolved and blue where they are, mostly within 2 km of the base station.">
+        <figcaption>Position of a car relative to a base station. Blue: ambiguities resolved, centimetre level. Far from the base and between buildings most of the route stays orange. Within 2 km, 87% of the epochs are resolved. Map tiles © OpenStreetMap contributors.</figcaption>
+      </figure>
+      <figure>
+        <h3>The ionosphere breaks up after sunset</h3>
+        <div id="roti" role="img" aria-label="Disturbance of the ionosphere above Libreville during one day: quiet until 19 hours, then a sharp peak for two hours"></div>
+        <figcaption>How fast the electron content above Libreville, Gabon, changed on 13 October 2026, in TEC units per minute. Most of the day is quiet. Between 19 and 21 h UTC irregularities form close to the magnetic equator, and precise positioning becomes difficult.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="accuracy">
+  <h2 id="accuracy">How accurate is it?</h2>
+  <p class="intro">Differences to reference solutions. The scripts, the data and the limits of every test are in the repository.</p>
+  <div class="scroll" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">Test</th><th scope="col">East</th><th scope="col">North</th><th scope="col">Up</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Daily position of a fixed station <span>scatter against the CODE analysis centre, 12 stations, one day a month over four years</span></th><td data-axis="East">1.1 mm</td><td data-axis="North">1.2 mm</td><td data-axis="Up">3.8 mm</td></tr>
+      <tr><th scope="row">Velocity of a station <span>against velocities from the CODE coordinates, same stations</span></th><td data-axis="East">0.14 mm/yr</td><td data-axis="North">0.23 mm/yr</td><td data-axis="Up">0.51 mm/yr</td></tr>
+      <tr><th scope="row">Baseline, receiver treated as moving <span>24 hours, all epochs fixed, 1.6&nbsp;m between the antennas</span></th><td data-axis="East">1.3 mm</td><td data-axis="North">1.8 mm</td><td data-axis="Up">3.3 mm</td></tr>
+      <tr><th scope="row">Baseline, receiver treated as moving <span>24 hours, the 99.7% of the epochs that are fixed, 9.6&nbsp;km</span></th><td data-axis="East">5.0 mm</td><td data-axis="North">5.7 mm</td><td data-axis="Up">14.5 mm</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="limits">What it does not do well yet: in cities, precise point positioning resolves only a part of the epochs. Single-frequency receivers and live data streams are not supported.</p>
+  <p><a href="https://github.com/PyGnssLab/pygnsslab#validation">All validation results</a></p>
+</section>
+
+<section class="wrap code" aria-labelledby="python">
+  <div>
+    <h2 id="python">The same in Python</h2>
+    <p>Everything the command line does is a function. The solution holds the position of every epoch, its uncertainty, the residuals and what was used to compute it.</p>
+    <p>The formats, models and filters are separate modules, so you can take one part, read it and change it.</p>
+  </div>
+  <div class="listing">
+<pre tabindex="0"><code>from pygnsslab import pipeline
+
+sol = pipeline.ppp_auto("WTZR", "2024-04-09", systems="GE",
+                        ac="COD", ambiguity_resolution=True)
+ref = pipeline.reference_position("WTZR", "2024-04-09")
+print(sol.summary(ref))</code></pre>
+<pre tabindex="0" class="out"><code>PPP-STATIC solution: 2880 of 2880 epochs solved
+  position  X   4075580.2399  Y    931854.1260  Z   4801568.3237 m
+            lat 49.144201141 deg  lon 12.878915110 deg  h 666.0182 m
+  formal sigma  0.0006 0.0002 0.0007 m
+  satellites per epoch: mean 17.0, min 13
+  ambiguity resolution: 2852 epochs fixed (99.0 %), final position fixed
+  difference to reference: E      0.3  N      1.2  U     -0.4 mm  (3D 1.3 mm)
+  epoch-wise RMS vs reference: E 0.007  N 0.011  U 0.023 m</code></pre>
+  </div>
+</section>
+
+<section class="wrap start" aria-labelledby="start">
+  <h2 id="start">Where to go next</h2>
+  <ul>
+    <li><a href="https://github.com/PyGnssLab/pygnsslab/blob/main/docs/guide.md">User guide</a><span>every part with examples you can run</span></li>
+    <li><a href="https://github.com/PyGnssLab/pygnsslab/releases">Releases</a><span>what changed, and a fixed version to install</span></li>
+    <li><a href="https://github.com/PyGnssLab/pygnsslab/tree/main/studies">Validation studies</a><span>scripts, data and results</span></li>
+    <li><a href="https://github.com/PyGnssLab/pygnsslab/issues">Ask or report a problem</a><span>questions and ideas are welcome</span></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>PyGNSSLab is open source under the <a href="https://github.com/PyGnssLab/pygnsslab/blob/main/LICENSE">MIT License</a>.</p>
+</footer>
+</body>
+</html>
