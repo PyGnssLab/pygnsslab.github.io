@@ -243,7 +243,7 @@ xs, dts, vs = prod.<span class="hljs-property">ephemeris</span>.<span class="hlj
 relativity = -<span class="hljs-number">2</span> * np.<span class="hljs-title function_ invoke__">sum</span>(xs * (vs + np.<span class="hljs-title function_ invoke__">cross</span>([<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">7.2921151467e-5</span>], xs)), axis=<span class="hljs-number">1</span>) / C
 xp, yp, ut1, _ = prod.<span class="hljs-property">erp</span>.<span class="hljs-title function_ invoke__">at</span>(t)
 sun, moon = sun_moon_ecef(t, ut1)
-tide = tides.<span class="hljs-title function_ invoke__">solid_earth_tide</span>(known, sun, moon, <span class="hljs-built_in">float</span>(gtime.<span class="hljs-title function_ invoke__">gmst</span>(t, ut1))) + tides.<span class="hljs-title function_ invoke__">pole_tide</span>(known, t, xp, yp)      <span class="hljs-comment"># step 8</span>
+tide = tides.<span class="hljs-title function_ invoke__">solid_earth_tide</span>(known, sun, moon, <span class="hljs-built_in">float</span>(gtime.<span class="hljs-title function_ invoke__">gmst</span>(t, ut1)), t=t) + tides.<span class="hljs-title function_ invoke__">pole_tide</span>(known, t, xp, yp)      <span class="hljs-comment"># step 8</span>
 xr = known + tide                                                             <span class="hljs-comment"># the antenna of ZIMM stands on the marker: step 9 is zero</span>
 xe = satmod.<span class="hljs-title function_ invoke__">sagnac_rotate</span>(xs, np.<span class="hljs-property">linalg</span>.<span class="hljs-title function_ invoke__">norm</span>(xs - xr, axis=<span class="hljs-number">1</span>) / C)            <span class="hljs-comment"># step 10</span>
 rho = np.<span class="hljs-property">linalg</span>.<span class="hljs-title function_ invoke__">norm</span>(xe - xr, axis=<span class="hljs-number">1</span>)
@@ -270,14 +270,14 @@ trop = model_delay(vmf3, t, lat, lon, h, el, az)                              <s
 </code></pre>
 <pre class="output" tabindex="0"><code>sat  elev  sat clock  relativ. code bias  Earth rot. Shapiro sat ant  rcv ant    tide  wind-up  hydrost.   wet
 G05    50      50501      2.11     -0.76       12.56   0.014  -0.743   -0.050   0.023   -0.003      2.71   0.14
-G07    55      30895     -5.79     -0.12      -11.32   0.014  -0.760   -0.052   0.050   -0.009      2.53   0.13
-G09    22     -46062      1.10      0.22      -23.05   0.016  -1.366   -0.028   0.030   -0.012      5.46   0.28
-G11    19     189198     -0.45     -0.43       15.53   0.016  -1.912   -0.016  -0.054    0.016      6.34   0.32
-G13    36    -192215     -0.49     -0.32       18.80   0.015  -1.263   -0.040   0.000    0.001      3.53   0.18
+G07    55      30895     -5.79     -0.12      -11.32   0.014  -0.760   -0.052   0.051   -0.009      2.53   0.13
+G09    22     -46062      1.10      0.22      -23.05   0.016  -1.366   -0.028   0.031   -0.012      5.46   0.28
+G11    19     189198     -0.45     -0.43       15.53   0.016  -1.912   -0.016  -0.055    0.016      6.34   0.32
+G13    36    -192215     -0.49     -0.32       18.80   0.015  -1.263   -0.040   0.001    0.001      3.53   0.18
 G14    26    -111387      0.65     -0.36      -10.75   0.016  -1.889   -0.030  -0.028   -0.021      4.71   0.24
 G20    66    -114187     -2.44      1.65        7.31   0.013  -1.252   -0.052  -0.002   -0.005      2.26   0.11
-G22    10       -997      6.69      0.71       -6.28   0.017  -0.910   -0.001  -0.049   -0.029     11.28   0.58
-G30    83     122312     -1.64      0.49       -1.41   0.013  -1.463   -0.049   0.017   -0.009      2.08   0.11
+G22    10       -997      6.69      0.71       -6.28   0.017  -0.910   -0.001  -0.050   -0.029     11.28   0.58
+G30    83     122312     -1.64      0.49       -1.41   0.013  -1.463   -0.049   0.018   -0.009      2.08   0.11
 </code></pre>
 <p>All numbers are metres that are added to the distance (the code bias is subtracted from the observation). Two columns are parts of others: the relativistic term is already contained in the satellite clock, and the rotation of the Earth in the distance. The elevation is in degrees. Read the table slowly:</p>
 <ul>
@@ -310,8 +310,8 @@ full = run()
     s = run(**{option: <span class="hljs-literal">False</span>})
     <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;without <span class="hljs-subst">{name:18s}</span> position changes by E N U <span class="hljs-subst">{np.<span class="hljs-built_in">round</span>(<span class="hljs-number">1e3</span> * (s.enu(known)[-<span class="hljs-number">1</span>] - full.enu(known)[-<span class="hljs-number">1</span>]))}</span> mm&quot;</span>)
 </code></pre>
-<pre class="output" tabindex="0"><code>complete model minus known coordinates, E N U [mm]: [-6. -1. 10.]
-without solid Earth tide   position changes by E N U [-19. -64. -40.] mm
+<pre class="output" tabindex="0"><code>complete model minus known coordinates, E N U [mm]: [-6.  0. 10.]
+without solid Earth tide   position changes by E N U [-19. -65. -41.] mm
 without pole tide          position changes by E N U [-0. -0.  3.] mm
 without phase wind-up      position changes by E N U [ 17. -10.  -7.] mm
 without satellite antenna  position changes by E N U [-59. -22.  90.] mm
@@ -595,10 +595,10 @@ sigma of an ambiguity: [0.062 0.065 0.063 0.063 0.065 0.062 0.065 0.064] m;  of 
     e = np.<span class="hljs-title function_ invoke__">array</span>([session(first, minutes) <span class="hljs-keyword">for</span> first <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-number">360</span>, <span class="hljs-number">2</span> * minutes)])
     <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{minutes:4d}</span> minutes: <span class="hljs-subst">{<span class="hljs-built_in">len</span>(e):2d}</span> sessions, RMS E N U [mm]&quot;</span>, np.<span class="hljs-title function_ invoke__">round</span>(np.<span class="hljs-title function_ invoke__">sqrt</span>(np.<span class="hljs-title function_ invoke__">mean</span>(e**<span class="hljs-number">2</span>, axis=<span class="hljs-number">0</span>)), <span class="hljs-number">1</span>))
 </code></pre>
-<pre class="output" tabindex="0"><code>  15 minutes: 12 sessions, RMS E N U [mm] [43.1 19.9 72.7]
-  30 minutes:  6 sessions, RMS E N U [mm] [20.4 11.9 31.2]
-  60 minutes:  3 sessions, RMS E N U [mm] [17.   3.8  9.7]
- 180 minutes:  1 sessions, RMS E N U [mm] [5.9 0.5 8.9]
+<pre class="output" tabindex="0"><code>  15 minutes: 12 sessions, RMS E N U [mm] [43.4 20.6 73. ]
+  30 minutes:  6 sessions, RMS E N U [mm] [20.7 12.  31.8]
+  60 minutes:  3 sessions, RMS E N U [mm] [16.1  3.  10.4]
+ 180 minutes:  1 sessions, RMS E N U [mm] [5.6 0.5 9.6]
 </code></pre>
 <p>The errors fall roughly as in the simulation and are larger than the formal ones, and east is the worst horizontal component. With a handful of sessions of one night such numbers are uncertain. The numbers of section 15.11 come from hundreds of sessions.</p>
 <p>Now we pretend that the receiver moves: a new position at every epoch. The <em>forward filter</em> is what a receiver in real time could do. The <em>smoother</em> runs backwards afterwards (<a href="appendix-e-bibliography.html#rauch-1965">Rauch et al., 1965</a>; <a href="05-kalman-filter.html">chapter 5</a>).</p>
@@ -608,7 +608,7 @@ sigma of an ambiguity: [0.062 0.065 0.063 0.063 0.065 0.062 0.065 0.064] m;  of 
     <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{name:15s}</span> RMS E N U, all epochs: <span class="hljs-subst">{np.<span class="hljs-built_in">round</span>(<span class="hljs-number">1e3</span> * first, <span class="hljs-number">0</span>)}</span> mm    without the first hour: <span class="hljs-subst">{np.<span class="hljs-built_in">round</span>(<span class="hljs-number">1e3</span> * rest, <span class="hljs-number">0</span>)}</span> mm&quot;</span>)
 </code></pre>
 <pre class="output" tabindex="0"><code>forward filter  RMS E N U, all epochs: [92. 33. 81.] mm    without the first hour: [24.  8. 10.] mm
-smoothed        RMS E N U, all epochs: [ 4.  6. 14.] mm    without the first hour: [2. 4. 9.] mm
+smoothed        RMS E N U, all epochs: [ 5.  6. 14.] mm    without the first hour: [ 3.  5. 10.] mm
 </code></pre>
 <p>The smoother removes the convergence. An ambiguity is one number for the whole arc. What the filter learns about it during three hours holds for the first minute as well, and the smoother carries it back. In the smoothed solution the first epochs are as good as the others. Whenever a result is not needed at once, smoothing is
 the right choice. In a static solution the smoother does not change the position, because the constant position after the last epoch already contains all observations. It only improves the epoch values of the wet delay and the clock.</p>
