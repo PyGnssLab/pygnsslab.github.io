@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B. Constants, frequencies and orders of magnitude - GNSS from the ground up</title>
+<meta name="description" content="GNSS from the ground up: an open textbook on the theory of satellite positioning.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1d30" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+<body class="book">
+<a class="skip" href="#text">Skip to content</a>
+<header class="top wrap">
+  <a class="brand" href="/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="../assets/img/logo-dark.svg">
+      <img src="../assets/img/logo.svg" alt="PyGNSSLab" width="232" height="42">
+    </picture>
+  </a>
+  <nav aria-label="Main">
+    <a href="./">Theory book</a>
+    <a href="https://github.com/PyGnssLab/pygnsslab">GitHub</a>
+  </nav>
+</header>
+<div class="shelf wrap">
+<nav class="contents" aria-label="Contents of the book"><details open><summary>Contents</summary><ul><li>Foundations<ul><li><a href="01-the-idea.html">1. Positioning with satellites: the idea</a></li><li><a href="02-time.html">2. Time</a></li><li><a href="03-coordinates.html">3. Coordinates and reference frames</a></li><li><a href="04-least-squares.html">4. Least squares</a></li><li><a href="05-kalman-filter.html">5. Filtering and smoothing</a></li></ul></li><li>Satellites and signals<ul><li><a href="06-signals.html">6. Signals and observations</a></li><li><a href="07-orbits.html">7. Where the satellites are</a></li><li><a href="08-observation-equations.html">8. Observation equations and combinations</a></li></ul></li><li>What disturbs the signal<ul><li><a href="09-troposphere.html">9. The troposphere</a></li><li><a href="10-ionosphere.html">10. The ionosphere</a></li><li><a href="11-antennas.html">11. Antennas, attitude, wind-up and multipath</a></li><li><a href="12-tides.html">12. The Earth is not rigid: tides and loading</a></li></ul></li><li>Positioning<ul><li><a href="13-single-point-positioning.html">13. Single point positioning and velocity</a></li><li><a href="14-data-quality.html">14. Cycle slips, clock jumps and outliers</a></li><li><a href="15-precise-point-positioning.html">15. Precise point positioning</a></li><li><a href="16-uncombined-ppp.html">16. Uncombined processing and one frequency</a></li><li><a href="17-integer-ambiguities.html">17. Integer ambiguities</a></li><li><a href="18-baselines.html">18. Baselines</a></li><li><a href="19-ppp-ar.html">19. Integer ambiguities in PPP</a></li><li><a href="20-glonass.html">20. GLONASS and other special cases</a></li><li><a href="21-network-rtk.html">21. Network RTK</a></li><li><a href="22-network-adjustment.html">22. Adjustment of networks</a></li></ul></li><li>What else the data tell<ul><li><a href="23-atmosphere-sounding.html">23. Water vapour and electron content</a></li><li><a href="24-time-series.html">24. Coordinates over the years</a></li></ul></li><li>Appendices<ul><li><a href="appendix-a-mathematics.html">A. Mathematical toolbox</a></li><li><a href="appendix-b-constants.html" aria-current="page">B. Constants, frequencies and orders of magnitude</a></li><li><a href="appendix-c-glossary.html">C. Glossary</a></li><li><a href="appendix-d-solutions.html">D. Solutions to the exercises</a></li><li><a href="appendix-e-bibliography.html">E. Bibliography</a></li></ul></li></ul></details></nav>
+<main id="text" class="text">
+<h1 id="b-constants-frequencies-and-orders-of-magnitude">B. Constants, frequencies and orders of magnitude</h1>
+<p>This appendix is for looking things up. The values are those that pygnsslab uses. All derived numbers were computed from them, not copied. The last section shows how to compute them yourself.</p>
+<p>Contents: <a href="#b1-physical-constants">B.1 physical constants</a>, <a href="#b2-constants-of-the-satellite-systems">B.2 constants of the systems</a>, <a href="#b3-ellipsoids">B.3 ellipsoids</a>, <a href="#b4-time">B.4 time</a>, <a href="#b5-carrier-frequencies-and-wavelengths">B.5 frequencies</a>, <a href="#b6-glonass-channels">B.6 GLONASS channels</a>, <a href="#b7-combinations-of-two-frequencies">B.7 combinations</a>,
+<a href="#b8-how-large-are-the-errors">B.8 sizes of the errors</a>, <a href="#b9-conversions">B.9 conversions</a>, <a href="#b10-what-accuracy-to-expect">B.10 accuracies</a>, <a href="#b11-computing-the-tables">B.11 computing the tables</a>.</p>
+<h2 id="b1-physical-constants">B.1 Physical constants</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>name</th>
+<th>symbol</th>
+<th style="text-align:right">value</th>
+<th>unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>speed of light in vacuum (exact)</td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></td>
+<td style="text-align:right">299 792 458</td>
+<td>m/s</td>
+</tr>
+<tr>
+<td>gravitational constant times mass of the Earth</td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">GM</span></span></span></span></td>
+<td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3.986004418</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">14</span></span></span></span></span></span></span></span></span></span></span></span></td>
+<td>m³/s²</td>
+</tr>
+<tr>
+<td>the same, Sun</td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8917em;vertical-align:-0.2083em;"></span><span class="mord mathnormal">G</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2583em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">⊙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1.32712440018</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">20</span></span></span></span></span></span></span></span></span></span></span></span></td>
+<td>m³/s²</td>
+</tr>
+<tr>
+<td>the same, Moon</td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">G</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">M</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4.902800066</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">12</span></span></span></span></span></span></span></span></span></span></span></span></td>
+<td>m³/s²</td>
+</tr>
+<tr>
+<td>rotation rate of the Earth</td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">7.2921151467</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span></td>
+<td>rad/s</td>
+</tr>
+<tr>
+<td>astronomical unit (exact)</td>
+<td>AU</td>
+<td style="text-align:right">149 597 870 700</td>
+<td>m</td>
+</tr>
+<tr>
+<td>constant of the relativistic clock term, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1767em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mord">2</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9267em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal" style="margin-right:0.109em;">GM</span></span></span><span style="top:-2.8867em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1133em;"><span></span></span></span></span></span><span class="mord">/</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> with the <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">GM</span></span></span></span> of GPS (B.2)</td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span></td>
+<td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">4.442807633</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">10</span></span></span></span></span></span></span></span></span></span></span></span></td>
+<td>s/√m</td>
+</tr>
+<tr>
+<td>TEC unit</td>
+<td>TECU</td>
+<td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">16</span></span></span></span></span></span></span></span></span></span></span></span></td>
+<td>electrons/m²</td>
+</tr>
+<tr>
+<td>constant of the ionospheric delay</td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span></td>
+<td style="text-align:right">40.3082</td>
+<td>m³/s²</td>
+</tr>
+<tr>
+<td>mean radius of the Earth, for the thin ionospheric layer</td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span></td>
+<td style="text-align:right">6 371 000</td>
+<td>m</td>
+</tr>
+</tbody>
+</table></div>
+<p>The speed of light and the astronomical unit are exact by definition. <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">GM</span></span></span></span> of the Earth, the Sun and the Moon are needed for orbits and tides (chapters <a href="07-orbits.html">7</a> and <a href="12-tides.html">12</a>). The constant <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span> belongs to the formula <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">TEC</span></span><span class="mord">/</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> of <a href="10-ionosphere.html">chapter 10</a>.</p>
+<h2 id="b2-constants-of-the-satellite-systems">B.2 Constants of the satellite systems</h2>
+<p>The broadcast orbit of a satellite must be computed with the constants of its interface document, even if better values are known. The orbit parameters were determined with these constants. Whoever replaces them changes the orbit.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>system</th>
+<th style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">GM</span></span></span></span> [m³/s²]</th>
+<th style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> [rad/s]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPS, QZSS, NavIC, SBAS</td>
+<td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3.986005</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">14</span></span></span></span></span></span></span></span></span></span></span></span></td>
+<td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">7.2921151467</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span></td>
+</tr>
+<tr>
+<td>Galileo</td>
+<td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3.986004418</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">14</span></span></span></span></span></span></span></span></span></span></span></span></td>
+<td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">7.2921151467</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span></td>
+</tr>
+<tr>
+<td>BeiDou</td>
+<td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3.986004418</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">14</span></span></span></span></span></span></span></span></span></span></span></span></td>
+<td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">7.292115</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span></td>
+</tr>
+<tr>
+<td>GLONASS</td>
+<td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3.9860044</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">14</span></span></span></span></span></span></span></span></span></span></span></span></td>
+<td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">7.292115</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>How large is the effect? The two values of <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">GM</span></span></span></span> for GPS and Galileo differ by <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1.5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">7</span></span></span></span></span></span></span></span></span></span></span></span> of the value. By Kepler's third law, at a given semi-major axis the mean motion changes by half of this, and the satellite would be displaced by 1 m along its orbit after an hour.</p>
+<p>The integration of GLONASS orbits also needs the figure of the Earth in the system PZ-90: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> = 6 378 136 m and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0962em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1.0826257</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span>.</p>
+<h2 id="b3-ellipsoids">B.3 Ellipsoids</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>ellipsoid</th>
+<th style="text-align:right">semi-major axis <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> [m]</th>
+<th style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span></th>
+<th style="text-align:right">semi-minor axis <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> [m]</th>
+<th style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WGS 84</td>
+<td style="text-align:right">6 378 137</td>
+<td style="text-align:right">298.257223563</td>
+<td style="text-align:right">6 356 752.3142</td>
+<td style="text-align:right">0.006694379990</td>
+</tr>
+<tr>
+<td>GRS 80</td>
+<td style="text-align:right">6 378 137</td>
+<td style="text-align:right">298.257222101</td>
+<td style="text-align:right">6 356 752.3141</td>
+<td style="text-align:right">0.006694380023</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two ellipsoids have the same semi-major axis. Their semi-minor axes differ by 0.1 mm, so in practice they are the same. For the formulas between ellipsoidal and Cartesian coordinates see <a href="03-coordinates.html">chapter 3</a>.</p>
+<h2 id="b4-time">B.4 Time</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>quantity</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one day, one week</td>
+<td>86 400 s, 604 800 s</td>
+</tr>
+<tr>
+<td>Julian year</td>
+<td>365.25 days</td>
+</tr>
+<tr>
+<td>beginning of GPS time</td>
+<td>6 January 1980, 00:00 UTC</td>
+</tr>
+<tr>
+<td>beginning of the week count of Galileo</td>
+<td>22 August 1999, 00:00 GPS time</td>
+</tr>
+<tr>
+<td>beginning of BeiDou time</td>
+<td>1 January 2006, 00:00 UTC</td>
+</tr>
+<tr>
+<td>TAI minus GPS time</td>
+<td>19 s</td>
+</tr>
+<tr>
+<td>GPS time minus BeiDou time</td>
+<td>14 s</td>
+</tr>
+<tr>
+<td>GPS time minus UTC, since 1 January 2017</td>
+<td>18 s</td>
+</tr>
+<tr>
+<td>GLONASS time</td>
+<td>UTC plus 3 hours</td>
+</tr>
+<tr>
+<td>Modified Julian Date of the beginning of GPS time</td>
+<td>44 244</td>
+</tr>
+</tbody>
+</table></div>
+<p>See <a href="02-time.html">chapter 2</a>.</p>
+<h2 id="b5-carrier-frequencies-and-wavelengths">B.5 Carrier frequencies and wavelengths</h2>
+<p>The <em>band digit</em> in parentheses is the one that observation files use. <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">L</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> is the size of the ionospheric delay relative to L1. The last two columns give the ionospheric delay for 1 TECU, in millimetres and in cycles of the carrier.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>signals (band digit)</th>
+<th style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span> [MHz]</th>
+<th style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span> / 10.23 MHz</th>
+<th style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span></span></span></span> [mm]</th>
+<th style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span></span></span></span> relative to L1</th>
+<th style="text-align:right">delay per TECU [mm]</th>
+<th style="text-align:right">[cycles]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NavIC S (9)</td>
+<td style="text-align:right">2 492.028</td>
+<td style="text-align:right">243.6</td>
+<td style="text-align:right">120.301</td>
+<td style="text-align:right">0.3997</td>
+<td style="text-align:right">64.9</td>
+<td style="text-align:right">0.540</td>
+</tr>
+<tr>
+<td>GLONASS G1a (4)</td>
+<td style="text-align:right">1 600.995</td>
+<td style="text-align:right">156.5</td>
+<td style="text-align:right">187.254</td>
+<td style="text-align:right">0.9683</td>
+<td style="text-align:right">157.3</td>
+<td style="text-align:right">0.840</td>
+</tr>
+<tr>
+<td>GPS L1 (1), QZSS L1 (1), Galileo E1 (1), BeiDou B1C (1), NavIC L1 (1), SBAS L1 (1)</td>
+<td style="text-align:right">1 575.420</td>
+<td style="text-align:right">154.0</td>
+<td style="text-align:right">190.294</td>
+<td style="text-align:right">1.0000</td>
+<td style="text-align:right">162.4</td>
+<td style="text-align:right">0.853</td>
+</tr>
+<tr>
+<td>BeiDou B1I (2)</td>
+<td style="text-align:right">1 561.098</td>
+<td style="text-align:right">152.6</td>
+<td style="text-align:right">192.039</td>
+<td style="text-align:right">1.0184</td>
+<td style="text-align:right">165.4</td>
+<td style="text-align:right">0.861</td>
+</tr>
+<tr>
+<td>QZSS L6 (6), Galileo E6 (6)</td>
+<td style="text-align:right">1 278.750</td>
+<td style="text-align:right">125.0</td>
+<td style="text-align:right">234.442</td>
+<td style="text-align:right">1.5178</td>
+<td style="text-align:right">246.5</td>
+<td style="text-align:right">1.051</td>
+</tr>
+<tr>
+<td>BeiDou B3I (6)</td>
+<td style="text-align:right">1 268.520</td>
+<td style="text-align:right">124.0</td>
+<td style="text-align:right">236.332</td>
+<td style="text-align:right">1.5424</td>
+<td style="text-align:right">250.5</td>
+<td style="text-align:right">1.060</td>
+</tr>
+<tr>
+<td>GLONASS G2a (6)</td>
+<td style="text-align:right">1 248.060</td>
+<td style="text-align:right">122.0</td>
+<td style="text-align:right">240.207</td>
+<td style="text-align:right">1.5934</td>
+<td style="text-align:right">258.8</td>
+<td style="text-align:right">1.077</td>
+</tr>
+<tr>
+<td>GPS L2 (2), QZSS L2 (2)</td>
+<td style="text-align:right">1 227.600</td>
+<td style="text-align:right">120.0</td>
+<td style="text-align:right">244.210</td>
+<td style="text-align:right">1.6469</td>
+<td style="text-align:right">267.5</td>
+<td style="text-align:right">1.095</td>
+</tr>
+<tr>
+<td>Galileo E5b (7), BeiDou B2I, B2b (7)</td>
+<td style="text-align:right">1 207.140</td>
+<td style="text-align:right">118.0</td>
+<td style="text-align:right">248.349</td>
+<td style="text-align:right">1.7032</td>
+<td style="text-align:right">276.6</td>
+<td style="text-align:right">1.114</td>
+</tr>
+<tr>
+<td>GLONASS G3 (3)</td>
+<td style="text-align:right">1 202.025</td>
+<td style="text-align:right">117.5</td>
+<td style="text-align:right">249.406</td>
+<td style="text-align:right">1.7178</td>
+<td style="text-align:right">279.0</td>
+<td style="text-align:right">1.119</td>
+</tr>
+<tr>
+<td>Galileo E5 (8), BeiDou B2 (8)</td>
+<td style="text-align:right">1 191.795</td>
+<td style="text-align:right">116.5</td>
+<td style="text-align:right">251.547</td>
+<td style="text-align:right">1.7474</td>
+<td style="text-align:right">283.8</td>
+<td style="text-align:right">1.128</td>
+</tr>
+<tr>
+<td>GPS L5 (5), QZSS L5 (5), Galileo E5a (5), BeiDou B2a (5), NavIC L5 (5), SBAS L5 (5)</td>
+<td style="text-align:right">1 176.450</td>
+<td style="text-align:right">115.0</td>
+<td style="text-align:right">254.828</td>
+<td style="text-align:right">1.7933</td>
+<td style="text-align:right">291.2</td>
+<td style="text-align:right">1.143</td>
+</tr>
+</tbody>
+</table></div>
+<p>All frequencies are multiples of a tenth of 10.23 MHz. GLONASS G1 and G2 depend on the satellite and are in the next section.</p>
+<p>Useful to remember: <strong>1 TECU delays L1 by 16 cm</strong>, less than one wavelength. The highest frequency has the smallest delay.</p>
+<h2 id="b6-glonass-channels">B.6 GLONASS channels</h2>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">1602</span><span class="mspace"> </span><span class="mord"><span class="mord mathrm">MHz</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">562.5</span><span class="mspace"> </span><span class="mord"><span class="mord mathrm">kHz</span></span></span></span></span> and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">1246</span><span class="mspace"> </span><span class="mord"><span class="mord mathrm">MHz</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">437.5</span><span class="mspace"> </span><span class="mord"><span class="mord mathrm">kHz</span></span></span></span></span> (<a href="20-glonass.html">chapter 20</a>):</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></th>
+<th style="text-align:right">G1 [MHz]</th>
+<th style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> [mm]</th>
+<th style="text-align:right">G2 [MHz]</th>
+<th style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> [mm]</th>
+<th style="text-align:right">wide lane [m]</th>
+<th style="text-align:right">narrow lane [mm]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">−7</td>
+<td style="text-align:right">1598.0625</td>
+<td style="text-align:right">187.597</td>
+<td style="text-align:right">1242.9375</td>
+<td style="text-align:right">241.197</td>
+<td style="text-align:right">0.8442</td>
+<td style="text-align:right">105.524</td>
+</tr>
+<tr>
+<td style="text-align:right">−6</td>
+<td style="text-align:right">1598.6250</td>
+<td style="text-align:right">187.531</td>
+<td style="text-align:right">1243.3750</td>
+<td style="text-align:right">241.112</td>
+<td style="text-align:right">0.8439</td>
+<td style="text-align:right">105.486</td>
+</tr>
+<tr>
+<td style="text-align:right">−5</td>
+<td style="text-align:right">1599.1875</td>
+<td style="text-align:right">187.465</td>
+<td style="text-align:right">1243.8125</td>
+<td style="text-align:right">241.027</td>
+<td style="text-align:right">0.8436</td>
+<td style="text-align:right">105.449</td>
+</tr>
+<tr>
+<td style="text-align:right">−4</td>
+<td style="text-align:right">1599.7500</td>
+<td style="text-align:right">187.400</td>
+<td style="text-align:right">1244.2500</td>
+<td style="text-align:right">240.942</td>
+<td style="text-align:right">0.8433</td>
+<td style="text-align:right">105.412</td>
+</tr>
+<tr>
+<td style="text-align:right">−3</td>
+<td style="text-align:right">1600.3125</td>
+<td style="text-align:right">187.334</td>
+<td style="text-align:right">1244.6875</td>
+<td style="text-align:right">240.858</td>
+<td style="text-align:right">0.8430</td>
+<td style="text-align:right">105.375</td>
+</tr>
+<tr>
+<td style="text-align:right">−2</td>
+<td style="text-align:right">1600.8750</td>
+<td style="text-align:right">187.268</td>
+<td style="text-align:right">1245.1250</td>
+<td style="text-align:right">240.773</td>
+<td style="text-align:right">0.8427</td>
+<td style="text-align:right">105.338</td>
+</tr>
+<tr>
+<td style="text-align:right">−1</td>
+<td style="text-align:right">1601.4375</td>
+<td style="text-align:right">187.202</td>
+<td style="text-align:right">1245.5625</td>
+<td style="text-align:right">240.688</td>
+<td style="text-align:right">0.8424</td>
+<td style="text-align:right">105.301</td>
+</tr>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1602.0000</td>
+<td style="text-align:right">187.136</td>
+<td style="text-align:right">1246.0000</td>
+<td style="text-align:right">240.604</td>
+<td style="text-align:right">0.8421</td>
+<td style="text-align:right">105.264</td>
+</tr>
+<tr>
+<td style="text-align:right">+1</td>
+<td style="text-align:right">1602.5625</td>
+<td style="text-align:right">187.071</td>
+<td style="text-align:right">1246.4375</td>
+<td style="text-align:right">240.519</td>
+<td style="text-align:right">0.8418</td>
+<td style="text-align:right">105.227</td>
+</tr>
+<tr>
+<td style="text-align:right">+2</td>
+<td style="text-align:right">1603.1250</td>
+<td style="text-align:right">187.005</td>
+<td style="text-align:right">1246.8750</td>
+<td style="text-align:right">240.435</td>
+<td style="text-align:right">0.8415</td>
+<td style="text-align:right">105.190</td>
+</tr>
+<tr>
+<td style="text-align:right">+3</td>
+<td style="text-align:right">1603.6875</td>
+<td style="text-align:right">186.939</td>
+<td style="text-align:right">1247.3125</td>
+<td style="text-align:right">240.351</td>
+<td style="text-align:right">0.8412</td>
+<td style="text-align:right">105.153</td>
+</tr>
+<tr>
+<td style="text-align:right">+4</td>
+<td style="text-align:right">1604.2500</td>
+<td style="text-align:right">186.874</td>
+<td style="text-align:right">1247.7500</td>
+<td style="text-align:right">240.266</td>
+<td style="text-align:right">0.8409</td>
+<td style="text-align:right">105.117</td>
+</tr>
+<tr>
+<td style="text-align:right">+5</td>
+<td style="text-align:right">1604.8125</td>
+<td style="text-align:right">186.808</td>
+<td style="text-align:right">1248.1875</td>
+<td style="text-align:right">240.182</td>
+<td style="text-align:right">0.8406</td>
+<td style="text-align:right">105.080</td>
+</tr>
+<tr>
+<td style="text-align:right">+6</td>
+<td style="text-align:right">1605.3750</td>
+<td style="text-align:right">186.743</td>
+<td style="text-align:right">1248.6250</td>
+<td style="text-align:right">240.098</td>
+<td style="text-align:right">0.8403</td>
+<td style="text-align:right">105.043</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="b7-combinations-of-two-frequencies">B.7 Combinations of two frequencies</h2>
+<p>For the ionosphere-free combination <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, the Melbourne-Wübbena combination and the geometry-free combination (<a href="08-observation-equations.html">chapter 8</a>). The <em>noise factor</em> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.24em;vertical-align:-0.2902em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9498em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7959em;"><span style="top:-2.4337em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7959em;"><span style="top:-2.4337em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span></span></span><span style="top:-2.9098em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2902em;"><span></span></span></span></span></span></span></span></span> says how much larger the noise of the ionosphere-free combination is than that of one frequency, if both have the same noise.
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">W</span><span class="mord mathnormal mtight">L</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mord">/</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span><span class="mord mathnormal mtight">L</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mord">/</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> are the wavelengths of the wide lane and the narrow lane.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>pair</th>
+<th style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></th>
+<th style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></th>
+<th style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></th>
+<th style="text-align:right">noise factor</th>
+<th style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">W</span><span class="mord mathnormal mtight">L</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> [m]</th>
+<th style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span><span class="mord mathnormal mtight">L</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> [mm]</th>
+<th style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">M</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">W</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> per m of code noise [cycles]</th>
+<th style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> per TECU [m]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPS L1/L2</td>
+<td style="text-align:right">1.6469</td>
+<td style="text-align:right">2.546</td>
+<td style="text-align:right">−1.546</td>
+<td style="text-align:right">2.98</td>
+<td style="text-align:right">0.862</td>
+<td style="text-align:right">106.95</td>
+<td style="text-align:right">0.83</td>
+<td style="text-align:right">0.1051</td>
+</tr>
+<tr>
+<td>GPS L1/L5</td>
+<td style="text-align:right">1.7933</td>
+<td style="text-align:right">2.261</td>
+<td style="text-align:right">−1.261</td>
+<td style="text-align:right">2.59</td>
+<td style="text-align:right">0.751</td>
+<td style="text-align:right">108.94</td>
+<td style="text-align:right">0.95</td>
+<td style="text-align:right">0.1288</td>
+</tr>
+<tr>
+<td>GPS L2/L5</td>
+<td style="text-align:right">1.0888</td>
+<td style="text-align:right">12.255</td>
+<td style="text-align:right">−11.255</td>
+<td style="text-align:right">16.64</td>
+<td style="text-align:right">5.861</td>
+<td style="text-align:right">124.70</td>
+<td style="text-align:right">0.12</td>
+<td style="text-align:right">0.0238</td>
+</tr>
+<tr>
+<td>Galileo E1/E5a</td>
+<td style="text-align:right">1.7933</td>
+<td style="text-align:right">2.261</td>
+<td style="text-align:right">−1.261</td>
+<td style="text-align:right">2.59</td>
+<td style="text-align:right">0.751</td>
+<td style="text-align:right">108.94</td>
+<td style="text-align:right">0.95</td>
+<td style="text-align:right">0.1288</td>
+</tr>
+<tr>
+<td>Galileo E1/E5b</td>
+<td style="text-align:right">1.7032</td>
+<td style="text-align:right">2.422</td>
+<td style="text-align:right">−1.422</td>
+<td style="text-align:right">2.81</td>
+<td style="text-align:right">0.814</td>
+<td style="text-align:right">107.74</td>
+<td style="text-align:right">0.88</td>
+<td style="text-align:right">0.1142</td>
+</tr>
+<tr>
+<td>Galileo E5b/E5a</td>
+<td style="text-align:right">1.0529</td>
+<td style="text-align:right">19.920</td>
+<td style="text-align:right">−18.920</td>
+<td style="text-align:right">27.47</td>
+<td style="text-align:right">9.768</td>
+<td style="text-align:right">125.77</td>
+<td style="text-align:right">0.07</td>
+<td style="text-align:right">0.0146</td>
+</tr>
+<tr>
+<td>Galileo E1/E6</td>
+<td style="text-align:right">1.5178</td>
+<td style="text-align:right">2.931</td>
+<td style="text-align:right">−1.931</td>
+<td style="text-align:right">3.51</td>
+<td style="text-align:right">1.011</td>
+<td style="text-align:right">105.04</td>
+<td style="text-align:right">0.70</td>
+<td style="text-align:right">0.0841</td>
+</tr>
+<tr>
+<td>BeiDou B1I/B3I</td>
+<td style="text-align:right">1.5145</td>
+<td style="text-align:right">2.944</td>
+<td style="text-align:right">−1.944</td>
+<td style="text-align:right">3.53</td>
+<td style="text-align:right">1.025</td>
+<td style="text-align:right">105.95</td>
+<td style="text-align:right">0.69</td>
+<td style="text-align:right">0.0851</td>
+</tr>
+<tr>
+<td>BeiDou B1I/B2I</td>
+<td style="text-align:right">1.6724</td>
+<td style="text-align:right">2.487</td>
+<td style="text-align:right">−1.487</td>
+<td style="text-align:right">2.90</td>
+<td style="text-align:right">0.847</td>
+<td style="text-align:right">108.30</td>
+<td style="text-align:right">0.84</td>
+<td style="text-align:right">0.1112</td>
+</tr>
+<tr>
+<td>BeiDou B1C/B2a</td>
+<td style="text-align:right">1.7933</td>
+<td style="text-align:right">2.261</td>
+<td style="text-align:right">−1.261</td>
+<td style="text-align:right">2.59</td>
+<td style="text-align:right">0.751</td>
+<td style="text-align:right">108.94</td>
+<td style="text-align:right">0.95</td>
+<td style="text-align:right">0.1288</td>
+</tr>
+<tr>
+<td>GLONASS G1/G2, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></td>
+<td style="text-align:right">1.6531</td>
+<td style="text-align:right">2.531</td>
+<td style="text-align:right">−1.531</td>
+<td style="text-align:right">2.96</td>
+<td style="text-align:right">0.842</td>
+<td style="text-align:right">105.26</td>
+<td style="text-align:right">0.85</td>
+<td style="text-align:right">0.1026</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reading examples. Galileo E1/E5a has less noise than GPS L1/L2, because the frequencies are farther apart. The pair L2/L5 has a wide lane of almost 6 m, whose integer is found at once, but its ionosphere-free combination would be 17 times noisier than a single phase. With a code noise of 0.5 m the Melbourne-Wübbena combination of
+GPS L1/L2 has a noise of <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.83</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.4</span></span></span></span> wide-lane cycles; for Galileo E5b/E5a it is 0.04 cycles.</p>
+<h2 id="b8-how-large-are-the-errors">B.8 How large are the errors?</h2>
+<p>Orders of magnitude in metres of distance, for a satellite above 5° elevation. &quot;What remains&quot; is what is left after the usual treatment in PPP with precise products.</p>
+<h3 id="satellite">Satellite</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>cause</th>
+<th>size</th>
+<th>what remains</th>
+<th>chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>clock error</td>
+<td>up to 300 km (1 ms)</td>
+<td>broadcast: about 1 m; precise: 2 to 3 cm</td>
+<td><a href="07-orbits.html">7</a></td>
+</tr>
+<tr>
+<td>eccentric orbit, relativity</td>
+<td>up to 14 m for GPS (eccentricity 0.02)</td>
+<td>nothing</td>
+<td><a href="07-orbits.html">7</a></td>
+</tr>
+<tr>
+<td>orbit</td>
+<td>broadcast: 1 to 2 m</td>
+<td>precise: 2 to 3 cm</td>
+<td><a href="07-orbits.html">7</a></td>
+</tr>
+<tr>
+<td>position of the antenna on the satellite</td>
+<td>0.5 to 3 m</td>
+<td>mm</td>
+<td><a href="11-antennas.html">11</a></td>
+</tr>
+<tr>
+<td>attitude during an eclipse</td>
+<td>up to 1 dm</td>
+<td>mm with an attitude file</td>
+<td><a href="11-antennas.html">11</a></td>
+</tr>
+<tr>
+<td>code biases</td>
+<td>up to 10 m</td>
+<td>dm</td>
+<td><a href="08-observation-equations.html">8</a></td>
+</tr>
+<tr>
+<td>phase biases</td>
+<td>up to half a cycle</td>
+<td>some hundredths of a cycle</td>
+<td><a href="19-ppp-ar.html">19</a></td>
+</tr>
+<tr>
+<td>code variations of BeiDou-2</td>
+<td>1.5 m between horizon and zenith</td>
+<td>1 to 2 dm</td>
+<td><a href="20-glonass.html">20</a></td>
+</tr>
+<tr>
+<td>L5 phase of GPS Block IIF</td>
+<td>up to 12 cm within hours</td>
+<td>1 to 2 cm with a bias as a function of time</td>
+<td><a href="20-glonass.html">20</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="path">Path</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>cause</th>
+<th>size</th>
+<th>what remains</th>
+<th>chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rotation of the Earth during the travel</td>
+<td>up to 41 m</td>
+<td>nothing</td>
+<td><a href="07-orbits.html">7</a></td>
+</tr>
+<tr>
+<td>ionosphere, first order</td>
+<td>1 to 100 m</td>
+<td>nothing with two frequencies</td>
+<td><a href="10-ionosphere.html">10</a></td>
+</tr>
+<tr>
+<td>ionosphere, second order</td>
+<td>mm to 2 cm</td>
+<td>mm</td>
+<td><a href="10-ionosphere.html">10</a></td>
+</tr>
+<tr>
+<td>troposphere, hydrostatic</td>
+<td>2.3 m at the zenith, 23 m at 5°</td>
+<td>mm at the zenith</td>
+<td><a href="09-troposphere.html">9</a></td>
+</tr>
+<tr>
+<td>troposphere, wet</td>
+<td>0 to 0.4 m at the zenith</td>
+<td>estimated, some mm</td>
+<td><a href="09-troposphere.html">9</a></td>
+</tr>
+<tr>
+<td>horizontal gradients</td>
+<td>some cm at 10°</td>
+<td>estimated</td>
+<td><a href="09-troposphere.html">9</a></td>
+</tr>
+<tr>
+<td>relativistic delay</td>
+<td>1.3 to 1.9 cm</td>
+<td>nothing</td>
+<td><a href="08-observation-equations.html">8</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="receiver-and-site">Receiver and site</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>cause</th>
+<th>size</th>
+<th>what remains</th>
+<th>chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>clock</td>
+<td>up to 300 km</td>
+<td>estimated</td>
+<td><a href="13-single-point-positioning.html">13</a></td>
+</tr>
+<tr>
+<td>position and pattern of the antenna</td>
+<td>up to 15 cm</td>
+<td>mm</td>
+<td><a href="11-antennas.html">11</a></td>
+</tr>
+<tr>
+<td>phase wind-up</td>
+<td>one wavelength per turn of satellite or receiver</td>
+<td>mm</td>
+<td><a href="11-antennas.html">11</a></td>
+</tr>
+<tr>
+<td>solid Earth tide</td>
+<td>up to 30 or 40 cm</td>
+<td>mm</td>
+<td><a href="12-tides.html">12</a></td>
+</tr>
+<tr>
+<td>ocean tide loading</td>
+<td>mm inland, some cm at the coast</td>
+<td>mm</td>
+<td><a href="12-tides.html">12</a></td>
+</tr>
+<tr>
+<td>pole tide</td>
+<td>up to 2 cm</td>
+<td>below 1 mm</td>
+<td><a href="12-tides.html">12</a></td>
+</tr>
+<tr>
+<td>loading by air and water</td>
+<td>some mm</td>
+<td>remains</td>
+<td><a href="24-time-series.html">24</a></td>
+</tr>
+<tr>
+<td>plate motion</td>
+<td>up to 10 cm per year</td>
+<td>part of the coordinates</td>
+<td><a href="03-coordinates.html">3</a>, <a href="24-time-series.html">24</a></td>
+</tr>
+<tr>
+<td>GLONASS phase, receivers of different makes</td>
+<td>up to some cm per channel</td>
+<td>mm</td>
+<td><a href="20-glonass.html">20</a></td>
+</tr>
+<tr>
+<td>multipath of the code</td>
+<td>dm to some m</td>
+<td>averages out slowly</td>
+<td><a href="11-antennas.html">11</a></td>
+</tr>
+<tr>
+<td>multipath of the phase</td>
+<td>mm to 5 cm (a quarter of a wavelength)</td>
+<td>averages out slowly</td>
+<td><a href="11-antennas.html">11</a></td>
+</tr>
+<tr>
+<td>noise of the code</td>
+<td>0.1 to 1 m</td>
+<td>averages out</td>
+<td><a href="06-signals.html">6</a></td>
+</tr>
+<tr>
+<td>noise of the phase</td>
+<td>1 to 3 mm</td>
+<td>averages out</td>
+<td><a href="06-signals.html">6</a></td>
+</tr>
+<tr>
+<td>a cycle slip</td>
+<td>19 cm and multiples on L1</td>
+<td>must be found</td>
+<td><a href="14-data-quality.html">14</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="between-two-receivers">Between two receivers</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>cause</th>
+<th>size per km of distance</th>
+<th>chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ionosphere, quiet</td>
+<td>1 to 2 mm</td>
+<td><a href="18-baselines.html">18</a>, <a href="21-network-rtk.html">21</a></td>
+</tr>
+<tr>
+<td>ionosphere, active</td>
+<td>5 to 10 mm and more</td>
+<td><a href="21-network-rtk.html">21</a></td>
+</tr>
+<tr>
+<td>troposphere, after a model</td>
+<td>some tenths of a mm</td>
+<td><a href="18-baselines.html">18</a></td>
+</tr>
+<tr>
+<td>broadcast orbit, error 2 m</td>
+<td>0.1 mm</td>
+<td><a href="18-baselines.html">18</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="b9-conversions">B.9 Conversions</h2>
+<h3 id="time-into-distance">Time into distance</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>time</th>
+<th style="text-align:right">distance at the speed of light</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 ns</td>
+<td style="text-align:right">0.2998 m</td>
+</tr>
+<tr>
+<td>1 µs</td>
+<td style="text-align:right">299.79 m</td>
+</tr>
+<tr>
+<td>1 ms</td>
+<td style="text-align:right">299 792 m</td>
+</tr>
+<tr>
+<td>one chip of the civil GPS code (1/1.023 MHz)</td>
+<td style="text-align:right">293.05 m</td>
+</tr>
+<tr>
+<td>one chip of a code with 10.23 MHz</td>
+<td style="text-align:right">29.305 m</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="angle-into-distance-on-the-surface-of-the-earth">Angle into distance on the surface of the Earth</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>angle</th>
+<th style="text-align:right">distance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1°</td>
+<td style="text-align:right">111.3 km (along the equator)</td>
+</tr>
+<tr>
+<td>1'</td>
+<td style="text-align:right">1855 m</td>
+</tr>
+<tr>
+<td>1&quot;</td>
+<td style="text-align:right">30.9 m</td>
+</tr>
+<tr>
+<td>1 mas (a thousandth of a second of arc)</td>
+<td style="text-align:right">3.1 cm</td>
+</tr>
+<tr>
+<td>0.000 000 01° (eighth decimal place of a degree)</td>
+<td style="text-align:right">1.1 mm</td>
+</tr>
+<tr>
+<td>1 ms of the rotation of the Earth</td>
+<td style="text-align:right">0.47 m at the equator</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">9</span></span></span></span></span></span></span></span></span></span></span></span> of the radius (1 ppb of scale)</td>
+<td style="text-align:right">6.4 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the direction of longitude the distances must be multiplied by <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">φ</span></span></span></span>.</p>
+<h3 id="speeds">Speeds</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>what</th>
+<th style="text-align:right">value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>point on the equator, by the rotation of the Earth</td>
+<td style="text-align:right">465 m/s</td>
+</tr>
+<tr>
+<td>satellite in its orbit: GLONASS, GPS, BeiDou MEO, Galileo</td>
+<td style="text-align:right">3.95, 3.87, 3.78, 3.67 km/s</td>
+</tr>
+<tr>
+<td>geostationary satellite</td>
+<td style="text-align:right">3.07 km/s</td>
+</tr>
+<tr>
+<td>1 m/s along the line of sight as a Doppler shift: L1, L2, L5</td>
+<td style="text-align:right">5.26, 4.09, 3.92 Hz</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="atmosphere">Atmosphere</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>what</th>
+<th style="text-align:right">value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 hPa of air pressure</td>
+<td style="text-align:right">2.28 mm of zenith hydrostatic delay</td>
+</tr>
+<tr>
+<td>1013 hPa</td>
+<td style="text-align:right">2.31 m of zenith hydrostatic delay</td>
+</tr>
+<tr>
+<td>1 mm of precipitable water</td>
+<td style="text-align:right">about 6.5 mm of zenith wet delay</td>
+</tr>
+<tr>
+<td>1 TECU</td>
+<td style="text-align:right">16.2 cm on L1, 26.7 cm on L2, 29.1 cm on L5</td>
+</tr>
+<tr>
+<td>1 TECU</td>
+<td style="text-align:right">0.54 ns on L1</td>
+</tr>
+<tr>
+<td>1 ns of the difference <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> (GPS L1/L2)</td>
+<td style="text-align:right">2.85 TECU</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="probability">Probability</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>normal distribution</th>
+<th style="text-align:right">value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>within <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">±</span><span class="mord">1</span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">±</span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">±</span><span class="mord">3</span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></td>
+<td style="text-align:right">68.3 %, 95.4 %, 99.7 %</td>
+</tr>
+<tr>
+<td>95 % of the values lie within</td>
+<td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">±</span><span class="mord">1.96</span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></td>
+</tr>
+<tr>
+<td>median of the absolute value</td>
+<td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.6745</span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></td>
+</tr>
+<tr>
+<td>RMS distance of random numbers from the nearest integer</td>
+<td style="text-align:right">0.289</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="b10-what-accuracy-to-expect">B.10 What accuracy to expect</h2>
+<p>Measured with pygnsslab. RMS errors at stations with geodetic receivers and a free view of the sky, unless stated otherwise. For the conditions of the measurements see the chapters.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>method</th>
+<th style="text-align:right">east</th>
+<th style="text-align:right">north</th>
+<th style="text-align:right">up</th>
+<th>chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>code of one frequency with an ionosphere map, every epoch</td>
+<td style="text-align:right">0.47 m</td>
+<td style="text-align:right">0.61 m</td>
+<td style="text-align:right">1.50 m</td>
+<td><a href="13-single-point-positioning.html">13</a></td>
+</tr>
+<tr>
+<td>velocity from the Doppler shift, three systems, 1 s</td>
+<td style="text-align:right">2.3 mm/s</td>
+<td style="text-align:right">2.7 mm/s</td>
+<td style="text-align:right">6.0 mm/s</td>
+<td><a href="13-single-point-positioning.html">13</a></td>
+</tr>
+<tr>
+<td>PPP, one frequency, 24 h static</td>
+<td style="text-align:right">24 mm</td>
+<td style="text-align:right">25 mm</td>
+<td style="text-align:right">61 mm</td>
+<td><a href="16-uncombined-ppp.html">16</a></td>
+</tr>
+<tr>
+<td>PPP, one frequency, every epoch after one hour</td>
+<td style="text-align:right">59 mm</td>
+<td style="text-align:right">60 mm</td>
+<td style="text-align:right">131 mm</td>
+<td><a href="16-uncombined-ppp.html">16</a></td>
+</tr>
+<tr>
+<td>PPP, real-valued ambiguities, 1 h static</td>
+<td style="text-align:right">17.8 mm</td>
+<td style="text-align:right">7.4 mm</td>
+<td style="text-align:right">19.1 mm</td>
+<td><a href="15-precise-point-positioning.html">15</a></td>
+</tr>
+<tr>
+<td>PPP, real-valued ambiguities, 24 h static</td>
+<td style="text-align:right">1.9 mm</td>
+<td style="text-align:right">0.9 mm</td>
+<td style="text-align:right">4.3 mm</td>
+<td><a href="15-precise-point-positioning.html">15</a></td>
+</tr>
+<tr>
+<td>PPP with integers, 30 min static</td>
+<td style="text-align:right">4.0 mm</td>
+<td style="text-align:right">4.0 mm</td>
+<td style="text-align:right">15.3 mm</td>
+<td><a href="19-ppp-ar.html">19</a></td>
+</tr>
+<tr>
+<td>PPP with integers, 1 h static</td>
+<td style="text-align:right">3.4 mm</td>
+<td style="text-align:right">3.2 mm</td>
+<td style="text-align:right">13.0 mm</td>
+<td><a href="19-ppp-ar.html">19</a></td>
+</tr>
+<tr>
+<td>PPP with integers, 24 h static</td>
+<td style="text-align:right">0.6 mm</td>
+<td style="text-align:right">1.0 mm</td>
+<td style="text-align:right">5.1 mm</td>
+<td><a href="19-ppp-ar.html">19</a></td>
+</tr>
+<tr>
+<td>baseline up to 150 m, every epoch</td>
+<td style="text-align:right">1.3 to 3.1 mm</td>
+<td style="text-align:right">1.8 to 2.8 mm</td>
+<td style="text-align:right">3.2 to 8.8 mm</td>
+<td><a href="18-baselines.html">18</a></td>
+</tr>
+<tr>
+<td>baseline 2 to 10 km, every epoch</td>
+<td style="text-align:right">4.9 to 8.6 mm</td>
+<td style="text-align:right">5.7 to 6.4 mm</td>
+<td style="text-align:right">14.5 to 18.2 mm</td>
+<td><a href="18-baselines.html">18</a></td>
+</tr>
+<tr>
+<td>baseline 42 km, every epoch, GPS only</td>
+<td style="text-align:right">6.6 mm</td>
+<td style="text-align:right">10.6 mm</td>
+<td style="text-align:right">21.4 mm</td>
+<td><a href="18-baselines.html">18</a></td>
+</tr>
+<tr>
+<td>network of baselines, six sessions of 4 h, adjusted</td>
+<td style="text-align:right">0.9 mm</td>
+<td style="text-align:right">0.6 mm</td>
+<td style="text-align:right">3.9 mm</td>
+<td><a href="22-network-adjustment.html">22</a></td>
+</tr>
+<tr>
+<td>velocity of a station, four years, one day per month</td>
+<td style="text-align:right">0.14 mm/yr</td>
+<td style="text-align:right">0.23 mm/yr</td>
+<td style="text-align:right">0.51 mm/yr</td>
+<td><a href="24-time-series.html">24</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>(PPP: GPS and Galileo. The last row compares with an analysis centre that uses the same orbits.)</p>
+<p><strong>How long until the first integers?</strong> Median of cold starts, in minutes:</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>method</th>
+<th style="text-align:right">time</th>
+<th>chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PPP with integers, GPS only</td>
+<td style="text-align:right">23</td>
+<td><a href="19-ppp-ar.html">19</a></td>
+</tr>
+<tr>
+<td>PPP with integers, GPS and Galileo</td>
+<td style="text-align:right">9 to 10</td>
+<td><a href="19-ppp-ar.html">19</a></td>
+</tr>
+<tr>
+<td>the same with BeiDou-3 and faster rules</td>
+<td style="text-align:right">6 to 7</td>
+<td><a href="19-ppp-ar.html">19</a></td>
+</tr>
+<tr>
+<td>baseline, 35 km, receiver treated as moving</td>
+<td style="text-align:right">13</td>
+<td><a href="21-network-rtk.html">21</a></td>
+</tr>
+<tr>
+<td>network RTK, plane</td>
+<td style="text-align:right">2.5</td>
+<td><a href="21-network-rtk.html">21</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Atmosphere</strong> (<a href="23-atmosphere-sounding.html">chapter 23</a>): zenith delay 3.6 mm RMS against an analysis centre, precipitable water 2.1 mm RMS against a weather model, biases of the receivers 0.1 to 0.2 ns with an ionosphere map.</p>
+<h2 id="b11-computing-the-tables">B.11 Computing the tables</h2>
+<p>Every number in sections B.5 to B.7 follows from the frequency alone. A row for any pair of frequencies:</p>
+<pre class="example" tabindex="0"><code><span class="hljs-keyword">import</span> math
+
+c, K = <span class="hljs-number">299792458.0</span>, <span class="hljs-number">40.3082</span>                      <span class="hljs-comment"># speed of light, constant of the ionosphere (B.1)</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">pair</span>(<span class="hljs-params">name, f1, f2</span>):
+    a1 = f1 ** <span class="hljs-number">2</span> / (f1 ** <span class="hljs-number">2</span> - f2 ** <span class="hljs-number">2</span>)           <span class="hljs-comment"># ionosphere-free coefficients</span>
+    a2 = <span class="hljs-number">1</span> - a1
+    wide, narrow = c / (f1 - f2), c / (f1 + f2)
+    mw = math.<span class="hljs-title function_ invoke__">hypot</span>(f1, f2) / (f1 + f2) / wide   <span class="hljs-comment"># noise of Melbourne-Wuebbena from 1 m of code noise [cycles]</span>
+    p4 = K * <span class="hljs-number">1e16</span> * (<span class="hljs-number">1</span> / f2 ** <span class="hljs-number">2</span> - <span class="hljs-number">1</span> / f1 ** <span class="hljs-number">2</span>)  <span class="hljs-comment"># P2 - P1 for 1 TECU [m]</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{name:15s}</span> <span class="hljs-subst">{a1:<span class="hljs-number">7.3</span>f}</span> <span class="hljs-subst">{a2:<span class="hljs-number">8.3</span>f}</span> <span class="hljs-subst">{math.hypot(a1, a2):<span class="hljs-number">6.2</span>f}</span> <span class="hljs-subst">{wide:<span class="hljs-number">7.3</span>f}</span> m <span class="hljs-subst">{<span class="hljs-number">1e3</span> * narrow:<span class="hljs-number">7.2</span>f}</span> mm <span class="hljs-subst">{mw:<span class="hljs-number">5.2</span>f}</span> <span class="hljs-subst">{p4:<span class="hljs-number">7.4</span>f}</span> m&quot;</span>)
+
+pair(<span class="hljs-string">&quot;GPS L1/L2&quot;</span>, <span class="hljs-number">1575.42e6</span>, <span class="hljs-number">1227.60e6</span>)
+pair(<span class="hljs-string">&quot;Galileo E1/E5a&quot;</span>, <span class="hljs-number">1575.42e6</span>, <span class="hljs-number">1176.45e6</span>)
+pair(<span class="hljs-string">&quot;GLONASS k = 0&quot;</span>, <span class="hljs-number">1602.0e6</span>, <span class="hljs-number">1246.0e6</span>)
+</code></pre>
+<pre class="output" tabindex="0"><code>GPS L1/L2         2.546   -1.546   2.98   0.862 m  106.95 mm  0.83  0.1051 m
+Galileo E1/E5a    2.261   -1.261   2.59   0.751 m  108.94 mm  0.95  0.1288 m
+GLONASS k = 0     2.531   -1.531   2.96   0.842 m  105.26 mm  0.85  0.1026 m
+</code></pre>
+<p>And the ellipsoid, the relativistic constant and some conversions, compared with the constants of the software:</p>
+<pre class="example" tabindex="0"><code><span class="hljs-keyword">from</span> pygnsslab <span class="hljs-keyword">import</span> constants, gnss
+
+a, f = <span class="hljs-number">6378137.0</span>, <span class="hljs-number">1</span> / <span class="hljs-number">298.257223563</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;semi-minor axis <span class="hljs-subst">{a * (<span class="hljs-number">1</span> - f):<span class="hljs-number">.4</span>f}</span> m, e^2 = <span class="hljs-subst">{f * (<span class="hljs-number">2</span> - f):<span class="hljs-number">.12</span>f}</span>, difference to pygnsslab <span class="hljs-subst">{f * (<span class="hljs-number">2</span> - f) - constants.WGS84_E2:<span class="hljs-number">.1</span>e}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;F = <span class="hljs-subst">{-<span class="hljs-number">2</span> * math.sqrt(<span class="hljs-number">3.986005e14</span>) / c ** <span class="hljs-number">2</span>:<span class="hljs-number">.9</span>e}</span> s/sqrt(m), in pygnsslab <span class="hljs-subst">{constants.F_REL:<span class="hljs-number">.9</span>e}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;1 mas on the surface: <span class="hljs-subst">{<span class="hljs-number">1e3</span> * math.radians(<span class="hljs-number">1</span> / <span class="hljs-number">3.6e6</span>) * a:<span class="hljs-number">.1</span>f}</span> mm&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;1 TECU on L1: <span class="hljs-subst">{K * <span class="hljs-number">1e16</span> / gnss.frequency(<span class="hljs-string">&#x27;G&#x27;</span>, <span class="hljs-string">&#x27;1&#x27;</span>) ** <span class="hljs-number">2</span>:<span class="hljs-number">.4</span>f}</span> m, 1 ns: <span class="hljs-subst">{c * <span class="hljs-number">1e-9</span>:<span class="hljs-number">.4</span>f}</span> m&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;G1 at channel -7: <span class="hljs-subst">{gnss.frequency(<span class="hljs-string">&#x27;R&#x27;</span>, <span class="hljs-string">&#x27;1&#x27;</span>, -<span class="hljs-number">7</span>) / <span class="hljs-number">1e6</span>}</span> MHz, wavelength <span class="hljs-subst">{<span class="hljs-number">1e3</span> * gnss.wavelength(<span class="hljs-string">&#x27;R&#x27;</span>, <span class="hljs-string">&#x27;1&#x27;</span>, -<span class="hljs-number">7</span>):<span class="hljs-number">.3</span>f}</span> mm&quot;</span>)
+</code></pre>
+<pre class="output" tabindex="0"><code>semi-minor axis 6356752.3142 m, e^2 = 0.006694379990, difference to pygnsslab 0.0e+00
+F = -4.442807633e-10 s/sqrt(m), in pygnsslab -4.442807633e-10
+1 mas on the surface: 30.9 mm
+1 TECU on L1: 0.1624 m, 1 ns: 0.2998 m
+G1 at channel -7: 1598.0625 MHz, wavelength 187.597 mm
+</code></pre>
+<h2 id="where-this-is-used">Where this is used</h2>
+<ul>
+<li><code>constants</code>: the physical constants, <code>GM</code> and <code>OMEGA_E</code> per system, the ellipsoid, <code>F_REL</code>, <code>K_IONO</code>.</li>
+<li><code>gnss</code>: <code>FREQUENCIES</code>, <code>frequency</code>, <code>wavelength</code>, <code>BAND_NAMES</code>, <code>iono_free_coefficients</code>, <code>wide_lane_wavelength</code>, <code>narrow_lane_wavelength</code>.</li>
+<li><code>gtime</code>: epochs and offsets of the time scales, table of the leap seconds.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>IS-GPS-200, IS-GPS-705: constants and frequencies of GPS.</li>
+<li>European Union, Galileo OS SIS ICD: Galileo.</li>
+<li>China Satellite Navigation Office (2017 to 2020): BeiDou.</li>
+<li>GLONASS ICD (2008): GLONASS.</li>
+<li>Petit and Luzum (2010): IERS Conventions, constants of the Earth, the Sun and the Moon.</li>
+</ul>
+
+<nav class="turn" aria-label="Next and previous chapter"><a rel="prev" href="appendix-a-mathematics.html"><span>Previous</span>A. Mathematical toolbox</a><a rel="next" href="appendix-c-glossary.html"><span>Next</span>C. Glossary</a></nav>
+</main>
+</div>
+<script>if (matchMedia("(max-width: 64rem)").matches) document.querySelector(".contents details").open = false;</script>
+</body>
+</html>

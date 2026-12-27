@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C. Glossary - GNSS from the ground up</title>
+<meta name="description" content="GNSS from the ground up: an open textbook on the theory of satellite positioning.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1d30" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+<body class="book">
+<a class="skip" href="#text">Skip to content</a>
+<header class="top wrap">
+  <a class="brand" href="/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="../assets/img/logo-dark.svg">
+      <img src="../assets/img/logo.svg" alt="PyGNSSLab" width="232" height="42">
+    </picture>
+  </a>
+  <nav aria-label="Main">
+    <a href="./">Theory book</a>
+    <a href="https://github.com/PyGnssLab/pygnsslab">GitHub</a>
+  </nav>
+</header>
+<div class="shelf wrap">
+<nav class="contents" aria-label="Contents of the book"><details open><summary>Contents</summary><ul><li>Foundations<ul><li><a href="01-the-idea.html">1. Positioning with satellites: the idea</a></li><li><a href="02-time.html">2. Time</a></li><li><a href="03-coordinates.html">3. Coordinates and reference frames</a></li><li><a href="04-least-squares.html">4. Least squares</a></li><li><a href="05-kalman-filter.html">5. Filtering and smoothing</a></li></ul></li><li>Satellites and signals<ul><li><a href="06-signals.html">6. Signals and observations</a></li><li><a href="07-orbits.html">7. Where the satellites are</a></li><li><a href="08-observation-equations.html">8. Observation equations and combinations</a></li></ul></li><li>What disturbs the signal<ul><li><a href="09-troposphere.html">9. The troposphere</a></li><li><a href="10-ionosphere.html">10. The ionosphere</a></li><li><a href="11-antennas.html">11. Antennas, attitude, wind-up and multipath</a></li><li><a href="12-tides.html">12. The Earth is not rigid: tides and loading</a></li></ul></li><li>Positioning<ul><li><a href="13-single-point-positioning.html">13. Single point positioning and velocity</a></li><li><a href="14-data-quality.html">14. Cycle slips, clock jumps and outliers</a></li><li><a href="15-precise-point-positioning.html">15. Precise point positioning</a></li><li><a href="16-uncombined-ppp.html">16. Uncombined processing and one frequency</a></li><li><a href="17-integer-ambiguities.html">17. Integer ambiguities</a></li><li><a href="18-baselines.html">18. Baselines</a></li><li><a href="19-ppp-ar.html">19. Integer ambiguities in PPP</a></li><li><a href="20-glonass.html">20. GLONASS and other special cases</a></li><li><a href="21-network-rtk.html">21. Network RTK</a></li><li><a href="22-network-adjustment.html">22. Adjustment of networks</a></li></ul></li><li>What else the data tell<ul><li><a href="23-atmosphere-sounding.html">23. Water vapour and electron content</a></li><li><a href="24-time-series.html">24. Coordinates over the years</a></li></ul></li><li>Appendices<ul><li><a href="appendix-a-mathematics.html">A. Mathematical toolbox</a></li><li><a href="appendix-b-constants.html">B. Constants, frequencies and orders of magnitude</a></li><li><a href="appendix-c-glossary.html" aria-current="page">C. Glossary</a></li><li><a href="appendix-d-solutions.html">D. Solutions to the exercises</a></li><li><a href="appendix-e-bibliography.html">E. Bibliography</a></li></ul></li></ul></details></nav>
+<main id="text" class="text">
+<h1 id="c-glossary">C. Glossary</h1>
+<p>The number in brackets is the chapter that explains the term.</p>
+<ul>
+<li><strong>ADOP</strong> - ambiguity dilution of precision, the geometric mean of the conditional standard deviations of the ambiguities in cycles (chapter 17)</li>
+<li><strong>alias period</strong> - apparent long period that results when an oscillation is sampled or averaged at intervals that are not a multiple of its period (chapter 12)</li>
+<li><strong>Allan deviation</strong> - measure of how much the mean frequency of a clock changes from one interval to the next, as a function of the length of the interval (chapter 2)</li>
+<li><strong>ambiguity</strong> - unknown whole number of waves in a phase observation (chapter 1)</li>
+<li><strong>ambiguity group</strong> - satellites tracked with the same signals, between which the receiver biases cancel (chapter 18)</li>
+<li><strong>analysis centre</strong> - institution that computes orbits, clocks and further products from the data of a worldwide network (chapter 15)</li>
+<li><strong>antenna reference point (ARP)</strong> - point of an antenna to which its height is measured, usually the centre of the lower surface of the mount (chapter 11)</li>
+<li><strong>ANTEX</strong> - file format for the calibrations of receiver and satellite antennas (chapter 11)</li>
+<li><strong>arc</strong> - uninterrupted series of phase observations of a satellite with a constant ambiguity (chapter 14)</li>
+<li><strong>area correction parameters (FKP)</strong> - east and north gradients of the errors of each satellite, valid around the master (chapter 21)</li>
+<li><strong>ascending node</strong> - point in which the orbit crosses the equator from south to north (chapter 7)</li>
+<li><strong>astronomical argument</strong> - phase of a tidal constituent at Greenwich, computed from the mean longitudes of Moon, Sun and lunar perigee (chapter 12)</li>
+<li><strong>atmospheric and hydrological loading</strong> - displacement of the crust by changes of the air pressure and of the water stored on land (chapter 12)</li>
+<li><strong>autocorrelation</strong> - average of the product of a code with itself, shifted; 1 for no shift and nearly 0 for shifts of more than one chip (chapter 6)</li>
+<li><strong>auxiliary station</strong> - further reference station of a network (chapter 21)</li>
+<li><strong>azimuth</strong> - horizontal direction, counted clockwise from north (chapter 3)</li>
+<li><strong>base</strong> - receiver on a point with known coordinates (chapter 18)</li>
+<li><strong>base, rover</strong> - the receiver at the known place, and the receiver whose position is wanted (chapter 1)</li>
+<li><strong>baseline</strong> - the vector from the base to the rover, and the method that determines it from simultaneous observations (chapter 18)</li>
+<li><strong>beat phase</strong> - difference between the phase of the receiver's oscillator and that of the received carrier (chapter 8)</li>
+<li><strong>BeiDou time (BDT)</strong> - time scale of BeiDou, GPS time minus 14 s (chapter 2)</li>
+<li><strong>bending (geometric delay)</strong> - additional length of the curved path of a signal compared with the straight line (chapter 9)</li>
+<li><strong>beta angle</strong> - elevation of the Sun above the orbital plane of a satellite (chapter 11)</li>
+<li><strong>bilinear interpolation</strong> - interpolation between four points of a grid, linear in both directions (chapter 9)</li>
+<li><strong>BLQ</strong> - file format with amplitudes and phases of the ocean loading displacement for eleven constituents (chapter 12)</li>
+<li><strong>bootstrapping</strong> - rounding one ambiguity after the other, each time correcting the remaining ones (chapter 17)</li>
+<li><strong>C/N0</strong> - ratio of the signal power to the noise power per hertz of bandwidth, in dB-Hz; the usual measure of signal strength (chapter 6)</li>
+<li><strong>carrier</strong> - the wave of constant frequency on which code and message are modulated (chapter 6)</li>
+<li><strong>carrier phase observation</strong> - difference between the phase of the receiver's oscillator and the received phase, counted in cycles from an unknown start (chapter 6)</li>
+<li><strong>CDMA</strong> - code division multiple access: all satellites use the same frequency and different codes (chapter 6)</li>
+<li><strong>CDMA (code division)</strong> - satellites share one frequency and are separated by their codes; used by all other systems (chapter 20)</li>
+<li><strong>central difference</strong> - derivative computed from the function values half a step before and after the point (chapter 13)</li>
+<li><strong>Chapman layer</strong> - theoretical profile of the electron density that results from the balance of ionisation and recombination (chapter 10)</li>
+<li><strong>chi-square distribution</strong> - distribution of the sum of squares of independent standard normal variables (chapter 4)</li>
+<li><strong>chip</strong> - one element of the code; 293 m long for the C/A code of GPS, 29.3 m for L5 (chapter 6)</li>
+<li><strong>choke ring antenna</strong> - antenna surrounded by concentric grooves that suppress signals from low and negative elevations (chapter 11)</li>
+<li><strong>Cholesky decomposition</strong> - writing a positive definite matrix as product of a triangular matrix and its transpose (appendix A)</li>
+<li><strong>circular mean</strong> - mean of fractional parts or angles by averaging sine and cosine (chapter 19)</li>
+<li><strong>circular polarisation</strong> - property of a wave whose electric field rotates once per period; GNSS signals are right-hand circular (chapter 11)</li>
+<li><strong>clock drift</strong> - rate of change of a clock error, in s/s, or in m/s after multiplication by c (chapter 13)</li>
+<li><strong>clock jump</strong> - correction of the receiver clock by a whole number of milliseconds (chapter 14)</li>
+<li><strong>code (PRN code)</strong> - known sequence of plus and minus signs that looks random, different for each satellite, with which the distance is measured (chapter 6)</li>
+<li><strong>code bias</strong> - delay of a code signal in the electronics of satellite or receiver, different for each signal (chapter 8)</li>
+<li><strong>code datum</strong> - combination of code signals to which the satellite clocks of a product refer (chapter 20)</li>
+<li><strong>code multipath combination (MP1, MP2)</strong> - code combined with two phases so that only the error of the code and a constant remain (chapter 14)</li>
+<li><strong>code observation</strong> - pseudorange measured with the code of the signal; unambiguous, noise of decimetres (chapter 1)</li>
+<li><strong>code-minus-carrier</strong> - code minus phase, freed from the ionosphere; the same information as the multipath combination (chapter 14)</li>
+<li><strong>code-phase offset</strong> - time difference between code and phase measurement in a receiver; main cause of the inter-frequency phase bias (chapter 20)</li>
+<li><strong>coloured noise</strong> - every noise that is not white; errors at different epochs are correlated (chapter 24)</li>
+<li><strong>common ambiguity level</strong> - state in which the corrections of all stations refer to the same integer count of each satellite (chapter 21)</li>
+<li><strong>completeness</strong> - number of epochs present divided by the number expected (chapter 14)</li>
+<li><strong>conditional variance</strong> - variance of an unknown when others are known; the elements of the diagonal matrix in the factorisation of the covariance matrix (chapter 17)</li>
+<li><strong>consistency test</strong> - comparison of the positions with and without additional integers, with the covariance matrix of the first (chapter 20)</li>
+<li><strong>constellation</strong> - the satellites of one system, or their arrangement in the sky (chapter 1)</li>
+<li><strong>contrast</strong> - ratio between the second-best minimum and the minimum of the search for the bias rate; measures how unique the result is (chapter 20)</li>
+<li><strong>conventional tide-free</strong> - system of coordinates in which the complete modelled tidal displacement, including its constant part, has been removed (chapters 12 and 15)</li>
+<li><strong>convergence</strong> - time in which the ambiguities, and with them the position, become accurate after the start of a filter (chapter 5)</li>
+<li><strong>conversion factor Q</strong> - ratio of precipitable water to zenith wet delay, about 0.155 (chapter 23)</li>
+<li><strong>correlation time</strong> - time after which the correlation of a Gauss-Markov process has fallen to 37 % (chapter 5)</li>
+<li><strong>covariance, correlation</strong> - measure of how much two random quantities vary together, with and without units (appendix A)</li>
+<li><strong>cross product</strong> - vector perpendicular to two vectors with the area of their parallelogram as length (appendix A)</li>
+<li><strong>cycle</strong> - one full oscillation of a wave, 360 degrees of phase; the unit of the phase observations (chapter 6)</li>
+<li><strong>cycle slip</strong> - sudden change of the phase observation by an integer number of cycles after the receiver has lost and found the carrier again (chapter 14)</li>
+<li><strong>datum</strong> - the statements that fix what the observations leave free, for example the origin of a network or a reference clock (chapter 4)</li>
+<li><strong>datum integer</strong> - value given to the ambiguity of the reference satellite, to which the other GLONASS integers refer; must be constant, need not be right (chapter 20)</li>
+<li><strong>day boundary</strong> - change from the products of one day to those of the next, at which orbits and clocks can jump (chapter 15)</li>
+<li><strong>DCB, DSB</strong> - differential code (signal) bias: difference between the biases of two signals, the only thing that can be measured (chapter 8)</li>
+<li><strong>decimal year</strong> - year plus the elapsed part of it, for example 2024.27 (chapter 2)</li>
+<li><strong>decorrelation</strong> - Z-transformation that makes the covariance matrix of the ambiguities nearly diagonal (chapter 17)</li>
+<li><strong>decoupled clocks</strong> - separate clocks for code and phase, for satellites and receivers (chapter 19)</li>
+<li><strong>degrees of freedom</strong> - number of independent squares in a sum; in an adjustment observations minus unknowns (appendix A)</li>
+<li><strong>delay lock loop (DLL)</strong> - control circuit that keeps the code replica of the receiver aligned with the received code (chapter 6)</li>
+<li><strong>design matrix</strong> - matrix of the derivatives of the observations with respect to the unknowns (chapter 4)</li>
+<li><strong>differential code bias (DCB)</strong> - difference between the delays of two code signals in a receiver or satellite (chapters 8, 16 and 23)</li>
+<li><strong>dilution of precision (DOP)</strong> - factor by which the geometry of the satellites multiplies the error of the measured distances (chapter 1)</li>
+<li><strong>dispersive</strong> - depending on the frequency; the ionosphere is dispersive, troposphere and orbit errors are not (chapter 21)</li>
+<li><strong>dispersive medium</strong> - medium in which the speed of a wave depends on its frequency; the ionosphere is dispersive, the troposphere is not (chapter 10)</li>
+<li><strong>distance-dependent error</strong> - error of a baseline that grows with its length: ionosphere, troposphere, orbit (chapter 21)</li>
+<li><strong>Doppler shift</strong> - change of the received frequency by the relative motion, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">ρ</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0556em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mord">/</span><span class="mord mathnormal">λ</span></span></span></span>; positive when the satellite approaches (chapter 6)</li>
+<li><strong>dot product</strong> - sum of the products of the components of two vectors; the length of one times the component of the other in its direction (appendix A)</li>
+<li><strong>double difference</strong> - difference of two single differences to two satellites; free of all clocks and biases, with integer ambiguities (chapter 18)</li>
+<li><strong>eccentricity</strong> - measure of the deviation of an ellipse from a circle; about 0.01 for navigation satellites (chapter 7)</li>
+<li><strong>ECEF</strong> - Earth-centred, Earth-fixed Cartesian coordinate system that rotates with the Earth (chapter 3)</li>
+<li><strong>eclipse season</strong> - weeks in which a satellite passes through the shadow of the Earth once per revolution (chapter 11)</li>
+<li><strong>eigenvalue, eigenvector</strong> - factor and direction of a pure stretching by a matrix; for a covariance matrix the variances along the axes of the error ellipsoid (appendix A)</li>
+<li><strong>elevation</strong> - angle of a direction above the horizontal plane (chapter 3)</li>
+<li><strong>elevation mask</strong> - angle above the horizon below which observations are not used (chapter 13)</li>
+<li><strong>elimination</strong> - removing an unknown from the equations without changing the solution for the others (chapters 4 and 16)</li>
+<li><strong>ellipsoid</strong> - ellipse rotated about its short axis, the mathematical figure of the Earth for latitude, longitude and height (chapter 3)</li>
+<li><strong>ellipsoidal height</strong> - height above the ellipsoid along its normal; the height that GNSS gives (chapter 3)</li>
+<li><strong>ENU</strong> - local coordinate system with the axes east, north and up (chapter 3)</li>
+<li><strong>ephemeris</strong> - data from which the position of a satellite can be computed; broadcast in the navigation message or published as a file (chapter 7)</li>
+<li><strong>epoch</strong> - moment to which an observation or a coordinate refers (chapter 1)</li>
+<li><strong>epoch alignment</strong> - moving the time tags of a receiver to full seconds together with code and phase (chapter 14)</li>
+<li><strong>equatorial anomaly</strong> - two belts of high electron content about 15 degrees north and south of the magnetic equator (chapter 10)</li>
+<li><strong>equilibrium tide</strong> - height that a fluid Earth would take at once under the tidal potential; 0.36 m for the Moon, 0.16 m for the Sun (chapter 12)</li>
+<li><strong>error ellipse</strong> - ellipse that shows the size and direction of the horizontal uncertainty; the standard ellipse contains 39 % of the results (chapter 3)</li>
+<li><strong>estimable parameter</strong> - combination of unknowns that the observations do determine, for example the clock plus a code bias (chapter 8)</li>
+<li><strong>ETRS89</strong> - European reference system that moves with the stable part of the Eurasian plate and agreed with the ITRS at 1989.0; realised by the ETRF frames (chapter 3)</li>
+<li><strong>extended Kalman filter</strong> - filter for nonlinear observations that are linearised at the predicted state (chapter 5)</li>
+<li><strong>extra-wide lane</strong> - difference of the phases of two close frequencies, with a wavelength of several metres (chapters 16 and 19)</li>
+<li><strong>extrapolation</strong> - use of the corrections outside the network; noise and error grow without limit (chapter 21)</li>
+<li><strong>F-distribution</strong> - distribution of the ratio of two independent estimated variances; gives the size of an error ellipse whose variance factor was estimated (chapter 22)</li>
+<li><strong>FDMA</strong> - frequency division multiple access: all satellites use the same code on different frequencies, as the classical GLONASS signals do (chapter 6)</li>
+<li><strong>FDMA (frequency division)</strong> - satellites are separated by their carrier frequency; used by the older GLONASS signals (chapter 20)</li>
+<li><strong>fixed failure rate</strong> - choice of the threshold of the ratio test such that wrong integers are accepted with a given small probability (chapter 17)</li>
+<li><strong>fixed solution</strong> - solution in which the ambiguities are set to integers; its precision is conditional on these being right (chapter 17)</li>
+<li><strong>flattening</strong> - relative difference of the two axes of the ellipsoid, 1/298.257 for the Earth (chapter 3)</li>
+<li><strong>flicker noise</strong> - noise whose power is proportional to 1/f; has a long memory and no time scale of its own (chapter 24)</li>
+<li><strong>float ambiguity</strong> - ambiguity estimated as a real number, without using that it is related to integers (chapters 15 and 17)</li>
+<li><strong>float solution</strong> - solution in which the ambiguities are estimated as real numbers (chapter 17)</li>
+<li><strong>fractional cycle bias (FCB)</strong> - satellite bias of the wide or narrow lane, reduced to a fraction of a cycle (chapter 19)</li>
+<li><strong>fractional differencing</strong> - differencing &quot;a fraction of a time&quot;; turns power-law noise into white noise and gives its covariance matrix (chapter 24)</li>
+<li><strong>free network</strong> - adjustment without fixed stations (chapter 22)</li>
+<li><strong>frequency channel number</strong> - whole number from -7 to +6 that fixes the frequencies of a GLONASS satellite (chapter 20)</li>
+<li><strong>frequency error</strong> - relative deviation of an oscillator from its nominal frequency; makes a clock gain or lose time in proportion to the elapsed time (chapter 2)</li>
+<li><strong>gain</strong> - factor (matrix) with which the difference between observation and prediction corrects the estimate (chapter 4)</li>
+<li><strong>Gauss-Markov process</strong> - process with constant variance whose correlation falls exponentially with the time difference (chapter 5)</li>
+<li><strong>Gauss-Newton method</strong> - solution of a nonlinear least-squares problem by repeated linearisation (chapter 4)</li>
+<li><strong>GEO, IGSO, MEO</strong> - geostationary, inclined geosynchronous and medium Earth orbit (chapter 20)</li>
+<li><strong>geocentric latitude</strong> - angle at the centre of the Earth between the equator and the point (chapter 3)</li>
+<li><strong>geodetic latitude</strong> - angle between the plane of the equator and the normal of the ellipsoid; the latitude of maps (chapter 3)</li>
+<li><strong>geoid</strong> - surface that the sea at rest would have, continued under the land; zero of the heights above sea level (chapter 3)</li>
+<li><strong>geometry-free combination</strong> - difference of the observations of two frequencies; contains only the ionosphere, ambiguities and biases (chapter 8)</li>
+<li><strong>global ionosphere map (GIM)</strong> - map of the vertical electron content of the whole Earth, computed from the data of permanent stations (chapter 10)</li>
+<li><strong>GMST</strong> - Greenwich mean sidereal time; the angle between the zero meridian and the vernal equinox (chapter 2)</li>
+<li><strong>GNSS</strong> - global navigation satellite system; the general name for GPS, GLONASS, Galileo, BeiDou and similar systems (chapter 1)</li>
+<li><strong>GPS time (GPST)</strong> - time scale of GPS without leap seconds, TAI minus 19 s; since 2017 18 s ahead of UTC (chapter 2)</li>
+<li><strong>GPS week, seconds of week</strong> - number of weeks since 6 January 1980, and seconds since the beginning of the week on Sunday, 0 hours (chapter 2)</li>
+<li><strong>GPT2w, GPT3</strong> - empirical models of pressure, temperature, humidity and mapping coefficients on a global grid with annual and semi-annual terms; they describe the climate, not the weather (chapter 9)</li>
+<li><strong>gradient</strong> - vector of the partial derivatives of a function; points uphill and is perpendicular to the lines of equal value (appendix A)</li>
+<li><strong>GRAPHIC</strong> - mean of code and phase on one frequency, free of the ionosphere, with half of the code noise and an ambiguity (chapter 16)</li>
+<li><strong>gravitational frequency shift</strong> - faster rate of a clock that is higher in the gravity field, 46 microseconds per day for GPS satellites (chapter 2)</li>
+<li><strong>Green's function</strong> - displacement as a function of the distance from a unit load; used to add up the effect of all loads (chapter 12)</li>
+<li><strong>ground track</strong> - path of the point on the Earth directly below a satellite (chapter 7)</li>
+<li><strong>group delay (TGD, BGD)</strong> - delay between the signals of a satellite, broadcast so that users of one frequency can correct the satellite clock (chapter 13)</li>
+<li><strong>group velocity</strong> - speed of a change of the wave, such as the code; in the ionosphere smaller than the speed of light in vacuum (chapter 10)</li>
+<li><strong>gyration frequency</strong> - frequency with which an electron circles around a magnetic field line, 28 GHz per tesla (chapter 10)</li>
+<li><strong>Hatanaka compression</strong> - compact form of observation files that stores differences between epochs, without loss (chapter 6)</li>
+<li><strong>Hatch filter</strong> - running mean of the code whose earlier values are carried forward with the changes of the phase (chapter 13)</li>
+<li><strong>height correction (of a mapping function)</strong> - term added to the hydrostatic mapping function for stations above sea level (chapter 9)</li>
+<li><strong>holding</strong> - using the integers of the last accepted solution as long as the float solution does not contradict them (chapter 19)</li>
+<li><strong>hydrostatic delay (ZHD)</strong> - part of the tropospheric delay that is proportional to the total density of the air and follows from the surface pressure; in the zenith about 2.3 m at sea level (chapter 9)</li>
+<li><strong>hydrostatic equation</strong> - relation dP = -density x gravity x dh between the pressure and the weight of the air (chapter 9)</li>
+<li><strong>IGRF</strong> - International Geomagnetic Reference Field, model of the magnetic field of the Earth with spherical harmonics up to degree 13 (chapter 10)</li>
+<li><strong>IGS</strong> - International GNSS Service, a federation of agencies that provides orbits, clocks and other products (chapter 7)</li>
+<li><strong>IGS20</strong> - realisation of ITRF2020 by selected GNSS stations; frame of the IGS products since 27 November 2022 (chapter 3)</li>
+<li><strong>inclination</strong> - angle between the orbital plane and the equator (chapter 7)</li>
+<li><strong>independent baselines</strong> - baselines that do not follow from each other; n-1 for n stations observing at the same time (chapter 22)</li>
+<li><strong>inertial system</strong> - coordinate system whose axes do not rotate with respect to the stars; in it the laws of motion have their simplest form (chapter 3)</li>
+<li><strong>inner constraints</strong> - conditions that keep the centre of the approximate coordinates; they give the smallest variances on average (chapter 22)</li>
+<li><strong>innovation</strong> - observation minus its prediction; the new information in an observation (chapter 5)</li>
+<li><strong>integer ambiguity</strong> - the unknown whole number of carrier waves in a phase observation (chapter 17)</li>
+<li><strong>integer least squares (ILS)</strong> - search for the integer vector that is nearest to the float solution in the metric of its covariance matrix; the estimator with the highest success rate (chapter 17)</li>
+<li><strong>integer recovery clock</strong> - satellite clock that contains the narrow-lane bias, so that the ambiguities of the user become integers (chapter 19)</li>
+<li><strong>integer rounding</strong> - replacing each float ambiguity by the nearest integer, without regard to correlations (chapter 17)</li>
+<li><strong>integrated water vapour (IWV)</strong> - mass of water vapour above one square metre (chapter 23)</li>
+<li><strong>inter-frequency bias</strong> - part of the phase or code of a receiver that depends on the frequency channel of the GLONASS satellite (chapter 20)</li>
+<li><strong>inter-frequency bias rate</strong> - change of the phase bias per channel number, in metres; cancels between receivers of the same make (chapter 20)</li>
+<li><strong>inter-frequency clock bias (IFCB)</strong> - time-dependent difference between satellite clocks that are derived from different pairs of frequencies (chapter 16)</li>
+<li><strong>inter-system bias</strong> - difference between the receiver clock errors of two satellite systems (chapter 2)</li>
+<li><strong>inter-system bias (ISB)</strong> - difference between the receiver clock as seen by two constellations, caused by their time scales and by delays in the receiver (chapter 13)</li>
+<li><strong>IONEX</strong> - file format for ionosphere maps (chapter 10)</li>
+<li><strong>ionosphere</strong> - layer of the upper atmosphere, about 60 to 1000 km high, in which solar radiation has created free electrons (chapter 10)</li>
+<li><strong>ionosphere-free combination</strong> - sum of the observations of two frequencies with factors that cancel the first-order ionosphere; three times the noise (chapter 8)</li>
+<li><strong>ITRF</strong> - International Terrestrial Reference Frame, made from VLBI, satellite laser ranging, GNSS and DORIS (chapter 3)</li>
+<li><strong>Jacobian matrix</strong> - matrix of the partial derivatives of several functions with respect to several variables (appendix A)</li>
+<li><strong>Joseph form</strong> - formula for the covariance after the update that is valid for any gain and keeps the matrix positive (chapter 5)</li>
+<li><strong>Kalman filter</strong> - recursive least squares for unknowns that change with time: prediction and update in turn (chapter 5)</li>
+<li><strong>Kepler's equation</strong> - relation between the mean and the eccentric anomaly, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathcal" style="margin-right:0.0894em;">E</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">sin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathcal" style="margin-right:0.0894em;">E</span></span></span></span>, solved by iteration (chapter 7)</li>
+<li><strong>Keplerian elements</strong> - six numbers that describe an orbit: semi-major axis, eccentricity, inclination, node, argument of perigee and an anomaly (chapter 7)</li>
+<li><strong>Klobuchar model</strong> - ionosphere model with eight coefficients that GPS broadcasts for receivers with one frequency (chapter 10)</li>
+<li><strong>lag</strong> - delay with which an estimate follows a change of the true value if the process noise is too small (chapter 5)</li>
+<li><strong>Lagrange interpolation</strong> - polynomial through given points; used for precise orbits, accurate in the middle of the points only (chapter 7)</li>
+<li><strong>Lagrange multiplier</strong> - auxiliary unknown for finding a minimum under a condition (appendix A)</li>
+<li><strong>LAMBDA</strong> - least-squares ambiguity decorrelation adjustment: decorrelation followed by a search in an ellipsoid (chapter 17)</li>
+<li><strong>latency</strong> - time between the observations and the availability of a product (chapter 15)</li>
+<li><strong>leap second</strong> - additional second in UTC at the end of June or December (chapter 2)</li>
+<li><strong>least squares</strong> - choice of the unknowns for which the weighted sum of the squares of the residuals is smallest (chapter 4)</li>
+<li><strong>Legendre polynomials</strong> - polynomials that appear in the expansion of the inverse distance; the second one is (3x^2 - 1)/2 (chapter 12)</li>
+<li><strong>levelling</strong> - shifting a precise phase curve by its mean difference to the code, to make it absolute (chapter 8)</li>
+<li><strong>linear combination model</strong> - interpolation with weights of minimum norm that reproduce constant and linear errors exactly (chapter 21)</li>
+<li><strong>linearisation</strong> - replacing a function near a point by its value and its first derivatives (appendix A)</li>
+<li><strong>loading</strong> - deformation of the crust under the changing weight of water, snow and air (chapter 24)</li>
+<li><strong>loop, misclosure</strong> - closed way over several baselines; the sum of their vectors, which would be zero without errors (chapter 22)</li>
+<li><strong>loss-of-lock indicator (LLI)</strong> - digit in observation files that reports a possible interruption of the phase (chapter 6)</li>
+<li><strong>Love number, Shida number</strong> - factors h and l between the equilibrium tide and the vertical and horizontal displacement of the real Earth, 0.61 and 0.085 for degree 2 (chapter 12)</li>
+<li><strong>mapping function</strong> - ratio of the delay along a slanted path to the delay in the zenith, as a function of the elevation (chapter 9)</li>
+<li><strong>marker</strong> - physical point on the ground whose coordinates are determined (chapter 11)</li>
+<li><strong>masking</strong> - an error is not found because it hides behind other errors, a wide limit or too little redundancy (chapter 14)</li>
+<li><strong>master station</strong> - reference station whose observations serve as the base; the errors of the others are given relative to it (chapter 21)</li>
+<li><strong>master-auxiliary concept (MAC)</strong> - the corrections of the auxiliary stations themselves are sent, the rover interpolates (chapter 21)</li>
+<li><strong>maximum likelihood</strong> - choice of the parameters for which the observed data are most probable (chapter 24)</li>
+<li><strong>mean temperature of the water vapour</strong> - average of the temperature weighted with the density of the vapour; needed to convert between vapour pressure, wet delay and water content (chapter 9)</li>
+<li><strong>median</strong> - middle one of the sorted values; insensitive to outliers (chapter 4)</li>
+<li><strong>median absolute deviation</strong> - median of the absolute deviations from the median; times 1.4826 an estimate of the standard deviation (chapter 24)</li>
+<li><strong>Melbourne-Wübbena combination</strong> - wide lane of the phases minus narrow lane of the codes; gives the wide-lane ambiguity without geometry and ionosphere (chapter 8)</li>
+<li><strong>MIDAS</strong> - velocity as the median of the slopes of all pairs of positions one year apart (chapter 24)</li>
+<li><strong>misfit</strong> - residual of a satellite divided by the root of its redundancy number, to be compared with the limit for one observation (chapter 14)</li>
+<li><strong>modified Julian date (MJD)</strong> - number of days since 17 November 1858, 0 hours (chapter 2)</li>
+<li><strong>motion model</strong> - description of a time series by offset, velocity, seasonal motion and steps (chapter 24)</li>
+<li><strong>multipath</strong> - reception of a signal on several ways at once, directly and after reflections (chapter 11)</li>
+<li><strong>nadir angle</strong> - angle at the satellite between the directions to the receiver and to the centre of the Earth, at most 14 degrees for GPS (chapter 7)</li>
+<li><strong>narrow lane</strong> - sum of two phases in cycles; its wavelength of 10.7 cm is that of the second step of ambiguity resolution (chapter 8)</li>
+<li><strong>narrow-lane ambiguity</strong> - the integer that remains in the ionosphere-free ambiguity when the wide lane is known, with a wavelength of about 11 cm (chapter 19)</li>
+<li><strong>navigation message</strong> - data sent by a satellite at a low rate: orbit, clock error, time, health, ionosphere model (chapter 6)</li>
+<li><strong>network</strong> - set of points connected by more baselines than necessary (chapter 22)</li>
+<li><strong>network RTK</strong> - relative positioning with corrections from a network of reference stations around the user (chapter 21)</li>
+<li><strong>Newton's method</strong> - solving a nonlinear equation by repeated linearisation (appendix A)</li>
+<li><strong>noon turn, midnight turn</strong> - fast rotation of a satellite by up to 180 degrees when it passes the points of its orbit nearest to and farthest from the Sun at a small beta angle (chapter 11)</li>
+<li><strong>normal equations</strong> - the system <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7079em;"></span><span class="mord mathbf">N</span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7079em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathbf">x</span></span><span style="top:-3.0134em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">^</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathbf">b</span></span></span></span> with <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6861em;"></span><span class="mord mathbf">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8491em;"></span><span class="mord"><span class="mord mathbf">A</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span><span class="mord mathbf">WA</span></span></span></span> whose solution is the least-squares estimate (chapter 4)</li>
+<li><strong>nuisance parameter</strong> - unknown that is needed for the model but not of interest, such as the receiver clock (chapter 4)</li>
+<li><strong>null space</strong> - all changes of the unknowns that leave the computed observations unchanged (chapter 16)</li>
+<li><strong>observable-specific bias (OSB)</strong> - correction for one signal of one satellite, subtracted from the observation (chapter 19)</li>
+<li><strong>observation code</strong> - three characters of RINEX 3 for the type, the band and the tracking mode of an observation, for example C1C or L5Q (chapter 6)</li>
+<li><strong>observation equation</strong> - formula that expresses an observation by the position, the clocks and all other influences (chapter 8)</li>
+<li><strong>observation-space representation</strong> - corrections as the sum of all errors at a place (chapter 21)</li>
+<li><strong>observed minus computed</strong> - difference between an observation and the value that the model gives for the approximate unknowns (chapter 4)</li>
+<li><strong>ocean tide loading</strong> - displacement of the crust by the changing weight of the tidal water masses (chapter 12)</li>
+<li><strong>one-way ranging</strong> - measuring a distance by listening only; transmitter and receiver read different clocks, so the receiver clock error is an additional unknown and a fourth satellite is needed (chapter 1)</li>
+<li><strong>ORBEX</strong> - file format for the attitude of satellites as quaternions (chapter 11)</li>
+<li><strong>orbit and clock products</strong> - published positions and clock errors of the satellites, more accurate than the broadcast ones (chapters 7 and 15)</li>
+<li><strong>orbit-normal mode</strong> - orientation in which the panel axis stays perpendicular to the orbital plane (chapter 11)</li>
+<li><strong>orthogonal matrix</strong> - matrix whose transpose is its inverse, for example a rotation matrix (appendix A)</li>
+<li><strong>OSB</strong> - observable-specific bias: bias of one signal relative to the satellite clock of a product; it is subtracted from the observation (chapter 8)</li>
+<li><strong>outlier</strong> - single observation with an error far beyond the assumed accuracy (chapter 14)</li>
+<li><strong>partial ambiguity resolution</strong> - fixing only the subset of ambiguities that is determined well enough (chapter 17)</li>
+<li><strong>perigee</strong> - point of the orbit closest to the Earth (chapter 7)</li>
+<li><strong>permanent tide</strong> - mean value of the tidal deformation; it makes the Earth slightly flatter (chapter 12)</li>
+<li><strong>perturbation</strong> - deviation of an orbit from the Kepler ellipse, caused by the flattening of the Earth, Moon, Sun and the pressure of light (chapter 7)</li>
+<li><strong>phase bias</strong> - delay of the carrier in the electronics and initial phases; it makes estimated ambiguities non-integer (chapter 8)</li>
+<li><strong>phase centre offset (PCO)</strong> - vector from the antenna reference point (receiver) or the centre of mass (satellite) to the mean phase centre of a frequency (chapter 11)</li>
+<li><strong>phase centre variation (PCV)</strong> - correction of the phase for the direction of the signal, in addition to the offset (chapter 11)</li>
+<li><strong>phase lock loop (PLL)</strong> - control circuit that keeps the carrier replica of the receiver in phase with the received carrier (chapter 6)</li>
+<li><strong>phase observation</strong> - measurement of the phase of the carrier wave; noise of millimetres, but an unknown whole number of waves (chapter 1)</li>
+<li><strong>phase velocity</strong> - speed of the crests of a wave; in the ionosphere larger than the speed of light in vacuum (chapter 10)</li>
+<li><strong>phase wind-up</strong> - change of the observed phase caused by the relative rotation of the transmitting and the receiving antenna; one cycle per turn on every frequency (chapter 11)</li>
+<li><strong>pierce point</strong> - point at which the signal path crosses the shell of the single layer model (chapter 10)</li>
+<li><strong>pilot component</strong> - part of a signal without data, which can be tracked for longer averaging times (chapter 6)</li>
+<li><strong>pivot satellite</strong> - satellite that is subtracted from the values of a station to remove everything common to its satellites (chapter 21)</li>
+<li><strong>plasma bubble</strong> - region of low electron density that rises through the ionosphere near the magnetic equator after sunset (chapter 23)</li>
+<li><strong>plasma frequency</strong> - natural frequency of the free electrons, about 9 MHz at the maximum of the ionosphere; waves below it are reflected (chapter 10)</li>
+<li><strong>plasmasphere</strong> - thin plasma above the ionosphere up to the height of the navigation satellites (chapter 23)</li>
+<li><strong>plate motion</strong> - rotation of a tectonic plate, which moves its stations by centimetres per year in the ITRF (chapter 24)</li>
+<li><strong>plate motion model</strong> - rotation vectors of the tectonic plates, from which the velocity of a point far from the plate boundaries follows (chapter 3)</li>
+<li><strong>polar motion</strong> - movement of the axis of rotation with respect to the crust of the Earth, on a curve of some ten metres diameter (chapter 3)</li>
+<li><strong>pole tide</strong> - deformation caused by the change of the centrifugal force due to polar motion (chapter 12)</li>
+<li><strong>position vector convention</strong> - sign convention of the rotations in which the points are rotated and the axes stay; the opposite one is the coordinate frame convention (chapter 3)</li>
+<li><strong>positive definite</strong> - property of a symmetric matrix whose quadratic form is positive for all vectors except zero; every regular covariance matrix has it (appendix A)</li>
+<li><strong>post-fit residual</strong> - residual computed after the update of the filter (chapter 14)</li>
+<li><strong>power spectrum</strong> - strength of the variations of a series as a function of their frequency (chapter 24)</li>
+<li><strong>ppm</strong> - part per million; 1 ppm of a baseline is 1 mm per kilometre (chapter 18)</li>
+<li><strong>PPP-AR</strong> - precise point positioning with ambiguity resolution, by means of satellite phase biases from a network (chapter 19)</li>
+<li><strong>PPP-RTK</strong> - precise point positioning with additional precise corrections of the atmosphere from a regional network (chapters 16 and 21)</li>
+<li><strong>precipitable water vapour (PWV)</strong> - height of the water column if all vapour above a place condensed; 1 mm equals 1 kg per square metre (chapter 23)</li>
+<li><strong>precise point positioning (PPP)</strong> - positioning with one receiver, code and phase, and precise orbits and clocks (chapter 1)</li>
+<li><strong>precision and accuracy</strong> - agreement of repeated results with each other, and agreement with the truth (chapter 1)</li>
+<li><strong>process noise</strong> - assumed random change of a state between two epochs, given as a variance (chapter 5)</li>
+<li><strong>propagation of covariances</strong> - rule for the covariance matrix of calculated quantities, equation (A.37) (appendix A)</li>
+<li><strong>pseudo-inverse</strong> - generalisation of the inverse for singular matrices; the covariance of a free network (chapter 22)</li>
+<li><strong>pseudo-observation</strong> - previous knowledge that is written as an observation with a value and a variance (chapter 4)</li>
+<li><strong>pseudorange</strong> - travel time of the signal, as read from the two clocks, times the speed of light; distance plus receiver clock error minus satellite clock error, equation (1.5) (chapter 1)</li>
+<li><strong>pull-in region</strong> - all float vectors that an estimator assigns to the same integer vector (chapter 17)</li>
+<li><strong>quality indicator</strong> - number sent with the corrections that tells the rover how uncertain they are (chapter 21)</li>
+<li><strong>quaternion</strong> - four numbers with the square sum one that describe a rotation (chapter 11)</li>
+<li><strong>radius of curvature in the prime vertical</strong> - distance from the ellipsoid to the axis of rotation along the normal (chapter 3)</li>
+<li><strong>radome</strong> - cover that protects an antenna; it is part of the antenna type because it delays the signal (chapter 11)</li>
+<li><strong>RAIM</strong> - receiver autonomous integrity monitoring: finding a wrong range from the residuals of a redundant position (chapter 13)</li>
+<li><strong>random walk</strong> - process that changes by independent steps; its variance grows in proportion to the time; noise given in m/sqrt(s) (chapter 5)</li>
+<li><strong>range rate</strong> - change of the distance between satellite and receiver per second (chapter 13)</li>
+<li><strong>range residual</strong> - observed minus computed range after the adjustment (chapter 13)</li>
+<li><strong>rank</strong> - number of independent rows or columns of a matrix (appendix A)</li>
+<li><strong>rank defect</strong> - number of independent changes of the unknowns that do not change any observation; makes the normal matrix singular (chapter 4)</li>
+<li><strong>ratio test</strong> - acceptance test that compares the squared distances of the second-best and the best integer vector (chapter 17)</li>
+<li><strong>ray tracing</strong> - computation of the path and delay of a signal step by step through the layers of a refractivity profile (chapter 9)</li>
+<li><strong>reanalysis</strong> - weather model that is fitted to all observations of the past in a uniform way, such as ERA5 (chapter 23)</li>
+<li><strong>receiver bias calibration</strong> - separation of the constant receiver bias from the electron content by its different dependence on the elevation, or with a map (chapter 23)</li>
+<li><strong>receiver clock error</strong> - difference between the time shown by the receiver and the true time, positive if the clock is ahead; the same for all satellites at one moment (chapter 1)</li>
+<li><strong>redundancy</strong> - number of observations minus number of unknowns; also called degrees of freedom (chapter 4)</li>
+<li><strong>redundancy number</strong> - part of an error of an observation that becomes visible in its own residual, between 0 and 1 (chapter 4)</li>
+<li><strong>reference frame</strong> - realisation of a reference system by points with coordinates at an epoch and velocities, for example ITRF2020 (chapter 3)</li>
+<li><strong>reference satellite</strong> - satellite to which the double differences refer; its choice does not change the result (chapter 18)</li>
+<li><strong>reference system</strong> - definition of origin, scale and orientation of coordinates (chapter 3)</li>
+<li><strong>refractive index</strong> - ratio of the speed of light in vacuum to the speed of the wave in a medium (chapter 9)</li>
+<li><strong>refractivity</strong> - refractive index minus one, times one million; about 300 for air at sea level (chapter 9)</li>
+<li><strong>relative positioning</strong> - positioning with respect to a second receiver at a known place; the error of the satellite clocks cancels (chapter 1)</li>
+<li><strong>relativistic clock correction</strong> - periodic error of a satellite clock on an eccentric orbit, up to 15 m, computed by the user (chapter 7)</li>
+<li><strong>reliability</strong> - ability of a network to reveal errors of its observations and to limit the effect of undetected ones (chapter 22)</li>
+<li><strong>residual</strong> - observed minus adjusted value of an observation (chapter 4)</li>
+<li><strong>restricted likelihood</strong> - likelihood that takes into account that the parameters of the model were estimated from the same data (chapter 24)</li>
+<li><strong>RMS</strong> - root mean square of errors with respect to a reference; contains a constant offset, unlike the standard deviation (appendix A)</li>
+<li><strong>robust</strong> - hardly influenced by a few wrong values, like a median (chapter 24)</li>
+<li><strong>ROT, ROTI</strong> - rate of change of the electron content, and its standard deviation in five minutes; a measure of ionospheric irregularities (chapters 10 and 23)</li>
+<li><strong>ROTI</strong> - standard deviation of the rate of change of the TEC over five minutes; measure of ionospheric irregularities (chapter 10)</li>
+<li><strong>rover</strong> - receiver whose position is determined relative to a base, moving or not (chapter 18)</li>
+<li><strong>RTK</strong> - real-time kinematic positioning: baselines with fixed integers for a moving rover in real time (chapter 18)</li>
+<li><strong>Runge-Kutta method</strong> - numerical integration of differential equations with four evaluations per step; error proportional to the fourth power of the step (chapter 7)</li>
+<li><strong>S-basis</strong> - choice of the unknowns that are fixed to remove a rank defect; it determines what the other unknowns mean (chapter 16)</li>
+<li><strong>Sagnac effect</strong> - change of the measured distance by the rotation of the Earth during the travel of the signal, up to 40 m (chapter 7)</li>
+<li><strong>satellite-induced code variation</strong> - elevation-dependent code error of BeiDou-2 satellites, more than 1 m from horizon to zenith on B1I (chapter 20)</li>
+<li><strong>satellite-induced code variations</strong> - errors of the code of BeiDou-2 satellites that depend on the elevation and originate in the satellite (chapter 15)</li>
+<li><strong>scintillation</strong> - rapid fluctuations of amplitude and phase caused by small structures of the ionosphere (chapter 10)</li>
+<li><strong>seasonal motion</strong> - annual and semi-annual oscillation of a station, mostly from changing loads (chapter 24)</li>
+<li><strong>second-order effect of the ionosphere</strong> - part of the ionospheric effect proportional to 1/f^3, caused by the magnetic field of the Earth; it remains in the ionosphere-free combination (chapter 10)</li>
+<li><strong>secular pole</strong> - linearly moving mean position of the pole from which the pole tide is counted (chapter 12)</li>
+<li><strong>semi-major axis</strong> - half of the longest diameter of an ellipse; it alone determines the period of the orbit (chapter 7)</li>
+<li><strong>session</strong> - continuous span of observations that is processed together (chapter 15)</li>
+<li><strong>Shapiro delay</strong> - additional travel time of a signal in the gravity field of the Earth, 13 to 19 mm (chapter 8)</li>
+<li><strong>sidereal day</strong> - duration of one rotation of the Earth with respect to the stars, 86 164.1 s (chapter 2)</li>
+<li><strong>signature</strong> - the way in which an unknown acts on the observations, for example as a function of the elevation; unknowns with similar signatures are hard to separate (chapter 15)</li>
+<li><strong>similarity transformation</strong> - change of coordinates by three translations, three rotations and a scale; with their rates 14 parameters (chapter 3)</li>
+<li><strong>single difference</strong> - difference of the observations of two receivers to the same satellite; free of the satellite clock and biases (chapter 18)</li>
+<li><strong>single layer model</strong> - simplification in which all electrons are concentrated in a thin shell, usually at a height of 350 to 450 km (chapter 10)</li>
+<li><strong>single point positioning (SPP)</strong> - position of one receiver from the code observations of one epoch and the broadcast ephemerides; accurate to a metre or two (chapter 13)</li>
+<li><strong>single, double, triple difference</strong> - differences between receivers, additionally between satellites, additionally between epochs; they cancel clocks, biases and ambiguities (chapter 8)</li>
+<li><strong>slant and vertical TEC</strong> - electron content along the path to a satellite, and in the vertical direction (chapters 10 and 23)</li>
+<li><strong>slant delay</strong> - ionospheric or tropospheric delay in the direction of the satellite (chapters 9, 10 and 16)</li>
+<li><strong>smallest detectable error</strong> - error of an observation that a test finds with a given probability, e.g. 80 %; also minimal detectable bias (chapter 4)</li>
+<li><strong>smoother</strong> - backward pass that improves the state of every epoch with the later observations (chapter 5)</li>
+<li><strong>solid Earth tide</strong> - periodic deformation of the solid Earth by Moon and Sun, in height up to 55 cm peak to peak at the equator, 45 cm in central Europe (chapter 12)</li>
+<li><strong>SP3</strong> - file format for precise satellite positions at regular epochs, referred to the centre of mass (chapter 7)</li>
+<li><strong>spectral index</strong> - exponent of the power law of a noise: 0 white, 1 flicker, 2 random walk (chapter 24)</li>
+<li><strong>spherical harmonics</strong> - set of wave-like functions on a sphere, from which any pattern on a sphere can be composed (chapter 10)</li>
+<li><strong>spread spectrum</strong> - technique of sending few data with a fast code in a large bandwidth, so that the receiver can lift the signal out of the noise by correlation (chapter 6)</li>
+<li><strong>spring tide, neap tide</strong> - large tide at new and full moon, when Sun and Moon act together, and small tide at half moon (chapter 12)</li>
+<li><strong>standard atmosphere</strong> - fixed average profile of pressure and temperature with height, 1013.25 hPa and 15 °C at sea level (chapter 9)</li>
+<li><strong>standard deviation</strong> - square root of the variance; typical size of a random deviation from the mean (appendix A)</li>
+<li><strong>standard ellipse</strong> - error ellipse with one standard deviation along its axes; contains 39 % of the errors (chapter 22)</li>
+<li><strong>standardised residual</strong> - residual divided by its own standard deviation (chapter 22)</li>
+<li><strong>state vector</strong> - all unknowns that a filter carries from epoch to epoch (chapter 5)</li>
+<li><strong>state-space representation</strong> - corrections separated by cause: orbits, clocks, biases, ionosphere, troposphere (chapter 21)</li>
+<li><strong>static / kinematic</strong> - processing with one constant position for all epochs, or with a new position at every epoch (chapter 15)</li>
+<li><strong>steady state</strong> - condition of a filter in which gain and variances no longer change (chapter 5)</li>
+<li><strong>step</strong> - sudden displacement in a series, by an earthquake or a change of the antenna (chapter 24)</li>
+<li><strong>Student's distribution</strong> - distribution of a standard normal variable divided by the root of an independent estimated variance (chapter 22)</li>
+<li><strong>success rate</strong> - probability that the estimated integers are the true ones, calculated from the covariance matrix (chapter 17)</li>
+<li><strong>swamping</strong> - good observations look bad because a wrong one has pulled the solution (chapter 14)</li>
+<li><strong>TAI</strong> - international atomic time, the mean of several hundred atomic clocks (chapter 2)</li>
+<li><strong>TEC, TECU</strong> - total electron content along a path; 1 TECU is 10^16 electrons per square metre (chapters 10 and 23)</li>
+<li><strong>TECU</strong> - unit of the electron content, 10^16 electrons per square metre; 1 TECU delays the code on L1 by 16 cm (chapter 10)</li>
+<li><strong>tidal constituent</strong> - pure oscillation with a fixed frequency; the tide is a sum of many of them, such as M2, S2, K1, O1 (chapter 12)</li>
+<li><strong>tidal force</strong> - difference between the attraction of a body at a point of the Earth and at the centre of the Earth (chapter 12)</li>
+<li><strong>tidal potential</strong> - function whose gradient is the tidal acceleration; its largest part is of degree 2 (chapter 12)</li>
+<li><strong>tide-free, mean-tide coordinates</strong> - coordinates without and with the permanent tidal displacement; ITRF coordinates are tide free (chapter 12)</li>
+<li><strong>time dilation</strong> - slowing down of a moving clock, 7 microseconds per day for GPS satellites (chapter 2)</li>
+<li><strong>time of emission</strong> - moment at which the signal left the satellite; the satellite position must be computed for it (chapter 7)</li>
+<li><strong>time series</strong> - positions of a station at many epochs, given as east, north and up relative to a reference position (chapter 24)</li>
+<li><strong>time tag</strong> - the time that a receiver writes to an epoch; it contains the error of the receiver clock (chapter 18)</li>
+<li><strong>time to first fix</strong> - time from the start of the observation to the first accepted integer solution (chapter 19)</li>
+<li><strong>total electron content (TEC)</strong> - number of free electrons in a column of one square metre along the signal path (slant, STEC) or vertically (VTEC) (chapter 10)</li>
+<li><strong>transition matrix</strong> - describes how the state continues from one epoch to the next without disturbance (chapter 5)</li>
+<li><strong>travelling ionospheric disturbance</strong> - wave in the electron density, tens to hundreds of kilometres long, that interpolation between distant stations misses (chapter 21)</li>
+<li><strong>tree</strong> - selection of n-1 baselines that connects n stations without a loop (chapter 22)</li>
+<li><strong>tropospheric gradient</strong> - measure of the horizontal change of the refractivity above a station, in the north and east direction; acts like a tilt of the atmosphere (chapter 9)</li>
+<li><strong>true, eccentric and mean anomaly</strong> - three angles for the position in the ellipse: seen from the Earth, seen from the centre on the auxiliary circle, and growing uniformly with time (chapter 7)</li>
+<li><strong>TT</strong> - terrestrial time, TAI plus 32.184 s; used for the positions of Sun and Moon (chapter 2)</li>
+<li><strong>uncombined processing</strong> - processing of the original observations of every frequency, with the slant ionospheric delay of each satellite as an unknown (chapter 16)</li>
+<li><strong>unit vector</strong> - vector of length one; describes a direction (appendix A)</li>
+<li><strong>unit vector to the satellite</strong> - vector of length one from the receiver to the satellite; its negative components are the derivatives of the distance (chapter 1)</li>
+<li><strong>user equivalent range error</strong> - sum of all errors that remain in a pseudorange after the corrections, projected on the range (chapter 13)</li>
+<li><strong>UT1</strong> - universal time, the rotation angle of the Earth expressed as a time (chapter 2)</li>
+<li><strong>UTC</strong> - coordinated universal time; atomic seconds, kept close to the rotation of the Earth by leap seconds (chapter 2)</li>
+<li><strong>vacuum elevation</strong> - elevation of the straight line to the satellite, as opposed to the slightly larger one under which the bent ray arrives (chapter 9)</li>
+<li><strong>variance factor</strong> - weighted sum of squares of the residuals divided by the redundancy; about 1 if the assumed accuracies are right (chapter 4)</li>
+<li><strong>velocity (of a station)</strong> - mean change of its coordinates per year, in a stated reference frame (chapter 24)</li>
+<li><strong>Vienna Mapping Functions (VMF1, VMF3)</strong> - mapping functions whose first coefficient is determined every six hours from a numerical weather model (chapter 9)</li>
+<li><strong>virtual reference station (VRS)</strong> - computed observations of a station that does not exist, next to the rover (chapter 21)</li>
+<li><strong>w-test</strong> - test of a single residual, divided by its own standard deviation, against the normal distribution (chapter 4)</li>
+<li><strong>wavelength</strong> - distance between two crests of a wave at one moment, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span>; 19 to 25 cm for navigation signals (chapter 6)</li>
+<li><strong>week rollover</strong> - return of a week number with a limited number of bits to zero, for GPS after 1024 weeks (chapter 2)</li>
+<li><strong>weight</strong> - inverse of the variance of an observation; for correlated observations the inverse of the covariance matrix (chapter 4)</li>
+<li><strong>weighted ionosphere</strong> - model in which the ionospheric delay between two receivers is an unknown with the a priori value zero and a standard deviation proportional to the distance (chapter 18)</li>
+<li><strong>wet delay (ZWD)</strong> - part of the tropospheric delay caused by water vapour beyond its weight; 0 to 40 cm in the zenith, variable, usually estimated (chapter 9)</li>
+<li><strong>white noise</strong> - values at different times are independent of each other (chapter 5)</li>
+<li><strong>white-noise clock</strong> - receiver clock that is estimated anew at every epoch without any assumption about its behaviour (chapter 15)</li>
+<li><strong>whitening</strong> - transformation of correlated observations into independent ones with variance 1 (chapter 4)</li>
+<li><strong>wide lane</strong> - difference of two phases in cycles; long wavelength (86 cm for L1 and L2) and integer ambiguity (chapter 8)</li>
+<li><strong>wide-lane ambiguity</strong> - the difference of the ambiguities on two frequencies, with a wavelength of 75 to 100 cm (chapter 19)</li>
+<li><strong>yaw steering</strong> - rotation of a satellite about the axis that points to the Earth, so that the solar panels face the Sun (chapter 11)</li>
+<li><strong>Z-transformation</strong> - change to other integer combinations of the ambiguities with an integer matrix of determinant plus or minus one (chapter 17)</li>
+<li><strong>zenith total delay (ZTD)</strong> - sum of the hydrostatic and the wet zenith delay (chapter 9)</li>
+<li><strong>zero baseline</strong> - two receivers at one antenna; a test of their noise (chapter 8)</li>
+</ul>
+
+<nav class="turn" aria-label="Next and previous chapter"><a rel="prev" href="appendix-b-constants.html"><span>Previous</span>B. Constants, frequencies and orders of magnitude</a><a rel="next" href="appendix-d-solutions.html"><span>Next</span>D. Solutions to the exercises</a></nav>
+</main>
+</div>
+<script>if (matchMedia("(max-width: 64rem)").matches) document.querySelector(".contents details").open = false;</script>
+</body>
+</html>
