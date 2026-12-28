@@ -550,8 +550,8 @@ kuzey-güney yönünde uzanır. Doğrultular da kuzey bileşeninde doğu bileşe
 </code></pre>
 <figure><img src="figures/ch15-tracks.svg" width="439" height="432" loading="lazy" alt="Uyduların bir saat boyunca gökyüzündeki izleri; çoğu kuzeyden güneye uzanır"><figcaption>47° kuzey enleminde gökyüzü: simülasyondaki uyduların günün altı ayrı zamanında bir saatlik hareketi. Oklar <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathbf">u</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span> vektörünün yatay bileşenleridir. Mavi: değişim kuzey-güney yönünde daha büyük; turuncu: doğu-batı yönünde daha büyük.</figcaption></figure>
 <p>Formal hataların oranı, doğrultu değişimlerinin oranını izler. Etki, izlerin en dik olduğu ekvatorda en güçlüdür, yüksek enlemlerde zayıflar.</p>
-<p>Bu etki yalnız formal değil, gerçektir (<a href="appendix-e-bibliography.html#ge-2008">Ge vd., 2008</a>). pygnsslab ile CODE koordinatlarına göre ölçtüğümüzde, GPS ile yapılan 192 adet bir saatlik statik oturumun RMS hatası doğuda 27.7 mm, kuzeyde 10.0 mm ve yükseklikte 25.4 mm çıkar. Ambiguity'ler tam sayılara çözülünce doğu bileşeni kuzey kadar iyidir: 3.9, 4.1 ve
-14.1 mm. Tam sayı olan bir ambiguity artık konum hatasını içine alamaz.</p>
+<p>Bu etki yalnız formal değil, gerçektir (<a href="appendix-e-bibliography.html#ge-2008">Ge vd., 2008</a>). pygnsslab ile CODE koordinatlarına göre ölçtüğümüzde, GPS ile yapılan 192 adet bir saatlik statik oturumun RMS hatası doğuda 27.2 mm, kuzeyde 10.0 mm ve yükseklikte 25.5 mm çıkar. Ambiguity'ler tam sayılara çözülünce doğu bileşeni kuzey kadar iyidir: 3.6, 4.2 ve
+14.2 mm. Tam sayı olan bir ambiguity artık konum hatasını içine alamaz.</p>
 <h2 id="158-yükseklik-saat-troposfer-ve-ambiguity">15.8 Yükseklik, saat, troposfer ve ambiguity</h2>
 <p>Bazı bilinmeyenler ölçülere benzer biçimde etki eder; filtre onları ancak <em>izlerindeki</em> (signature) farklarla ayırır:</p>
 <ul>
@@ -668,93 +668,93 @@ alçak ve yüksek uyduların kod residual'ları arasındaki farkı neredeyse 3 m
 <td>30 dakika</td>
 <td>GPS</td>
 <td style="text-align:right">384</td>
-<td style="text-align:right">58.5</td>
-<td style="text-align:right">20.9</td>
-<td style="text-align:right">44.5</td>
-<td style="text-align:right">5.1</td>
+<td style="text-align:right">58.6</td>
+<td style="text-align:right">21.1</td>
+<td style="text-align:right">44.7</td>
+<td style="text-align:right">4.9</td>
 <td style="text-align:right">5.3</td>
-<td style="text-align:right">18.0</td>
+<td style="text-align:right">17.9</td>
 </tr>
 <tr>
 <td>30 dakika</td>
 <td>GPS+Galileo</td>
 <td style="text-align:right">384</td>
-<td style="text-align:right">30.8</td>
-<td style="text-align:right">13.8</td>
-<td style="text-align:right">31.4</td>
+<td style="text-align:right">29.4</td>
+<td style="text-align:right">13.6</td>
+<td style="text-align:right">31.7</td>
+<td style="text-align:right">3.5</td>
 <td style="text-align:right">4.0</td>
-<td style="text-align:right">4.0</td>
-<td style="text-align:right">15.3</td>
+<td style="text-align:right">14.8</td>
 </tr>
 <tr>
 <td>1 saat</td>
 <td>GPS</td>
 <td style="text-align:right">192</td>
-<td style="text-align:right">27.7</td>
+<td style="text-align:right">27.2</td>
 <td style="text-align:right">10.0</td>
-<td style="text-align:right">25.4</td>
-<td style="text-align:right">3.9</td>
-<td style="text-align:right">4.1</td>
-<td style="text-align:right">14.1</td>
+<td style="text-align:right">25.5</td>
+<td style="text-align:right">3.6</td>
+<td style="text-align:right">4.2</td>
+<td style="text-align:right">14.2</td>
 </tr>
 <tr>
 <td>1 saat</td>
 <td>GPS+Galileo</td>
 <td style="text-align:right">192</td>
-<td style="text-align:right">17.8</td>
-<td style="text-align:right">7.4</td>
-<td style="text-align:right">19.1</td>
+<td style="text-align:right">17.3</td>
+<td style="text-align:right">7.1</td>
+<td style="text-align:right">19.3</td>
+<td style="text-align:right">3.1</td>
 <td style="text-align:right">3.4</td>
-<td style="text-align:right">3.2</td>
 <td style="text-align:right">13.0</td>
 </tr>
 <tr>
 <td>2 saat</td>
 <td>GPS</td>
 <td style="text-align:right">96</td>
-<td style="text-align:right">14.1</td>
-<td style="text-align:right">5.2</td>
-<td style="text-align:right">14.5</td>
-<td style="text-align:right">3.4</td>
-<td style="text-align:right">3.2</td>
-<td style="text-align:right">11.6</td>
+<td style="text-align:right">14.0</td>
+<td style="text-align:right">5.3</td>
+<td style="text-align:right">15.0</td>
+<td style="text-align:right">3.1</td>
+<td style="text-align:right">3.3</td>
+<td style="text-align:right">11.8</td>
 </tr>
 <tr>
 <td>2 saat</td>
 <td>GPS+Galileo</td>
 <td style="text-align:right">96</td>
-<td style="text-align:right">8.6</td>
-<td style="text-align:right">4.3</td>
-<td style="text-align:right">12.4</td>
-<td style="text-align:right">3.0</td>
-<td style="text-align:right">2.6</td>
-<td style="text-align:right">10.6</td>
+<td style="text-align:right">8.3</td>
+<td style="text-align:right">4.5</td>
+<td style="text-align:right">13.2</td>
+<td style="text-align:right">2.7</td>
+<td style="text-align:right">2.9</td>
+<td style="text-align:right">11.1</td>
 </tr>
 <tr>
 <td>24 saat</td>
 <td>GPS</td>
 <td style="text-align:right">8</td>
 <td style="text-align:right">4.0</td>
-<td style="text-align:right">1.3</td>
-<td style="text-align:right">5.3</td>
+<td style="text-align:right">1.5</td>
+<td style="text-align:right">5.5</td>
 <td style="text-align:right">0.6</td>
-<td style="text-align:right">1.3</td>
-<td style="text-align:right">6.5</td>
+<td style="text-align:right">1.5</td>
+<td style="text-align:right">6.6</td>
 </tr>
 <tr>
 <td>24 saat</td>
 <td>GPS+Galileo</td>
 <td style="text-align:right">8</td>
 <td style="text-align:right">1.9</td>
-<td style="text-align:right">0.9</td>
-<td style="text-align:right">4.3</td>
-<td style="text-align:right">0.6</td>
-<td style="text-align:right">1.0</td>
-<td style="text-align:right">5.1</td>
+<td style="text-align:right">1.6</td>
+<td style="text-align:right">4.2</td>
+<td style="text-align:right">0.7</td>
+<td style="text-align:right">1.8</td>
+<td style="text-align:right">4.8</td>
 </tr>
 </tbody>
 </table></div>
-<p>(Tam sayı sütunları, tam sayıların bulunduğu oturumlara aittir: 30 dakikalık oturumların %89 ve %96'sı, daha uzun oturumların hepsi.)</p>
+<p>(Tam sayı sütunları, tam sayıların bulunduğu oturumlara aittir: 30 dakikalık oturumların %88 ve %96'sı, daha uzun oturumların hepsi.)</p>
 <figure><img src="figures/ch15-session-length.svg" width="816" height="317" loading="lazy" alt="Statik PPP'nin ölçülen hatasının oturum uzunluğuna göre değişimi, float ve tam sayı"><figcaption>Tablonun şekli, yalnız GPS. Float hatalar oturum uzadıkça düşer, ilk saatlerde yaklaşık 1/t gibi. Tam sayı çözümü 30 dakika sonra iyidir ve ondan sonra az şey kazanır.</figcaption></figure>
 <p>Tablonun öğrettikleri:</p>
 <ul>
@@ -764,7 +764,7 @@ alçak ve yüksek uyduların kod residual'ları arasındaki farkı neredeyse 3 m
 <li>Tam sayılar en çok yatay bileşenlere, en başta doğuya yarar. Uzun bir oturumun yüksekliği hiçbir şey kazanmaz. Onun hataları troposferden ve antenlerden gelir.</li>
 </ul>
 <p><strong>Kinematik.</strong> Her epokta yeni bir konum varsa bir epokun uyduları üç koordinatı, saati ve troposferi yalnız faz ölçüleriyle belirlemek zorundadır. pygnsslab ile bütün bir gün boyunca duran istasyonlarda, smoothing uygulanarak, GPS ve Galileo ile ölçülen değerler: verisi kesintisiz
-altı istasyonda doğuda 5 ile 9 mm, kuzeyde 4 ile 9 mm, yükseklikte 13 ile 23 mm arası; bütün uydularda kilidi 17 kez kaybeden bir istasyonda ise 45, 23 ve 39 mm. Yalnız ileri filtre ve yalnız GPS ile aynı istasyonlar 66, 45 ve 89 mm verir; bunda başlangıçtan ve her kilit kaybından sonraki yakınsama ağır basar.</p>
+altı istasyonda doğuda 4 ile 8 mm, kuzeyde 4 ile 9 mm, yükseklikte 13 ile 23 mm arası; bütün uydularda kilidi 17 kez kaybeden bir istasyonda ise 45, 23 ve 39 mm. Yalnız ileri filtre ve yalnız GPS ile aynı istasyonlar 65, 43 ve 88 mm verir; bunda başlangıçtan ve her kilit kaybından sonraki yakınsama ağır basar.</p>
 <p><strong>Uydu sistemleri ve sinyaller.</strong> Bütün seçenekler aynı veriyle: dünyanın her yanından on iki istasyon, 2026'nın dört günü, milimetre cinsinden medyan hata, yatay / yukarı, tam sayılarla, Wuhan ürünleriyle
 (<a href="https://github.com/PyGnssLab/pygnsslab/tree/main/studies/accuracy_matrix">çalışma</a>):</p>
 <div class="scroll" tabindex="0"><table>
@@ -780,45 +780,45 @@ altı istasyonda doğuda 5 ile 9 mm, kuzeyde 4 ile 9 mm, yükseklikte 13 ile 23 
 <tbody>
 <tr>
 <td>GPS L1/L2</td>
-<td style="text-align:right">2.2 / 3.1</td>
-<td style="text-align:right">5.2 / 12.4</td>
+<td style="text-align:right">2.1 / 3.0</td>
+<td style="text-align:right">5.2 / 12.7</td>
 <td style="text-align:right">%100</td>
-<td style="text-align:right">10.4 / 20.4</td>
+<td style="text-align:right">9.2 / 19.4</td>
 </tr>
 <tr>
 <td>GPS L1/L5</td>
-<td style="text-align:right">3.0 / 5.3</td>
-<td style="text-align:right">12.8 / 26.8</td>
-<td style="text-align:right">%55</td>
-<td style="text-align:right">20.2 / 36.4</td>
+<td style="text-align:right">3.2 / 5.5</td>
+<td style="text-align:right">11.9 / 26.8</td>
+<td style="text-align:right">%59</td>
+<td style="text-align:right">19.7 / 41.2</td>
 </tr>
 <tr>
 <td>Galileo E1/E5a</td>
-<td style="text-align:right">2.8 / 2.1</td>
-<td style="text-align:right">7.0 / 14.1</td>
-<td style="text-align:right">%85</td>
-<td style="text-align:right">11.8 / 24.4</td>
+<td style="text-align:right">2.7 / 2.2</td>
+<td style="text-align:right">7.0 / 13.7</td>
+<td style="text-align:right">%91</td>
+<td style="text-align:right">11.4 / 22.6</td>
 </tr>
 <tr>
 <td>BeiDou-3 B1I/B3I</td>
-<td style="text-align:right">4.2 / 5.7</td>
-<td style="text-align:right">9.7 / 15.7</td>
-<td style="text-align:right">%82</td>
-<td style="text-align:right">15.0 / 27.2</td>
+<td style="text-align:right">4.2 / 5.6</td>
+<td style="text-align:right">10.4 / 17.6</td>
+<td style="text-align:right">%85</td>
+<td style="text-align:right">14.5 / 25.5</td>
 </tr>
 <tr>
 <td>GPS+Galileo</td>
-<td style="text-align:right">2.0 / 2.4</td>
-<td style="text-align:right">4.7 / 8.5</td>
+<td style="text-align:right">1.8 / 2.5</td>
+<td style="text-align:right">4.6 / 8.0</td>
 <td style="text-align:right">%100</td>
-<td style="text-align:right">8.0 / 15.3</td>
+<td style="text-align:right">8.1 / 15.3</td>
 </tr>
 <tr>
 <td>GPS+GLONASS+Galileo+BeiDou-3</td>
-<td style="text-align:right">2.3 / 2.4</td>
-<td style="text-align:right">4.4 / 6.5</td>
+<td style="text-align:right">2.3 / 2.6</td>
+<td style="text-align:right">4.3 / 6.6</td>
 <td style="text-align:right">%100</td>
-<td style="text-align:right">7.2 / 13.6</td>
+<td style="text-align:right">7.2 / 13.3</td>
 </tr>
 </tbody>
 </table></div>

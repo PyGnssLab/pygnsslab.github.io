@@ -550,8 +550,8 @@ north-south direction. The directions therefore change more in the north compone
 </code></pre>
 <figure><img src="figures/ch15-tracks.svg" width="439" height="432" loading="lazy" alt="Tracks of the satellites in the sky during one hour, most of them run from north to south"><figcaption>The sky above 47° north: one hour of motion of the satellites of the simulation at six times of the day. The arrows are the horizontal parts of <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathbf">u</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span>. Blue: the change is larger in north-south direction; orange: larger in east-west direction.</figcaption></figure>
 <p>The ratio of the formal errors follows the ratio of the direction changes. The effect is strongest at the equator, where the tracks are steepest, and weaker at high latitudes.</p>
-<p>The effect is real, not only formal (<a href="appendix-e-bibliography.html#ge-2008">Ge et al., 2008</a>). Measured with pygnsslab against the coordinates of CODE, 192 one-hour static sessions with GPS have an RMS error of 27.7 mm in east, 10.0 mm in north and 25.4 mm in height. With ambiguities resolved to integers, the east component is as good as north: 3.9, 4.1 and
-14.1 mm. An integer ambiguity cannot absorb an error of the position any more.</p>
+<p>The effect is real, not only formal (<a href="appendix-e-bibliography.html#ge-2008">Ge et al., 2008</a>). Measured with pygnsslab against the coordinates of CODE, 192 one-hour static sessions with GPS have an RMS error of 27.2 mm in east, 10.0 mm in north and 25.5 mm in height. With ambiguities resolved to integers, the east component is as good as north: 3.6, 4.2 and
+14.2 mm. An integer ambiguity cannot absorb an error of the position any more.</p>
 <h2 id="158-height-clock-troposphere-and-ambiguity">15.8 Height, clock, troposphere and ambiguity</h2>
 <p>Several unknowns act on the observations in a similar way, and the filter separates them only by the differences in their <em>signature</em>:</p>
 <ul>
@@ -668,93 +668,93 @@ reduced the difference of the code residuals between low and high satellites fro
 <td>30 min</td>
 <td>GPS</td>
 <td style="text-align:right">384</td>
-<td style="text-align:right">58.5</td>
-<td style="text-align:right">20.9</td>
-<td style="text-align:right">44.5</td>
-<td style="text-align:right">5.1</td>
+<td style="text-align:right">58.6</td>
+<td style="text-align:right">21.1</td>
+<td style="text-align:right">44.7</td>
+<td style="text-align:right">4.9</td>
 <td style="text-align:right">5.3</td>
-<td style="text-align:right">18.0</td>
+<td style="text-align:right">17.9</td>
 </tr>
 <tr>
 <td>30 min</td>
 <td>GPS+Galileo</td>
 <td style="text-align:right">384</td>
-<td style="text-align:right">30.8</td>
-<td style="text-align:right">13.8</td>
-<td style="text-align:right">31.4</td>
+<td style="text-align:right">29.4</td>
+<td style="text-align:right">13.6</td>
+<td style="text-align:right">31.7</td>
+<td style="text-align:right">3.5</td>
 <td style="text-align:right">4.0</td>
-<td style="text-align:right">4.0</td>
-<td style="text-align:right">15.3</td>
+<td style="text-align:right">14.8</td>
 </tr>
 <tr>
 <td>1 h</td>
 <td>GPS</td>
 <td style="text-align:right">192</td>
-<td style="text-align:right">27.7</td>
+<td style="text-align:right">27.2</td>
 <td style="text-align:right">10.0</td>
-<td style="text-align:right">25.4</td>
-<td style="text-align:right">3.9</td>
-<td style="text-align:right">4.1</td>
-<td style="text-align:right">14.1</td>
+<td style="text-align:right">25.5</td>
+<td style="text-align:right">3.6</td>
+<td style="text-align:right">4.2</td>
+<td style="text-align:right">14.2</td>
 </tr>
 <tr>
 <td>1 h</td>
 <td>GPS+Galileo</td>
 <td style="text-align:right">192</td>
-<td style="text-align:right">17.8</td>
-<td style="text-align:right">7.4</td>
-<td style="text-align:right">19.1</td>
+<td style="text-align:right">17.3</td>
+<td style="text-align:right">7.1</td>
+<td style="text-align:right">19.3</td>
+<td style="text-align:right">3.1</td>
 <td style="text-align:right">3.4</td>
-<td style="text-align:right">3.2</td>
 <td style="text-align:right">13.0</td>
 </tr>
 <tr>
 <td>2 h</td>
 <td>GPS</td>
 <td style="text-align:right">96</td>
-<td style="text-align:right">14.1</td>
-<td style="text-align:right">5.2</td>
-<td style="text-align:right">14.5</td>
-<td style="text-align:right">3.4</td>
-<td style="text-align:right">3.2</td>
-<td style="text-align:right">11.6</td>
+<td style="text-align:right">14.0</td>
+<td style="text-align:right">5.3</td>
+<td style="text-align:right">15.0</td>
+<td style="text-align:right">3.1</td>
+<td style="text-align:right">3.3</td>
+<td style="text-align:right">11.8</td>
 </tr>
 <tr>
 <td>2 h</td>
 <td>GPS+Galileo</td>
 <td style="text-align:right">96</td>
-<td style="text-align:right">8.6</td>
-<td style="text-align:right">4.3</td>
-<td style="text-align:right">12.4</td>
-<td style="text-align:right">3.0</td>
-<td style="text-align:right">2.6</td>
-<td style="text-align:right">10.6</td>
+<td style="text-align:right">8.3</td>
+<td style="text-align:right">4.5</td>
+<td style="text-align:right">13.2</td>
+<td style="text-align:right">2.7</td>
+<td style="text-align:right">2.9</td>
+<td style="text-align:right">11.1</td>
 </tr>
 <tr>
 <td>24 h</td>
 <td>GPS</td>
 <td style="text-align:right">8</td>
 <td style="text-align:right">4.0</td>
-<td style="text-align:right">1.3</td>
-<td style="text-align:right">5.3</td>
+<td style="text-align:right">1.5</td>
+<td style="text-align:right">5.5</td>
 <td style="text-align:right">0.6</td>
-<td style="text-align:right">1.3</td>
-<td style="text-align:right">6.5</td>
+<td style="text-align:right">1.5</td>
+<td style="text-align:right">6.6</td>
 </tr>
 <tr>
 <td>24 h</td>
 <td>GPS+Galileo</td>
 <td style="text-align:right">8</td>
 <td style="text-align:right">1.9</td>
-<td style="text-align:right">0.9</td>
-<td style="text-align:right">4.3</td>
-<td style="text-align:right">0.6</td>
-<td style="text-align:right">1.0</td>
-<td style="text-align:right">5.1</td>
+<td style="text-align:right">1.6</td>
+<td style="text-align:right">4.2</td>
+<td style="text-align:right">0.7</td>
+<td style="text-align:right">1.8</td>
+<td style="text-align:right">4.8</td>
 </tr>
 </tbody>
 </table></div>
-<p>(The columns refer to the sessions in which integers were found: 89 and 96 % of those of 30 minutes and all of the longer ones.)</p>
+<p>(The columns refer to the sessions in which integers were found: 88 and 96 % of those of 30 minutes and all of the longer ones.)</p>
 <figure><img src="figures/ch15-session-length.svg" width="816" height="317" loading="lazy" alt="Measured error of static PPP against the length of the session, float and integer"><figcaption>The table as a figure, GPS only. The float errors fall with the length of the session, in the first hours about like 1/t. The integer solution is good after 30 minutes and gains little afterwards.</figcaption></figure>
 <p>What the table teaches:</p>
 <ul>
@@ -763,8 +763,8 @@ reduced the difference of the code residuals between low and high satellites fro
 <li>A second constellation helps most in short sessions: more satellites, more changes of geometry at the same time.</li>
 <li>Integers help the horizontal components most, east first. The height of a long session gains nothing. Its errors come from the troposphere and the antennas.</li>
 </ul>
-<p><strong>Kinematic.</strong> With a new position at every epoch, the satellites of one epoch must determine three coordinates, clock and troposphere with the phase alone. Measured with pygnsslab for stations at rest over a whole day, smoothed, GPS and Galileo: 5 to 9 mm in east, 4 to 9 mm in north and 13 to 23 mm in height for six stations with
-continuous data, but 45, 23 and 39 mm for one that lost lock on all satellites 17 times. With the forward filter alone and GPS only, the same stations give 66, 45 and 89 mm, dominated by the convergence after the start and after each loss of lock.</p>
+<p><strong>Kinematic.</strong> With a new position at every epoch, the satellites of one epoch must determine three coordinates, clock and troposphere with the phase alone. Measured with pygnsslab for stations at rest over a whole day, smoothed, GPS and Galileo: 4 to 8 mm in east, 4 to 9 mm in north and 13 to 23 mm in height for six stations with
+continuous data, but 45, 23 and 39 mm for one that lost lock on all satellites 17 times. With the forward filter alone and GPS only, the same stations give 65, 43 and 88 mm, dominated by the convergence after the start and after each loss of lock.</p>
 <p><strong>Constellations and signals.</strong> All variants on the same data: twelve stations all over the world on four days of 2026, median error in millimetres, horizontal / up, with integers, Wuhan products
 (<a href="https://github.com/PyGnssLab/pygnsslab/tree/main/studies/accuracy_matrix">study</a>):</p>
 <div class="scroll" tabindex="0"><table>
@@ -780,45 +780,45 @@ continuous data, but 45, 23 and 39 mm for one that lost lock on all satellites 1
 <tbody>
 <tr>
 <td>GPS L1/L2</td>
-<td style="text-align:right">2.2 / 3.1</td>
-<td style="text-align:right">5.2 / 12.4</td>
+<td style="text-align:right">2.1 / 3.0</td>
+<td style="text-align:right">5.2 / 12.7</td>
 <td style="text-align:right">100 %</td>
-<td style="text-align:right">10.4 / 20.4</td>
+<td style="text-align:right">9.2 / 19.4</td>
 </tr>
 <tr>
 <td>GPS L1/L5</td>
-<td style="text-align:right">3.0 / 5.3</td>
-<td style="text-align:right">12.8 / 26.8</td>
-<td style="text-align:right">55 %</td>
-<td style="text-align:right">20.2 / 36.4</td>
+<td style="text-align:right">3.2 / 5.5</td>
+<td style="text-align:right">11.9 / 26.8</td>
+<td style="text-align:right">59 %</td>
+<td style="text-align:right">19.7 / 41.2</td>
 </tr>
 <tr>
 <td>Galileo E1/E5a</td>
-<td style="text-align:right">2.8 / 2.1</td>
-<td style="text-align:right">7.0 / 14.1</td>
-<td style="text-align:right">85 %</td>
-<td style="text-align:right">11.8 / 24.4</td>
+<td style="text-align:right">2.7 / 2.2</td>
+<td style="text-align:right">7.0 / 13.7</td>
+<td style="text-align:right">91 %</td>
+<td style="text-align:right">11.4 / 22.6</td>
 </tr>
 <tr>
 <td>BeiDou-3 B1I/B3I</td>
-<td style="text-align:right">4.2 / 5.7</td>
-<td style="text-align:right">9.7 / 15.7</td>
-<td style="text-align:right">82 %</td>
-<td style="text-align:right">15.0 / 27.2</td>
+<td style="text-align:right">4.2 / 5.6</td>
+<td style="text-align:right">10.4 / 17.6</td>
+<td style="text-align:right">85 %</td>
+<td style="text-align:right">14.5 / 25.5</td>
 </tr>
 <tr>
 <td>GPS+Galileo</td>
-<td style="text-align:right">2.0 / 2.4</td>
-<td style="text-align:right">4.7 / 8.5</td>
+<td style="text-align:right">1.8 / 2.5</td>
+<td style="text-align:right">4.6 / 8.0</td>
 <td style="text-align:right">100 %</td>
-<td style="text-align:right">8.0 / 15.3</td>
+<td style="text-align:right">8.1 / 15.3</td>
 </tr>
 <tr>
 <td>GPS+GLONASS+Galileo+BeiDou-3</td>
-<td style="text-align:right">2.3 / 2.4</td>
-<td style="text-align:right">4.4 / 6.5</td>
+<td style="text-align:right">2.3 / 2.6</td>
+<td style="text-align:right">4.3 / 6.6</td>
 <td style="text-align:right">100 %</td>
-<td style="text-align:right">7.2 / 13.6</td>
+<td style="text-align:right">7.2 / 13.3</td>
 </tr>
 </tbody>
 </table></div>
