@@ -228,7 +228,7 @@ function startPage() {
       : part.replace(/(aria-label|alt|data-axis)="([^"]*)"/g, (m, a, t) => a === "alt" && t === "PyGNSSLab" ? m : `${a}="${say(t)}"`))
     .join("")
     .replace('<html lang="en">', '<html lang="tr">').replace('hreflang="en" lang="en"></a>', 'hreflang="en" lang="en">English</a>')
-    .replace(/((?:href|src|srcset)=")assets\//g, "$1../assets/").replace('<a class="brand" href="/">', '<a class="brand" href="/tr/">')
+    .replace(/((?:href|src|srcset|poster)=")assets\//g, "$1../assets/").replace('<track kind="subtitles" srclang="tr"', '<track default kind="subtitles" srclang="tr"').replace('<a class="brand" href="/">', '<a class="brand" href="/tr/">')
     .replace(`content="${home}/"`, `content="${home}/tr/"`);
   for (const key of Object.keys(texts)) if (!used.has(key)) { problems++; console.error(`start_tr.json: ${JSON.stringify(key)} is not in index.html`); }
   fs.mkdirSync(path.join(site, "tr"), { recursive: true });
