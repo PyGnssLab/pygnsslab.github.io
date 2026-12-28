@@ -89,6 +89,13 @@ pygnsslab relative front.rnx rear.rnx <span class="opt">--moving-base</span> <sp
       </dd>
     </div>
     <div>
+      <dt>IMU ile birlikte</dt>
+      <dd>
+        <p>Ataletsel ölçme birimi (IMU), aracın izini köprü altlarında ve yüksek binaların arasında sürdürür; roll, pitch ve heading açılarını da verir. IMU, ambiguity'leri çözen filtrenin içindedir: tek bir uydu bile işe yarar, yansıyan sinyaller göze batar. Base istasyonuyla da onsuz da çalışır.</p>
+        <pre tabindex="0"><code>pygnsslab ins car.obs imu.csv base.obs <span class="opt">--lever-arm 0.31 0 -0.55</span> <span class="opt">--out track.csv</span></code></pre>
+      </dd>
+    </div>
+    <div>
       <dt>Ağlar, referans çerçeveleri ve haritalar</dt>
       <dd>
         <p>Baz ağlarını dengeler, hatalı bazları bulur ve gerçekçi hata elipsleri verir. Koordinatları ITRF ile ETRF arasında ve başka bir epoka dönüştürür; UTM veya 3 derecelik dilimlerde harita koordinatlarını, bir jeoit modeliyle de deniz seviyesinden yüksekliği hesaplar. Başka çözümlerle birleştirilebilsin diye koordinatları kovaryanslarıyla birlikte SINEX olarak yazar.</p>
@@ -170,6 +177,7 @@ pygnsslab relative front.rnx rear.rnx <span class="opt">--moving-base</span> <sp
     </tbody>
   </table>
   </div>
+  <p class="limits">Şehirde, IMU ile ve en fazla 5.7&nbsp;km uzaktaki bir base istasyonuyla, Tokyo'daki üç sürüşte konumların %97'si 1&nbsp;m (3B), %74'ü 10&nbsp;cm içindeydi; IMU olmadan %72 ve %45. Base istasyonunun 7 ila 10&nbsp;km uzakta olduğu Nagoya'da konumların %70'i 1&nbsp;m, yalnızca %2'si 10&nbsp;cm içindeydi.</p>
   <p class="limits">Henüz iyi yapamadıkları: PPP şehir içinde epokların yalnızca bir kısmını çözer. Tek frekansla doğruluğu santimetre düzeyinde kalır; tek frekanslı bazlar da yaklaşık 15&nbsp;km'den sonra güvenilir değildir. Canlı veri akışı desteklenmez.</p>
   <p><a href="https://github.com/PyGnssLab/pygnsslab/blob/main/studies/accuracy_matrix/README.md">Her hesap yöntemi, uydu sistemi ve sinyal aynı veriyle (İngilizce)</a></p>
   <p><a href="https://github.com/PyGnssLab/pygnsslab#validation">Bütün doğrulama sonuçları (İngilizce)</a></p>
@@ -202,7 +210,7 @@ print(sol.summary(ref))</code></pre>
 <section class="wrap learn" aria-labelledby="learn">
   <div>
     <h2 id="learn">Nasıl çalıştığını öğrenin</h2>
-    <p>Temelden GNSS, açık bir ders kitabıdır. Sıfırdan başlar, her formülü türetir ve bu yazılımın hesapladığı her şeye ulaşır: yörüngeler, saatler, atmosfer, gelgitler, filtreler ve tam sayı ambiguity'ler. Örnekleri ve alıştırmaları vardır.</p>
+    <p>Temelden GNSS, açık bir ders kitabıdır. Sıfırdan başlar, her formülü türetir ve bu yazılımın hesapladığı her şeye ulaşır: yörüngeler, saatler, atmosfer, gelgitler, filtreler, tam sayı ambiguity'ler ve ataletsel sensörler. Örnekleri ve alıştırmaları vardır.</p>
     <p><a class="button" href="theory/">Teori kitabını okuyun</a></p>
   </div>
   <ol class="chapters">
@@ -212,6 +220,7 @@ print(sol.summary(ref))</code></pre>
     <li><a href="theory/10-ionosphere.html">İyonosfer</a></li>
     <li><a href="theory/15-precise-point-positioning.html">Precise point positioning (PPP)</a></li>
     <li><a href="theory/17-integer-ambiguities.html">Tam sayı ambiguity'ler</a></li>
+    <li><a href="theory/25-inertial-sensors.html">Uydular ve ataletsel sensörler</a></li>
   </ol>
 </section>
 

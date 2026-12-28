@@ -27,13 +27,13 @@ const words = {
     book: "GNSS from the ground up", subject: "the theory of satellite positioning", description: "GNSS from the ground up: an open textbook on the theory of satellite positioning.",
     cover: "The theory of satellite positioning, from the first principle to integer ambiguities", skip: "Skip to content", main: "Main", theory: "Theory book",
     contents: "Contents", ofBook: "Contents of the book", turn: "Next and previous chapter", previous: "Previous", next: "Next", appendices: "Appendices",
-    parts: ["Foundations", "Satellites and signals", "What disturbs the signal", "Positioning", "What else the data tell"], other: "Türkçe", languages: "Language", base: "/",
+    parts: ["Foundations", "Satellites and signals", "What disturbs the signal", "Positioning", "What else the data tell", "Together with other sensors"], other: "Türkçe", languages: "Language", base: "/",
   },
   tr: {
     book: "Temelden GNSS", subject: "uydularla konum belirlemenin teorisi", description: "Temelden GNSS: uydularla konum belirlemenin teorisi üzerine açık bir ders kitabı.",
     cover: "İlk ilkeden tam sayı ambiguity'lere kadar uydularla konum belirlemenin teorisi", skip: "İçeriğe geç", main: "Ana menü", theory: "Teori kitabı",
     contents: "İçindekiler", ofBook: "Kitabın içindekiler listesi", turn: "Sonraki ve önceki bölüm", previous: "Önceki", next: "Sonraki", appendices: "Ekler",
-    parts: ["Temeller", "Uydular ve sinyaller", "Sinyali bozan etkiler", "Konum belirleme", "Verinin anlattığı başka şeyler"], other: "English", languages: "Dil", base: "/tr/",
+    parts: ["Temeller", "Uydular ve sinyaller", "Sinyali bozan etkiler", "Konum belirleme", "Verinin anlattığı başka şeyler", "Başka sensörlerle birlikte"], other: "English", languages: "Dil", base: "/tr/",
   },
 };
 
@@ -156,7 +156,7 @@ function pages(lang) {
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(path.join(out, "figures"), { recursive: true });
   for (const f of fs.readdirSync(path.join(source, "figures"))) if (f.endsWith(".svg")) fs.copyFileSync(path.join(source, "figures", f), path.join(out, "figures", f));
-  const ranges = [[1, 5], [6, 8], [9, 12], [13, 22], [23, 24]];
+  const ranges = [[1, 5], [6, 8], [9, 12], [13, 22], [23, 24], [25, 25]];
   const number = (f) => parseInt(f, 10);
   const item = (f, now) => `<li><a href="${f.replace(".md", ".html")}"${f === now ? ' aria-current="page"' : ""}>${titles[f]}</a></li>`;
   const contents = (now) => ranges.map(([a, b], k) => `<li>${w.parts[k]}<ul>${files.filter((f) => number(f) >= a && number(f) <= b).map((f) => item(f, now)).join("")}</ul></li>`).join("")

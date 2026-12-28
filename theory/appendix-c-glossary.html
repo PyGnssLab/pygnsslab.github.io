@@ -31,17 +31,19 @@
   </nav>
 </header>
 <div class="shelf wrap">
-<nav class="contents" aria-label="Contents of the book"><details open><summary>Contents</summary><ul><li>Foundations<ul><li><a href="01-the-idea.html">1. Positioning with satellites: the idea</a></li><li><a href="02-time.html">2. Time</a></li><li><a href="03-coordinates.html">3. Coordinates and reference frames</a></li><li><a href="04-least-squares.html">4. Least squares</a></li><li><a href="05-kalman-filter.html">5. Filtering and smoothing</a></li></ul></li><li>Satellites and signals<ul><li><a href="06-signals.html">6. Signals and observations</a></li><li><a href="07-orbits.html">7. Where the satellites are</a></li><li><a href="08-observation-equations.html">8. Observation equations and combinations</a></li></ul></li><li>What disturbs the signal<ul><li><a href="09-troposphere.html">9. The troposphere</a></li><li><a href="10-ionosphere.html">10. The ionosphere</a></li><li><a href="11-antennas.html">11. Antennas, attitude, wind-up and multipath</a></li><li><a href="12-tides.html">12. The Earth is not rigid: tides and loading</a></li></ul></li><li>Positioning<ul><li><a href="13-single-point-positioning.html">13. Single point positioning and velocity</a></li><li><a href="14-data-quality.html">14. Cycle slips, clock jumps and outliers</a></li><li><a href="15-precise-point-positioning.html">15. Precise point positioning</a></li><li><a href="16-uncombined-ppp.html">16. Uncombined processing and one frequency</a></li><li><a href="17-integer-ambiguities.html">17. Integer ambiguities</a></li><li><a href="18-baselines.html">18. Baselines</a></li><li><a href="19-ppp-ar.html">19. Integer ambiguities in PPP</a></li><li><a href="20-glonass.html">20. GLONASS and other special cases</a></li><li><a href="21-network-rtk.html">21. Network RTK</a></li><li><a href="22-network-adjustment.html">22. Adjustment of networks</a></li></ul></li><li>What else the data tell<ul><li><a href="23-atmosphere-sounding.html">23. Water vapour and electron content</a></li><li><a href="24-time-series.html">24. Coordinates over the years</a></li></ul></li><li>Appendices<ul><li><a href="appendix-a-mathematics.html">A. Mathematical toolbox</a></li><li><a href="appendix-b-constants.html">B. Constants, frequencies and orders of magnitude</a></li><li><a href="appendix-c-glossary.html" aria-current="page">C. Glossary</a></li><li><a href="appendix-d-solutions.html">D. Solutions to the exercises</a></li><li><a href="appendix-e-bibliography.html">E. Bibliography</a></li></ul></li></ul></details></nav>
+<nav class="contents" aria-label="Contents of the book"><details open><summary>Contents</summary><ul><li>Foundations<ul><li><a href="01-the-idea.html">1. Positioning with satellites: the idea</a></li><li><a href="02-time.html">2. Time</a></li><li><a href="03-coordinates.html">3. Coordinates and reference frames</a></li><li><a href="04-least-squares.html">4. Least squares</a></li><li><a href="05-kalman-filter.html">5. Filtering and smoothing</a></li></ul></li><li>Satellites and signals<ul><li><a href="06-signals.html">6. Signals and observations</a></li><li><a href="07-orbits.html">7. Where the satellites are</a></li><li><a href="08-observation-equations.html">8. Observation equations and combinations</a></li></ul></li><li>What disturbs the signal<ul><li><a href="09-troposphere.html">9. The troposphere</a></li><li><a href="10-ionosphere.html">10. The ionosphere</a></li><li><a href="11-antennas.html">11. Antennas, attitude, wind-up and multipath</a></li><li><a href="12-tides.html">12. The Earth is not rigid: tides and loading</a></li></ul></li><li>Positioning<ul><li><a href="13-single-point-positioning.html">13. Single point positioning and velocity</a></li><li><a href="14-data-quality.html">14. Cycle slips, clock jumps and outliers</a></li><li><a href="15-precise-point-positioning.html">15. Precise point positioning</a></li><li><a href="16-uncombined-ppp.html">16. Uncombined processing and one frequency</a></li><li><a href="17-integer-ambiguities.html">17. Integer ambiguities</a></li><li><a href="18-baselines.html">18. Baselines</a></li><li><a href="19-ppp-ar.html">19. Integer ambiguities in PPP</a></li><li><a href="20-glonass.html">20. GLONASS and other special cases</a></li><li><a href="21-network-rtk.html">21. Network RTK</a></li><li><a href="22-network-adjustment.html">22. Adjustment of networks</a></li></ul></li><li>What else the data tell<ul><li><a href="23-atmosphere-sounding.html">23. Water vapour and electron content</a></li><li><a href="24-time-series.html">24. Coordinates over the years</a></li></ul></li><li>Together with other sensors<ul><li><a href="25-inertial-sensors.html">25. Satellites and inertial sensors</a></li></ul></li><li>Appendices<ul><li><a href="appendix-a-mathematics.html">A. Mathematical toolbox</a></li><li><a href="appendix-b-constants.html">B. Constants, frequencies and orders of magnitude</a></li><li><a href="appendix-c-glossary.html" aria-current="page">C. Glossary</a></li><li><a href="appendix-d-solutions.html">D. Solutions to the exercises</a></li><li><a href="appendix-e-bibliography.html">E. Bibliography</a></li></ul></li></ul></details></nav>
 <main id="text" class="text">
 <h1 id="c-glossary">C. Glossary</h1>
 <p>The number in brackets is the chapter that explains the term.</p>
 <ul>
+<li><strong>accelerometer</strong> - instrument that measures the specific force along one axis (chapter 25)</li>
 <li><strong>ADOP</strong> - ambiguity dilution of precision, the geometric mean of the conditional standard deviations of the ambiguities in cycles (chapter 17)</li>
 <li><strong>alias period</strong> - apparent long period that results when an oscillation is sampled or averaged at intervals that are not a multiple of its period (chapter 12)</li>
 <li><strong>Allan deviation</strong> - measure of how much the mean frequency of a clock changes from one interval to the next, as a function of the length of the interval (chapter 2)</li>
 <li><strong>ambiguity</strong> - unknown whole number of waves in a phase observation (chapter 1)</li>
 <li><strong>ambiguity group</strong> - satellites tracked with the same signals, between which the receiver biases cancel (chapter 18)</li>
 <li><strong>analysis centre</strong> - institution that computes orbits, clocks and further products from the data of a worldwide network (chapter 15)</li>
+<li><strong>angle random walk</strong> - noise of a gyroscope, given as the standard deviation of the integrated angle after one hour (chapter 25)</li>
 <li><strong>antenna reference point (ARP)</strong> - point of an antenna to which its height is measured, usually the centre of the lower surface of the mount (chapter 11)</li>
 <li><strong>ANTEX</strong> - file format for the calibrations of receiver and satellite antennas (chapter 11)</li>
 <li><strong>arc</strong> - uninterrupted series of phase observations of a satellite with a constant ambiguity (chapter 14)</li>
@@ -59,8 +61,10 @@
 <li><strong>BeiDou time (BDT)</strong> - time scale of BeiDou, GPS time minus 14 s (chapter 2)</li>
 <li><strong>bending (geometric delay)</strong> - additional length of the curved path of a signal compared with the straight line (chapter 9)</li>
 <li><strong>beta angle</strong> - elevation of the Sun above the orbital plane of a satellite (chapter 11)</li>
+<li><strong>bias instability</strong> - lowest value of the Allan deviation of an inertial sensor, a measure of how well its bias can be known (chapter 25)</li>
 <li><strong>bilinear interpolation</strong> - interpolation between four points of a grid, linear in both directions (chapter 9)</li>
 <li><strong>BLQ</strong> - file format with amplitudes and phases of the ocean loading displacement for eleven constituents (chapter 12)</li>
+<li><strong>body axes</strong> - axes fixed to the vehicle: forward, right, down (chapter 25)</li>
 <li><strong>bootstrapping</strong> - rounding one ambiguity after the other, each time correcting the remaining ones (chapter 17)</li>
 <li><strong>C/N0</strong> - ratio of the signal power to the noise power per hertz of bandwidth, in dB-Hz; the usual measure of signal strength (chapter 6)</li>
 <li><strong>carrier</strong> - the wave of constant frequency on which code and message are modulated (chapter 6)</li>
@@ -90,6 +94,7 @@
 <li><strong>completeness</strong> - number of epochs present divided by the number expected (chapter 14)</li>
 <li><strong>conditional variance</strong> - variance of an unknown when others are known; the elements of the diagonal matrix in the factorisation of the covariance matrix (chapter 17)</li>
 <li><strong>conformal</strong> - of a map: preserving angles (chapter 3)</li>
+<li><strong>coning</strong> - rotation that results when the axis of rotation itself moves; it must be added to the sums of the angular rates (chapter 25)</li>
 <li><strong>consistency test</strong> - comparison of the positions with and without additional integers, with the covariance matrix of the first (chapter 20)</li>
 <li><strong>constellation</strong> - the satellites of one system, or their arrangement in the sky (chapter 1)</li>
 <li><strong>contrast</strong> - ratio between the second-best minimum and the minimum of the search for the bias rate; measures how unique the result is (chapter 20)</li>
@@ -136,6 +141,7 @@
 <li><strong>equatorial anomaly</strong> - two belts of high electron content about 15 degrees north and south of the magnetic equator (chapter 10)</li>
 <li><strong>equilibrium tide</strong> - height that a water surface would take if it followed the tidal potential at once; 0.36 m for the Moon, 0.16 m for the Sun (chapter 12)</li>
 <li><strong>error ellipse</strong> - ellipse that shows the size and direction of the horizontal uncertainty; the standard ellipse contains 39 % of the results (chapter 3)</li>
+<li><strong>error state filter</strong> - filter whose states are the errors of a trajectory that is computed outside of the filter (chapter 25)</li>
 <li><strong>estimable parameter</strong> - combination of unknowns that the observations do determine, for example the clock plus a code bias (chapter 8)</li>
 <li><strong>ETRS89</strong> - European reference system that moves with the stable part of the Eurasian plate and agreed with the ITRS at 1989.0; realised by the ETRF frames (chapter 3)</li>
 <li><strong>extended Kalman filter</strong> - filter for nonlinear observations that are linearised at the predicted state (chapter 5)</li>
@@ -178,8 +184,10 @@
 <li><strong>group delay (TGD, BGD)</strong> - delay between the signals of a satellite, broadcast so that users of one frequency can correct the satellite clock (chapter 13)</li>
 <li><strong>group velocity</strong> - speed of a change of the wave, such as the code; in the ionosphere smaller than the speed of light in vacuum (chapter 10)</li>
 <li><strong>gyration frequency</strong> - frequency with which an electron circles around a magnetic field line, 28 GHz per tesla (chapter 10)</li>
+<li><strong>gyroscope</strong> - instrument that measures the angular rate about one axis relative to axes that do not rotate (chapter 25)</li>
 <li><strong>Hatanaka compression</strong> - compact form of observation files that stores differences between epochs, without loss (chapter 6)</li>
 <li><strong>Hatch filter</strong> - running mean of the code whose earlier values are carried forward with the changes of the phase (chapter 13)</li>
+<li><strong>heading, pitch, roll</strong> - angles that describe the attitude of a vehicle: direction of the nose from north, nose up, right side down (chapter 25)</li>
 <li><strong>height correction (of a mapping function)</strong> - term added to the hydrostatic mapping function for stations above sea level (chapter 9)</li>
 <li><strong>holding</strong> - using the integers of the last accepted solution as long as the float solution does not contradict them (chapter 19)</li>
 <li><strong>hydrostatic delay (ZHD)</strong> - part of the tropospheric delay that is proportional to the total density of the air and follows from the surface pressure; in the zenith about 2.3 m at sea level (chapter 9)</li>
@@ -189,6 +197,8 @@
 <li><strong>IGS20</strong> - realisation of ITRF2020 by selected GNSS stations; frame of the IGS products since 27 November 2022, with the updates IGb20 and IGc20 (chapter 3)</li>
 <li><strong>inclination</strong> - angle between the orbital plane and the equator (chapter 7)</li>
 <li><strong>independent baselines</strong> - baselines that do not follow from each other; n-1 for n stations observing at the same time (chapter 22)</li>
+<li><strong>inertial measurement unit (IMU)</strong> - three gyroscopes and three accelerometers with perpendicular axes (chapter 25)</li>
+<li><strong>inertial navigation system (INS)</strong> - IMU together with the computation of position, velocity and attitude (chapter 25)</li>
 <li><strong>inertial system</strong> - coordinate system whose axes do not rotate with respect to the stars; in it the laws of motion have their simplest form (chapter 3)</li>
 <li><strong>inner constraints</strong> - conditions that keep the centre of the approximate coordinates; they give the smallest variances on average (chapter 22)</li>
 <li><strong>innovation</strong> - observation minus its prediction; the new information in an observation (chapter 5)</li>
@@ -221,10 +231,12 @@
 <li><strong>least squares</strong> - choice of the unknowns for which the weighted sum of the squares of the residuals is smallest (chapter 4)</li>
 <li><strong>Legendre polynomials</strong> - polynomials that appear in the expansion of the inverse distance; the second one is (3x^2 - 1)/2 (chapter 12)</li>
 <li><strong>levelling</strong> - shifting a precise phase curve by its mean difference to the code, to make it absolute (chapter 8)</li>
+<li><strong>lever arm</strong> - vector from the IMU to the antenna in body axes (chapter 25)</li>
 <li><strong>linear combination model</strong> - interpolation with weights of minimum norm that reproduce constant and linear errors exactly (chapter 21)</li>
 <li><strong>linearisation</strong> - replacing a function near a point by its value and its first derivatives (appendix A)</li>
 <li><strong>loading</strong> - deformation of the crust under the changing weight of water, snow and air (chapter 24)</li>
 <li><strong>loop, misclosure</strong> - closed way over several baselines; the sum of their vectors, which would be zero without errors (chapter 22)</li>
+<li><strong>loose coupling</strong> - combination of an IMU with positions computed from satellites (chapter 25)</li>
 <li><strong>loss-of-lock indicator (LLI)</strong> - digit in observation files that reports a possible interruption of the phase (chapter 6)</li>
 <li><strong>Love number, Shida number</strong> - factors h and l between the equilibrium tide and the vertical and horizontal displacement of the real Earth, 0.61 and 0.085 for degree 2 (chapter 12)</li>
 <li><strong>mapping function</strong> - ratio of the delay along a slanted path to the delay in the zenith, as a function of the elevation (chapter 9)</li>
@@ -343,7 +355,9 @@
 <li><strong>satellite-induced code variation</strong> - elevation-dependent code error of BeiDou-2 satellites, more than 1 m from horizon to zenith on B1I (chapter 20)</li>
 <li><strong>satellite-induced code variations</strong> - errors of the code of BeiDou-2 satellites that depend on the elevation and originate in the satellite (chapter 15)</li>
 <li><strong>scale factor</strong> - length on the map divided by the length on the ellipsoid (chapter 3)</li>
+<li><strong>Schuler period</strong> - 84.4 minutes, period of the horizontal errors of an INS (chapter 25)</li>
 <li><strong>scintillation</strong> - rapid fluctuations of amplitude and phase caused by small structures of the ionosphere (chapter 10)</li>
+<li><strong>sculling</strong> - part of the velocity change that results from simultaneous rotation and acceleration (chapter 25)</li>
 <li><strong>seasonal motion</strong> - annual and semi-annual oscillation of a station, mostly from changing loads (chapter 24)</li>
 <li><strong>second-order effect of the ionosphere</strong> - part of the ionospheric effect proportional to 1/f^3, caused by the magnetic field of the Earth; it remains in the ionosphere-free combination (chapter 10)</li>
 <li><strong>secular pole</strong> - linearly moving mean position of the pole from which the pole tide is counted (chapter 12)</li>
@@ -363,6 +377,7 @@
 <li><strong>smoother</strong> - backward pass that improves the state of every epoch with the later observations (chapter 5)</li>
 <li><strong>solid Earth tide</strong> - periodic deformation of the solid Earth by Moon and Sun, in height up to 55 cm peak to peak at the equator, 45 cm in central Europe (chapter 12)</li>
 <li><strong>SP3</strong> - file format for precise satellite positions at regular epochs, referred to the centre of mass (chapter 7)</li>
+<li><strong>specific force</strong> - acceleration minus gravity, the quantity that accelerometers measure (chapter 25)</li>
 <li><strong>spectral index</strong> - exponent of the power law of a noise: 0 white, 1 flicker, 2 random walk (chapter 24)</li>
 <li><strong>spherical harmonics</strong> - set of wave-like functions on a sphere, from which any pattern on a sphere can be composed (chapter 10)</li>
 <li><strong>spread spectrum</strong> - technique of sending few data with a fast code in a large bandwidth, so that the receiver can lift the signal out of the noise by correlation (chapter 6)</li>
@@ -376,6 +391,7 @@
 <li><strong>static / kinematic</strong> - processing with one constant position for all epochs, or with a new position at every epoch (chapter 15)</li>
 <li><strong>steady state</strong> - condition of a filter in which gain and variances no longer change (chapter 5)</li>
 <li><strong>step</strong> - sudden displacement in a series, by an earthquake or a change of the antenna (chapter 24)</li>
+<li><strong>strapdown</strong> - inertial navigation with sensors that are fixed to the vehicle (chapter 25)</li>
 <li><strong>Student's distribution</strong> - distribution of a standard normal variable divided by the root of an independent estimated variance (chapter 22)</li>
 <li><strong>success rate</strong> - probability that the estimated integers are the true ones, calculated from the covariance matrix (chapter 17)</li>
 <li><strong>swamping</strong> - good observations look bad because a wrong one has pulled the solution (chapter 14)</li>
@@ -386,6 +402,7 @@
 <li><strong>tidal force</strong> - difference between the attraction of a body at a point of the Earth and at the centre of the Earth (chapter 12)</li>
 <li><strong>tidal potential</strong> - function whose gradient is the tidal acceleration; its largest part is of degree 2 (chapter 12)</li>
 <li><strong>tide-free, mean-tide coordinates</strong> - coordinates without and with the permanent tidal displacement; ITRF coordinates are tide free (chapter 12)</li>
+<li><strong>tight coupling</strong> - one filter for the observations of the satellites and the errors of the IMU (chapter 25)</li>
 <li><strong>time dilation</strong> - slowing down of a moving clock, 7 microseconds per day for GPS satellites (chapter 2)</li>
 <li><strong>time of emission</strong> - moment at which the signal left the satellite; the satellite position must be computed for it (chapter 7)</li>
 <li><strong>time series</strong> - positions of a station at many epochs, given as east, north and up relative to a reference position (chapter 24)</li>
@@ -426,6 +443,7 @@
 <li><strong>Z-transformation</strong> - change to other integer combinations of the ambiguities with an integer matrix of determinant plus or minus one (chapter 17)</li>
 <li><strong>zenith total delay (ZTD)</strong> - sum of the hydrostatic and the wet zenith delay (chapter 9)</li>
 <li><strong>zero baseline</strong> - two receivers at one antenna; a test of their noise (chapter 8)</li>
+<li><strong>zero velocity update</strong> - the equation velocity = 0 while the vehicle stands (chapter 25)</li>
 </ul>
 
 <nav class="turn" aria-label="Next and previous chapter"><a rel="prev" href="appendix-b-constants.html"><span>Previous</span>B. Constants, frequencies and orders of magnitude</a><a rel="next" href="appendix-d-solutions.html"><span>Next</span>D. Solutions to the exercises</a></nav>
