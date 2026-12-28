@@ -542,7 +542,7 @@ inside the standard ellipse: 39.1 %
 inside the 95 % ellipse: 95.0 %
 </code></pre>
 <p>En zayıf bileşen 9 mm ile yüksekliktir; kartezyen sayılara bakarak bunu göremezdik.</p>
-<figure><img src="figures/ch03-ellipse.svg" width="445" height="430" loading="lazy" alt="Benzetimle üretilen yatay hatalar, standart elips ve yüzde 95 elipsi"><figcaption>Benzetim: örnekteki kovaryans matrisine sahip 700 rastgele hata, standart elips ve %95 elipsi.</figcaption></figure>
+<figure><img src="figures/ch03-ellipse.svg" width="445" height="430" loading="lazy" alt="Benzetimle üretilen yatay hatalar, standart elips ve yüzde 95 elipsi"><figcaption>Simülasyon: örnekteki kovaryans matrisine sahip 700 rastgele hata, standart elips ve %95 elipsi.</figcaption></figure>
 <h2 id="38-referans-çerçevesi-nedir">3.8 Referans çerçevesi nedir</h2>
 <h3 id="eksenleri-kimse-görmedi">Eksenleri kimse görmedi</h3>
 <p>Buraya kadar ECEF'in başlangıç noktası ve eksenleri verilmiş gibi davrandık. Oysa Dünya'nın merkezinde bir işaret yoktur, kutup da her yıl metrelerce yer değiştirir. Alıcı eksenlerin
@@ -567,7 +567,7 @@ belirler. GNSS ise istasyonları her yerde olduğu için hepsini birbirine bağl
 <p>Uluslararası GNSS Servisi (IGS), ITRF'ten iyi GNSS istasyonlarını seçer ve onlar için kendi gerçekleştirmesini yayımlar (<a href="appendix-e-bibliography.html#kouba-2015">Kouba, 2015</a>, 5.3.2 kısmı): IGS20, ITRF2020'ye karşılık gelir ve 27 Kasım 2022'den beri kullanılmaktadır; IGS14 ise ITRF2014'e karşılık geliyordu. IGb20 (Şubat 2025'ten beri) ve IGc20 (Kasım 2025'te duyuruldu) güncellemeleri tek tek istasyonların yeni koordinatlarını içerir, ama başlangıç noktası, ölçek ve yönelim değişmez (<a href="appendix-e-bibliography.html#igs-2024">IGS, 2024</a>; <a href="appendix-e-bibliography.html#igs-2025">IGS, 2025</a>). Bir IGS çerçevesi ile onun ITRF'i arasındaki farklar
 istasyon belirsizlikleri düzeyindedir; ikisini eşit sayıyoruz. Analiz merkezleri yörüngeleri ve uydu saatlerini bu istasyonların koordinatlarıyla hesaplar.</p>
 <ul>
-<li><strong>Precise point positioningda</strong> (PPP) çerçeveyi kullanıcıya yörüngeler ve saatler taşır. Konum, ürünlerin çerçevesinde, örneğin IGS20'de ve <strong>ölçülerin epokundadır</strong>.</li>
+<li><strong>Precise point positioning'de</strong> (PPP) çerçeveyi kullanıcıya yörüngeler ve saatler taşır. Konum, ürünlerin çerçevesinde, örneğin IGS20'de ve <strong>ölçülerin epokundadır</strong>.</li>
 <li><strong>Bağıl konumlamada</strong> çerçeveyi base istasyonu taşır. Rover, base koordinatlarının verildiği çerçeveyi ve epoku alır. Base koordinatları 10 cm hatalıysa, baz ne kadar iyi belirlenirse belirlensin, rover da 10 cm hatalıdır.</li>
 <li><strong>Tek noktadan konum belirlemede</strong> (SPP) çerçeveyi navigasyon mesajındaki yörüngeler taşır. GPS için bu WGS 84'tür. Bugünkü gerçekleştirmeleri ITRF ile birkaç santimetre düzeyinde uyuşur (<a href="appendix-e-bibliography.html#teunissen-montenbruck-2017">Teunissen ve Montenbruck, 2017</a>, 2. bölüm); bu, yöntemin doğruluğunun yanında çok küçüktür.</li>
 </ul>
@@ -1048,7 +1048,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li><a href="appendix-e-bibliography.html#altamimi-2023b">Altamimi vd. (2023b)</a>: levha hareketi modeli.</li>
 <li><a href="appendix-e-bibliography.html#altamimi-collilieux-2024">Altamimi ve Collilieux (2024)</a>: ETRS89'un tanımı ve ITRF ile ETRF arasındaki parametreler.</li>
 <li>EPSG: koordinat dönüşümü parametrelerini içeren veri kümesi.</li>
-<li>Petit and Luzum (eds) (2010): yersel referans sisteminin kuralları.</li>
+<li>Petit ve Luzum (ed.) (2010): yersel referans sisteminin kuralları.</li>
 <li><a href="appendix-e-bibliography.html#bowring-1976">Bowring (1976)</a>: enlem için hızlı bir formül.</li>
 <li><a href="appendix-e-bibliography.html#karney-2011">Karney (2011)</a> ve <a href="appendix-e-bibliography.html#kruger-1912">Krüger (1912)</a>: Transverse Mercator projeksiyonu.</li>
 <li><a href="appendix-e-bibliography.html#pavlis-2012">Pavlis vd. (2012)</a>: jeoit modeli EGM2008.</li>
