@@ -7,6 +7,9 @@
 <meta name="description" content="GNSS from the ground up: an open textbook on the theory of satellite positioning.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1d30" media="(prefers-color-scheme: dark)">
+<link rel="alternate" hreflang="en" href="https://pygnsslab.github.io/theory/02-time.html">
+<link rel="alternate" hreflang="tr" href="https://pygnsslab.github.io/tr/theory/02-time.html">
+<link rel="alternate" hreflang="x-default" href="https://pygnsslab.github.io/theory/02-time.html">
 <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">
@@ -24,6 +27,7 @@
   <nav aria-label="Main">
     <a href="./">Theory book</a>
     <a href="https://github.com/PyGnssLab/pygnsslab">GitHub</a>
+    <a class="language" href="/tr/theory/02-time.html" hreflang="tr" lang="tr">Türkçe</a>
   </nav>
 </header>
 <div class="shelf wrap">
@@ -194,7 +198,7 @@ moment. After that UTC made its leap seconds, and the navigation time did not.</
 <p><strong>Galileo system time</strong> was defined so that it agrees with GPS time in its seconds; its week count begins on 22 August 1999 (<a href="appendix-e-bibliography.html#galileo-icd">Galileo OS SIS ICD</a>).
 <strong>BeiDou time</strong> (BDT) began on 1 January 2006 at 0 hours UTC (<a href="appendix-e-bibliography.html#beidou-icd">BeiDou ICD</a>), when TAI minus UTC was 33 s:</p>
 <div class="formula" tabindex="0"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">BDT</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">TAI</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">33</span><span class="mspace"> </span><span class="mord text"><span class="mord">s</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">GPST</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">14</span><span class="mspace"> </span><span class="mord text"><span class="mord">s</span></span><span class="mord">.</span></span><span class="katex-tag"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">2.7</span></span><span class="mord">)</span></span></span></span></span></span></div>
-<p><strong>GLONASS time</strong> is the exception. It follows the UTC of Russia, with leap seconds, plus three hours (the time of Moscow; <a href="appendix-e-bibliography.html#glonass-icd">GLONASS ICD</a>). In files in the RINEX format, the usual format of observation files (<a href="06-signals.html">chapter 6</a>), GLONASS epochs are given in UTC (<a href="appendix-e-bibliography.html#gini-hauschild-2024">Gini and Hauschild, 2024</a>, section 4.1), without the
+<p><strong>GLONASS time</strong> is the exception. It follows the UTC of Russia, with leap seconds, plus three hours (the time of Moscow; <a href="appendix-e-bibliography.html#glonass-icd">GLONASS ICD</a>). In files in the RINEX format, the usual format of observation files (<a href="06-signals.html">chapter 6</a>), the epochs of GLONASS messages, and of observations if the file contains GLONASS alone, are given in UTC (<a href="appendix-e-bibliography.html#gini-hauschild-2024">Gini and Hauschild, 2024</a>, section 4.1), without the
 three hours. QZSS and NavIC use the seconds of GPS time (<a href="appendix-e-bibliography.html#is-qzss-pnt">IS-QZSS-PNT</a>; <a href="appendix-e-bibliography.html#navic-icd">NavIC ICD</a>).</p>
 <p>Here is one and the same moment in all scales:</p>
 <div class="scroll" tabindex="0"><table>

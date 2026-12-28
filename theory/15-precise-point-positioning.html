@@ -7,6 +7,9 @@
 <meta name="description" content="GNSS from the ground up: an open textbook on the theory of satellite positioning.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1d30" media="(prefers-color-scheme: dark)">
+<link rel="alternate" hreflang="en" href="https://pygnsslab.github.io/theory/15-precise-point-positioning.html">
+<link rel="alternate" hreflang="tr" href="https://pygnsslab.github.io/tr/theory/15-precise-point-positioning.html">
+<link rel="alternate" hreflang="x-default" href="https://pygnsslab.github.io/theory/15-precise-point-positioning.html">
 <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">
@@ -24,6 +27,7 @@
   <nav aria-label="Main">
     <a href="./">Theory book</a>
     <a href="https://github.com/PyGnssLab/pygnsslab">GitHub</a>
+    <a class="language" href="/tr/theory/15-precise-point-positioning.html" hreflang="tr" lang="tr">Türkçe</a>
   </nav>
 </header>
 <div class="shelf wrap">
@@ -383,6 +387,21 @@ does it without forming differences, and all correlations remain correct.</p>
 changes. The wet delay takes up everything that behaves like <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">sin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span>, also errors of the hydrostatic delay.</p>
 <p><strong>The kinematic position.</strong> Before the update the position is computed from the code of the same epoch alone. This is only the point around which we linearise. With <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">100</span></span></span></span> m it has no influence on the result. The previous epochs enter the new position
 only through the ambiguities, the wet delay and the inter-system biases.</p>
+<p>All this is true as long as the code really gives the position to 100 m. Four satellites can stand so that it does not. Their lines of sight then lie nearly on a cone, the matrix becomes
+singular, and the PDOP grows to hundreds or thousands for some minutes. We found such a case with BeiDou alone at the station BREW: PDOP 7038, position of the epoch wrong by 5 km. The filter believed in the 100 m and stated a standard deviation of
+70 m. The equations, linearised far away, also falsified the troposphere and the ambiguities for the next quarter of an hour. So the software computes the standard deviation of the code position first,
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1883em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8517em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">U</span><span class="mord mathnormal mtight" style="margin-right:0.109em;">U</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-2.8117em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1883em;"><span></span></span></span></span></span></span></span></span>, and leaves the epoch out if it exceeds the 100 m. With a code noise of 1 m this is a PDOP of 100. The ambiguities survive the gap, and the next good epoch is as accurate as before.</p>
 <p><strong>The ambiguities.</strong> The first value is what makes the first phase observation fit: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">I</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">F</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord text"><span class="mord">model with the present values</span></span><span class="mclose">)</span></span></span></span>. Its uncertainty is set to 60 m, so the first phase observation of a new arc has no influence on the position. It only sets the ambiguity. From the second epoch
 on, the phase carries information.</p>
 <p>A cycle slip, a gap or a new satellite means a new ambiguity. If all satellites lose lock at the same time, for instance under a bridge, all ambiguities start again, and with them the convergence.</p>
@@ -615,7 +634,7 @@ the right choice. In a static solution the smoother does not change the position
 <h2 id="1510-details-that-matter-in-practice">15.10 Details that matter in practice</h2>
 <p><strong>Inter-system biases.</strong> Each additional constellation has one bias relative to the clock of the first (<a href="13-single-point-positioning.html">chapter 13</a>). It contains the difference of the time scales in the products and the different delays in the receiver, and is constant to centimetres over hours. If the first
 constellation has no satellite at some epoch, the clock is computed from another one with its known bias.</p>
-<p><strong>GLONASS code.</strong> Every GLONASS satellite transmits on its own frequency (<a href="20-glonass.html">chapter 20</a>), and the receiver delays each frequency differently, up to several metres (<a href="appendix-e-bibliography.html#kouba-2015">Kouba, 2015</a>, section 3). These biases differ between receiver types (<a href="appendix-e-bibliography.html#shi-2013">Shi et al., 2013</a>) and are not in the products. Instead of estimating one bias per satellite the software gives the GLONASS code five times the standard deviation, 25 times less weight.
+<p><strong>GLONASS code.</strong> The satellites of GLONASS transmit on different frequencies (<a href="20-glonass.html">chapter 20</a>), and the receiver delays each frequency differently, up to several metres (<a href="appendix-e-bibliography.html#kouba-2015">Kouba, 2015</a>, section 3). These biases differ between receiver types (<a href="appendix-e-bibliography.html#shi-2013">Shi et al., 2013</a>) and are not in the products. Instead of estimating one bias per satellite the software gives the GLONASS code five times the standard deviation, 25 times less weight.
 The phase is not affected: a constant bias per satellite disappears in the float ambiguity.</p>
 <p><strong>BeiDou-2.</strong> The older BeiDou satellites need two exceptions. First, some products give their clocks with another code datum than those of BeiDou-3. In the rapid products of Wuhan University we found a difference of about 15 m. A clock unknown shared by both generations then forces this
 difference into the position. The remedy is a separate inter-system bias for BeiDou-2. Second, the satellites themselves falsify their code: between the horizon and the zenith by about a metre on one frequency and three metres in the ionosphere-free combination (<a href="20-glonass.html">chapter 20</a>). The effect is the same for all receivers and is corrected with a table (<a href="appendix-e-bibliography.html#wanninger-beer-2015">Wanninger and Beer, 2015</a>). Measured with pygnsslab at one station, the correction
@@ -745,7 +764,65 @@ reduced the difference of the code residuals between low and high satellites fro
 <li>Integers help the horizontal components most, east first. The height of a long session gains nothing. Its errors come from the troposphere and the antennas.</li>
 </ul>
 <p><strong>Kinematic.</strong> With a new position at every epoch, the satellites of one epoch must determine three coordinates, clock and troposphere with the phase alone. Measured with pygnsslab for stations at rest over a whole day, smoothed, GPS and Galileo: 5 to 9 mm in east, 4 to 9 mm in north and 13 to 23 mm in height for six stations with
-continuous data, but 45, 23 and 39 mm for one that lost lock on all satellites 17 times. With the forward filter alone the same GPS runs give 66, 45 and 89 mm, dominated by the convergence after the start and after each loss of lock.</p>
+continuous data, but 45, 23 and 39 mm for one that lost lock on all satellites 17 times. With the forward filter alone and GPS only, the same stations give 66, 45 and 89 mm, dominated by the convergence after the start and after each loss of lock.</p>
+<p><strong>Constellations and signals.</strong> All variants on the same data: twelve stations all over the world on four days of 2026, median error in millimetres, horizontal / up, with integers, Wuhan products
+(<a href="https://github.com/PyGnssLab/pygnsslab/tree/main/studies/accuracy_matrix">study</a>):</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align:right">24 h</th>
+<th style="text-align:right">1 h</th>
+<th style="text-align:right">sessions of 1 h with integers</th>
+<th style="text-align:right">kinematic, smoothed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPS L1/L2</td>
+<td style="text-align:right">2.2 / 3.1</td>
+<td style="text-align:right">5.2 / 12.4</td>
+<td style="text-align:right">100 %</td>
+<td style="text-align:right">10.4 / 20.4</td>
+</tr>
+<tr>
+<td>GPS L1/L5</td>
+<td style="text-align:right">3.0 / 5.3</td>
+<td style="text-align:right">12.8 / 26.8</td>
+<td style="text-align:right">55 %</td>
+<td style="text-align:right">20.2 / 36.4</td>
+</tr>
+<tr>
+<td>Galileo E1/E5a</td>
+<td style="text-align:right">2.8 / 2.1</td>
+<td style="text-align:right">7.0 / 14.1</td>
+<td style="text-align:right">85 %</td>
+<td style="text-align:right">11.8 / 24.4</td>
+</tr>
+<tr>
+<td>BeiDou-3 B1I/B3I</td>
+<td style="text-align:right">4.2 / 5.7</td>
+<td style="text-align:right">9.7 / 15.7</td>
+<td style="text-align:right">82 %</td>
+<td style="text-align:right">15.0 / 27.2</td>
+</tr>
+<tr>
+<td>GPS+Galileo</td>
+<td style="text-align:right">2.0 / 2.4</td>
+<td style="text-align:right">4.7 / 8.5</td>
+<td style="text-align:right">100 %</td>
+<td style="text-align:right">8.0 / 15.3</td>
+</tr>
+<tr>
+<td>GPS+GLONASS+Galileo+BeiDou-3</td>
+<td style="text-align:right">2.3 / 2.4</td>
+<td style="text-align:right">4.4 / 6.5</td>
+<td style="text-align:right">100 %</td>
+<td style="text-align:right">7.2 / 13.6</td>
+</tr>
+</tbody>
+</table></div>
+<p>A whole day needs no second constellation. An hour does, and the kinematic solution does. L5 suffers from the number of satellites that send it, not from the signal.</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
