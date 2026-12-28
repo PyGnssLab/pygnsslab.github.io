@@ -7,6 +7,9 @@
 <meta name="description" content="GNSS from the ground up: an open textbook on the theory of satellite positioning.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1d30" media="(prefers-color-scheme: dark)">
+<link rel="alternate" hreflang="en" href="https://pygnsslab.github.io/theory/18-baselines.html">
+<link rel="alternate" hreflang="tr" href="https://pygnsslab.github.io/tr/theory/18-baselines.html">
+<link rel="alternate" hreflang="x-default" href="https://pygnsslab.github.io/theory/18-baselines.html">
 <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">
@@ -24,6 +27,7 @@
   <nav aria-label="Main">
     <a href="./">Theory book</a>
     <a href="https://github.com/PyGnssLab/pygnsslab">GitHub</a>
+    <a class="language" href="/tr/theory/18-baselines.html" hreflang="tr" lang="tr">Türkçe</a>
   </nav>
 </header>
 <div class="shelf wrap">
@@ -357,7 +361,7 @@ m apart, GPS only. The coordinates of both are known from the daily solution of 
 own</strong>, with broadcast orbits, without any correction of the atmosphere or the antennas.</p>
 <p>Compared with the simulation there is one new step: the distances must be calculated from the positions of the satellites at the times of
 <em>emission</em>. The time of emission is the time of reception minus the travel time, and the pseudorange contains both, including the error of
-the receiver clock (<a href="13-single-point-positioning.html">chapter 13</a>). It is done separately for the two receivers. Section 18.9 explains why
+the receiver clock (<a href="13-single-point-positioning.html">chapter 13</a>). It is done separately for the two receivers. Section 18.10 explains why
 this is important.</p>
 <pre class="example" tabindex="0"><code><span class="hljs-keyword">from</span> pygnsslab <span class="hljs-keyword">import</span> io
 <span class="hljs-keyword">from</span> pygnsslab.coords <span class="hljs-keyword">import</span> ecef_to_enu, ecef_to_geodetic

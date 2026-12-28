@@ -3,6 +3,17 @@
   var data = window.PYGNSSLAB;
   if (!data) return;
   var NS = "http://www.w3.org/2000/svg";
+  var words = document.documentElement.lang === "tr" ? {
+    minutes: " dk", converging: "çözüm henüz yakınsıyor", justResolved: "tam sayı ambiguity'ler az önce çözüldü", resolved: "ambiguity'ler çözüldü",
+    reading: function (t, seen, error, state) { return "Başlangıçtan " + t + " dk sonra, " + seen + " uyduyla: referanstan " + error + " uzakta, " + state + "."; },
+    spoken: function (t, error) { return t + " dakika, referanstan " + error + " uzakta"; },
+    play: "Oynat", pause: "Durdur", first: "Ocak 2023", last: "Kasım 2026", quake: "deprem", quakeLong: "17 Aralık 2024, büyüklük 7.3", copy: "Kopyala", copied: "Kopyalandı"
+  } : {
+    minutes: " min", converging: "still converging", justResolved: "integer ambiguities just resolved", resolved: "ambiguities resolved",
+    reading: function (t, seen, error, state) { return "After " + t + " min with " + seen + " satellites: " + error + " from the reference, " + state + "."; },
+    spoken: function (t, error) { return t + " minutes, " + error + " from the reference"; },
+    play: "Play", pause: "Pause", first: "January 2023", last: "November 2026", quake: "earthquake", quakeLong: "17 December 2024, magnitude 7.3", copy: "Copy", copied: "Copied"
+  };
 
   function node(parent, name, attributes, text) {
     var e = document.createElementNS(NS, name);
@@ -89,7 +100,7 @@
       node(c.svg, "text", { x: left - 8, y: plot.y(g[0]) + 4, "text-anchor": "end", "class": "axis" }, g[1]);
     });
     [0, 30, 60, 90, 120].forEach(function (t) {
-      node(c.svg, "text", { x: plot.x(t), y: c.height - 4, "text-anchor": t === 0 ? "start" : t === minutes ? "end" : "middle", "class": "axis" }, t + (t === 120 ? " min" : ""));
+      node(c.svg, "text", { x: plot.x(t), y: c.height - 4, "text-anchor": t === 0 ? "start" : t === minutes ? "end" : "middle", "class": "axis" }, t + (t === 120 ? words.minutes : ""));
     });
     var line = sky.error.map(function (e, i) { return [plot.x(i / 2), plot.y(e)]; });
     node(c.svg, "path", { d: path(line), "class": "error" });
@@ -109,13 +120,13 @@
     plot.done.setAttribute("d", path(plot.line.slice(0, i + 1)));
     plot.now.setAttribute("x1", plot.x(t)); plot.now.setAttribute("x2", plot.x(t));
     marker.setAttribute("cx", plot.x(t)); marker.setAttribute("cy", plot.y(e));
-    var state = t < sky.fixedAt ? "still converging" : t < sky.fixedAt + 6 ? "integer ambiguities just resolved" : "ambiguities resolved";
-    reading.textContent = "After " + Math.floor(t) + " min with " + seen + " satellites: " + length(e) + " from the reference, " + state + ".";
-    slider.setAttribute("aria-valuetext", Math.floor(t) + " minutes, " + length(e) + " from the reference");
+    var state = t < sky.fixedAt ? words.converging : t < sky.fixedAt + 6 ? words.justResolved : words.resolved;
+    reading.textContent = words.reading(Math.floor(t), seen, length(e), state);
+    slider.setAttribute("aria-valuetext", words.spoken(Math.floor(t), length(e)));
   }
 
   var running = 0, started, from;
-  function stop() { cancelAnimationFrame(running); running = 0; play.textContent = "Play"; }
+  function stop() { cancelAnimationFrame(running); running = 0; play.textContent = words.play; }
   function step(now) {
     if (!started) started = now;
     var t = Math.min(from + (now - started) / 1000 * 11, minutes);
@@ -126,7 +137,7 @@
   function start() {
     from = Number(slider.value) >= minutes ? 0 : Number(slider.value);
     started = 0;
-    play.textContent = "Pause";
+    play.textContent = words.pause;
     running = requestAnimationFrame(step);
   }
   slider.disabled = false;
@@ -148,9 +159,9 @@
     node(c.svg, "line", { x1: points[j - 1][0], y1: points[j - 1][1], x2: points[j][0], y2: points[j][1], "class": "jump" });
     points.forEach(function (p) { node(c.svg, "circle", { cx: p[0], cy: p[1], r: small ? 2.6 : 5, "class": "month" }); });
     var a = points[0], z = points[points.length - 1];
-    node(c.svg, "text", { x: a[0] + side, y: a[1] + (small ? 18 : 26), "text-anchor": "end", "class": "axis" }, "January 2023");
-    node(c.svg, "text", { x: z[0], y: z[1] - (small ? 12 : 16), "class": "axis" }, "November 2026");
-    node(c.svg, "text", { x: points[j - 1][0], y: points[j - 1][1] - 16, "text-anchor": "middle", "class": "note" }, small ? "earthquake" : "17 December 2024, magnitude 7.3");
+    node(c.svg, "text", { x: a[0] + side, y: a[1] + (small ? 18 : 26), "text-anchor": "end", "class": "axis" }, words.first);
+    node(c.svg, "text", { x: z[0], y: z[1] - (small ? 12 : 16), "class": "axis" }, words.last);
+    node(c.svg, "text", { x: points[j - 1][0], y: points[j - 1][1] - 16, "text-anchor": "middle", "class": "note" }, small ? words.quake : words.quakeLong);
     var s = 50 * k, b = c.height - 8;
     node(c.svg, "line", { x1: c.width - side - s, x2: c.width - side, y1: b, y2: b, "class": "scale" });
     node(c.svg, "text", { x: c.width - side - s / 2, y: b - 8, "text-anchor": "middle", "class": "axis" }, "50 mm");
@@ -181,8 +192,8 @@
   document.querySelectorAll("[data-copy]").forEach(function (b) {
     b.addEventListener("click", function () {
       navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(function () {
-        b.textContent = "Copied";
-        setTimeout(function () { b.textContent = "Copy"; }, 1800);
+        b.textContent = words.copied;
+        setTimeout(function () { b.textContent = words.copy; }, 1800);
       });
     });
   });

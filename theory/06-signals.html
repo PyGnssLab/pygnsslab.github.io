@@ -7,6 +7,9 @@
 <meta name="description" content="GNSS from the ground up: an open textbook on the theory of satellite positioning.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1d30" media="(prefers-color-scheme: dark)">
+<link rel="alternate" hreflang="en" href="https://pygnsslab.github.io/theory/06-signals.html">
+<link rel="alternate" hreflang="tr" href="https://pygnsslab.github.io/tr/theory/06-signals.html">
+<link rel="alternate" hreflang="x-default" href="https://pygnsslab.github.io/theory/06-signals.html">
 <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">
@@ -24,6 +27,7 @@
   <nav aria-label="Main">
     <a href="./">Theory book</a>
     <a href="https://github.com/PyGnssLab/pygnsslab">GitHub</a>
+    <a class="language" href="/tr/theory/06-signals.html" hreflang="tr" lang="tr">Türkçe</a>
   </nav>
 </header>
 <div class="shelf wrap">
@@ -548,7 +552,7 @@ r = correlate(x5, x5) * <span class="hljs-number">1023</span>
 autocorrelation x 1023:  1023 at shift 0, other values [-65  -1  63]
 cross-correlation with PRN 7 x 1023: [-65  -1  63]
 </code></pre>
-<p>The first ten chips are those which <a href="appendix-e-bibliography.html#is-gps-200">IS-GPS-200</a> lists for PRN 5 (1133 in octal notation). The autocorrelation is 1023 for the shift 0 and at most 65 for all others. The correlation with another satellite is never larger
+<p>The first ten chips are those which <a href="appendix-e-bibliography.html#is-gps-200">IS-GPS-200</a> lists for PRN 5 (1133 in octal notation). The autocorrelation is 1023 for the shift 0, and its absolute value is at most 65 for all others. The correlation with another satellite is never larger
 than 65, that is 6 percent.</p>
 <p>Now we simulate the antenna: three satellites with different delays and noise whose standard deviation is 5 times the amplitude of a signal, that is 25
 times its power. We sample four times per chip and use ten periods, 10 ms.</p>

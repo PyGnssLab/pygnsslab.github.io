@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C. Sözlük - Temelden GNSS</title>
+<meta name="description" content="Temelden GNSS: uydularla konum belirlemenin teorisi üzerine açık bir ders kitabı.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1d30" media="(prefers-color-scheme: dark)">
+<link rel="alternate" hreflang="en" href="https://pygnsslab.github.io/theory/appendix-c-glossary.html">
+<link rel="alternate" hreflang="tr" href="https://pygnsslab.github.io/tr/theory/appendix-c-glossary.html">
+<link rel="alternate" hreflang="x-default" href="https://pygnsslab.github.io/theory/appendix-c-glossary.html">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/book.css">
+</head>
+<body class="book">
+<a class="skip" href="#text">İçeriğe geç</a>
+<header class="top wrap">
+  <a class="brand" href="/tr/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/logo-dark.svg">
+      <img src="../../assets/img/logo.svg" alt="PyGNSSLab" width="232" height="42">
+    </picture>
+  </a>
+  <nav aria-label="Ana menü">
+    <a href="./">Teori kitabı</a>
+    <a href="https://github.com/PyGnssLab/pygnsslab">GitHub</a>
+    <a class="language" href="/theory/appendix-c-glossary.html" hreflang="en" lang="en">English</a>
+  </nav>
+</header>
+<div class="shelf wrap">
+<nav class="contents" aria-label="Kitabın içindekiler listesi"><details open><summary>İçindekiler</summary><ul><li>Temeller<ul><li><a href="01-the-idea.html">1. Uydularla konum belirleme: temel düşünce</a></li><li><a href="02-time.html">2. Zaman</a></li><li><a href="03-coordinates.html">3. Koordinatlar ve referans çerçeveleri</a></li><li><a href="04-least-squares.html">4. En küçük kareler</a></li><li><a href="05-kalman-filter.html">5. Filtreleme ve smoothing</a></li></ul></li><li>Uydular ve sinyaller<ul><li><a href="06-signals.html">6. Sinyaller ve ölçüler</a></li><li><a href="07-orbits.html">7. Uydular nerede</a></li><li><a href="08-observation-equations.html">8. Gözlem denklemleri ve kombinasyonlar</a></li></ul></li><li>Sinyali bozan etkiler<ul><li><a href="09-troposphere.html">9. Troposfer</a></li><li><a href="10-ionosphere.html">10. İyonosfer</a></li><li><a href="11-antennas.html">11. Antenler, duruş, wind-up ve multipath</a></li><li><a href="12-tides.html">12. Dünya katı değildir: gelgitler ve yükleme</a></li></ul></li><li>Konum belirleme<ul><li><a href="13-single-point-positioning.html">13. Tek noktadan konum belirleme ve hız</a></li><li><a href="14-data-quality.html">14. Cycle slip'ler, saat atlamaları ve outlier'lar</a></li><li><a href="15-precise-point-positioning.html">15. Precise point positioning (PPP)</a></li><li><a href="16-uncombined-ppp.html">16. Uncombined işleme ve tek frekans</a></li><li><a href="17-integer-ambiguities.html">17. Tam sayı ambiguity'ler</a></li><li><a href="18-baselines.html">18. Bazlar</a></li><li><a href="19-ppp-ar.html">19. PPP'de tam sayı ambiguity'ler</a></li><li><a href="20-glonass.html">20. GLONASS ve öteki özel durumlar</a></li><li><a href="21-network-rtk.html">21. Ağ RTK'sı</a></li><li><a href="22-network-adjustment.html">22. Ağ dengelemesi</a></li></ul></li><li>Verinin anlattığı başka şeyler<ul><li><a href="23-atmosphere-sounding.html">23. Su buharı ve elektron içeriği</a></li><li><a href="24-time-series.html">24. Yıllar içinde koordinatlar</a></li></ul></li><li>Ekler<ul><li><a href="appendix-a-mathematics.html">A. Matematik araçları</a></li><li><a href="appendix-b-constants.html">B. Sabitler, frekanslar ve büyüklük mertebeleri</a></li><li><a href="appendix-c-glossary.html" aria-current="page">C. Sözlük</a></li><li><a href="appendix-d-solutions.html">D. Alıştırmaların çözümleri</a></li><li><a href="appendix-e-bibliography.html">E. Kaynakça</a></li></ul></li></ul></details></nav>
+<main id="text" class="text">
+<h1 id="c-sözlük">C. Sözlük</h1>
+<p>Satır sonunda parantez içindeki sayı, terimi açıklayan bölümü gösterir.</p>
+<ul>
+<li><strong>ADOP</strong> - ambiguity dilution of precision: ambiguity'lerin koşullu standart sapmalarının çevrim cinsinden geometrik ortalaması (17. bölüm)</li>
+<li><strong>alias period</strong> (örtüşme periyodu) - bir salınım, periyodunun katı olmayan aralıklarla örneklendiğinde ya da ortalaması alındığında ortaya çıkan uzun, görünür periyot (12. bölüm)</li>
+<li><strong>Allan deviation</strong> (Allan sapması) - bir saatin ortalama frekansının bir aralıktan ötekine ne kadar değiştiğinin, aralığın uzunluğuna bağlı ölçütü (2. bölüm)</li>
+<li><strong>ambiguity</strong> - bir faz ölçüsündeki bilinmeyen tam dalga sayısı (1. bölüm)</li>
+<li><strong>ambiguity group</strong> (ambiguity grubu) - aynı sinyallerle izlenen ve aralarında alıcı bias'larının yok olduğu uydular (18. bölüm)</li>
+<li><strong>analysis centre</strong> (analiz merkezi) - dünya çapındaki bir ağın verilerinden yörünge, saat ve başka ürünler hesaplayan kurum (15. bölüm)</li>
+<li><strong>antenna reference point (ARP)</strong> (anten referans noktası) - bir antenin, yüksekliğinin ölçüldüğü noktası; genellikle bağlantı parçasının alt yüzeyinin merkezidir (11. bölüm)</li>
+<li><strong>ANTEX</strong> - alıcı ve uydu antenlerinin kalibrasyonları için dosya formatı (11. bölüm)</li>
+<li><strong>arc</strong> (ark) - bir uydunun, ambiguity'si sabit kalan kesintisiz faz ölçüleri dizisi (14. bölüm)</li>
+<li><strong>area correction parameters (FKP)</strong> (alan düzeltme parametreleri) - her uydunun hatalarının doğu ve kuzey gradyanları; master istasyonun çevresinde geçerlidir (21. bölüm)</li>
+<li><strong>ascending node</strong> (çıkış düğümü) - yörüngenin ekvatoru güneyden kuzeye doğru kestiği nokta (7. bölüm)</li>
+<li><strong>astronomical argument</strong> (astronomik argüman) - bir gelgit harmoniğinin Greenwich'teki fazı; Ay'ın, Güneş'in ve Ay yerberisinin ortalama boylamlarından hesaplanır (12. bölüm)</li>
+<li><strong>atmospheric and hydrological loading</strong> (atmosfer yüklemesi ve hidrolojik yükleme) - hava basıncındaki ve karada depolanan sudaki değişimlerin yer kabuğunda yol açtığı yer değiştirme (12. bölüm)</li>
+<li><strong>autocorrelation</strong> (otokorelasyon) - bir kodun kendisinin kaydırılmış haliyle çarpımının ortalaması; kayma yoksa 1, kayma bir chip'ten büyükse neredeyse 0 (6. bölüm)</li>
+<li><strong>auxiliary station</strong> (yardımcı istasyon) - bir ağın master dışındaki referans istasyonu (21. bölüm)</li>
+<li><strong>azimuth</strong> (azimut) - kuzeyden başlayarak saat yönünde sayılan yatay doğrultu (3. bölüm)</li>
+<li><strong>base</strong> - koordinatları bilinen bir noktadaki alıcı (18. bölüm)</li>
+<li><strong>base, rover</strong> - yeri bilinen alıcı ile konumu aranan alıcı (1. bölüm)</li>
+<li><strong>baseline</strong> (baz) - base'den rover'a giden vektör ve onu eşzamanlı ölçülerden belirleyen yöntem (18. bölüm)</li>
+<li><strong>beat phase</strong> (vuru fazı) - alıcının osilatörünün fazı ile alınan taşıyıcının fazı arasındaki fark (8. bölüm)</li>
+<li><strong>BeiDou time (BDT)</strong> (BeiDou zamanı) - BeiDou'nun zaman ölçeği, GPS zamanı eksi 14 s (2. bölüm)</li>
+<li><strong>bending (geometric delay)</strong> (bükülme, geometrik gecikme) - sinyalin eğri yolunun düz çizgiye göre fazladan uzunluğu (9. bölüm)</li>
+<li><strong>beta angle</strong> (beta açısı) - Güneş'in bir uydunun yörünge düzlemine göre yükseklik açısı (11. bölüm)</li>
+<li><strong>bilinear interpolation</strong> (bilineer enterpolasyon) - bir grid'in dört noktası arasında, iki yönde de doğrusal enterpolasyon (9. bölüm)</li>
+<li><strong>BLQ</strong> - on bir harmonik için okyanus yüklemesi yer değiştirmesinin genliklerini ve fazlarını içeren dosya formatı (12. bölüm)</li>
+<li><strong>bootstrapping</strong> - ambiguity'leri birbiri ardınca yuvarlamak ve her seferinde geri kalanları buna göre düzeltmek (17. bölüm)</li>
+<li><strong>C/N0</strong> - sinyal gücünün hertz başına gürültü gücüne oranı, dB-Hz cinsinden; sinyal gücünün alışılmış ölçütü (6. bölüm)</li>
+<li><strong>carrier</strong> (taşıyıcı) - kodun ve mesajın üzerine modüle edildiği sabit frekanslı dalga (6. bölüm)</li>
+<li><strong>carrier phase observation</strong> (taşıyıcı faz ölçüsü) - alıcının osilatörünün fazı ile alınan faz arasındaki, bilinmeyen bir başlangıçtan başlayarak çevrim cinsinden sayılan fark (6. bölüm)</li>
+<li><strong>CDMA</strong> - code division multiple access: bütün uydular aynı frekansı, ama farklı kodları kullanır (6. bölüm)</li>
+<li><strong>CDMA (code division)</strong> (kod bölmesi) - uydular tek bir frekansı paylaşır ve kodlarıyla ayırt edilir; öbür bütün sistemler bunu kullanır (20. bölüm)</li>
+<li><strong>central difference</strong> (merkezi fark) - noktanın yarım adım öncesindeki ve sonrasındaki fonksiyon değerlerinden hesaplanan türev (13. bölüm)</li>
+<li><strong>central meridian</strong> (orta meridyen) - bir harita diliminde, sabit ölçekli düz bir çizgi olarak görünen meridyen (3. bölüm)</li>
+<li><strong>Chapman layer</strong> (Chapman tabakası) - iyonlaşma ile yeniden birleşmenin dengesinden doğan kuramsal elektron yoğunluğu profili (10. bölüm)</li>
+<li><strong>chi-square distribution</strong> (ki-kare dağılımı) - bağımsız standart normal değişkenlerin kareleri toplamının dağılımı (4. bölüm)</li>
+<li><strong>chip</strong> - kodun tek bir elemanı; GPS'in C/A kodunda 293 m, L5'te 29.3 m uzunluğundadır (6. bölüm)</li>
+<li><strong>choke ring antenna</strong> (choke ring anten) - alçak ve negatif yükseklik açılarından gelen sinyalleri bastıran eş merkezli oluklarla çevrili anten (11. bölüm)</li>
+<li><strong>Cholesky decomposition</strong> (Cholesky ayrışımı) - pozitif tanımlı bir matrisi, bir üçgen matris ile onun transpozunun çarpımı olarak yazmak (ek A)</li>
+<li><strong>circular mean</strong> (dairesel ortalama) - kesirli kısımların veya açıların, sinüs ve kosinüslerinin ortalaması alınarak bulunan ortalaması (19. bölüm)</li>
+<li><strong>circular polarisation</strong> (dairesel polarizasyon) - elektrik alanı her periyotta bir kez dönen bir dalganın özelliği; GNSS sinyalleri sağ elli dairesel polarizasyonludur (11. bölüm)</li>
+<li><strong>clock drift</strong> (saat sürüklenmesi) - bir saat hatasının değişme hızı; s/s, c ile çarpılınca m/s cinsinden (13. bölüm)</li>
+<li><strong>clock jump</strong> (saat atlaması) - alıcı saatinin tam sayıda milisaniye kadar düzeltilmesi (14. bölüm)</li>
+<li><strong>code (PRN code)</strong> (kod) - artı ve eksi işaretlerden oluşan, rastgele görünen, bilinen dizi; her uydu için farklıdır ve uzaklık bununla ölçülür (6. bölüm)</li>
+<li><strong>code bias</strong> (kod bias'ı) - bir kod sinyalinin uydu veya alıcı elektroniğindeki gecikmesi; her sinyal için farklıdır (8. bölüm)</li>
+<li><strong>code datum</strong> (kod datumu) - bir ürünün uydu saatlerinin dayandığı kod sinyalleri kombinasyonu (20. bölüm)</li>
+<li><strong>code multipath combination (MP1, MP2)</strong> (kod multipath kombinasyonu) - kodun iki fazla, geriye yalnızca kodun hatası ve bir sabit kalacak biçimde birleştirilmesi (14. bölüm)</li>
+<li><strong>code observation</strong> (kod ölçüsü) - sinyalin koduyla ölçülen pseudorange; ambiguity içermez, gürültüsü desimetreler düzeyindedir (1. bölüm)</li>
+<li><strong>code-minus-carrier</strong> (kod eksi taşıyıcı) - iyonosferden arındırılmış kod eksi faz; multipath kombinasyonuyla aynı bilgiyi taşır (14. bölüm)</li>
+<li><strong>code-phase offset</strong> (kod-faz ofseti) - bir alıcıda kod ve faz ölçüleri arasındaki zaman farkı; frekanslar arası faz bias'ının başlıca nedeni (20. bölüm)</li>
+<li><strong>coloured noise</strong> (renkli gürültü) - beyaz olmayan her gürültü; farklı epoklardaki hatalar korelasyonludur (24. bölüm)</li>
+<li><strong>common ambiguity level</strong> (ortak ambiguity düzeyi) - bütün istasyonların düzeltmelerinin, her uydu için aynı tam sayı sayımına dayandığı durum (21. bölüm)</li>
+<li><strong>completeness</strong> (tamlık) - var olan epok sayısının beklenen epok sayısına bölümü (14. bölüm)</li>
+<li><strong>conditional variance</strong> (koşullu varyans) - başka bilinmeyenler bilindiğinde bir bilinmeyenin varyansı; kovaryans matrisinin çarpanlarına ayrılmasındaki köşegen matrisin elemanları (17. bölüm)</li>
+<li><strong>conformal</strong> (konform) - harita için: açıları koruyan (3. bölüm)</li>
+<li><strong>consistency test</strong> (tutarlılık testi) - ek tam sayılarla ve onlarsız bulunan konumların, ilkinin kovaryans matrisi kullanılarak karşılaştırılması (20. bölüm)</li>
+<li><strong>constellation</strong> (uydu sistemi) - bir sistemin uyduları veya bunların gökyüzündeki dizilişi (1. bölüm)</li>
+<li><strong>contrast</strong> (kontrast) - bias eğimi aramasında ikinci en iyi minimumun minimuma oranı; sonucun ne kadar tek olduğunu ölçer (20. bölüm)</li>
+<li><strong>conventional tide-free</strong> (konvansiyonel gelgitsiz) - modellenen gelgit yer değiştirmesinin tamamının, sabit kısmıyla birlikte çıkarıldığı koordinat sistemi (12. ve 15. bölümler)</li>
+<li><strong>convergence</strong> (yakınsama) - bir filtrenin başlamasından sonra ambiguity'lerin ve onlarla birlikte konumun doğru hale gelmesi için geçen süre (5. bölüm)</li>
+<li><strong>conversion factor Q</strong> (Q dönüşüm katsayısı) - yoğuşabilir suyun zenit ıslak gecikmesine oranı, yaklaşık 0.155 (23. bölüm)</li>
+<li><strong>correlation time</strong> (korelasyon süresi) - bir Gauss-Markov sürecinin korelasyonunun %37'ye düştüğü süre (5. bölüm)</li>
+<li><strong>covariance, correlation</strong> (kovaryans, korelasyon) - iki rastgele büyüklüğün birlikte ne kadar değiştiğinin birimli ve birimsiz ölçütü (ek A)</li>
+<li><strong>cross product</strong> (vektörel çarpım) - iki vektöre dik olan ve uzunluğu onların paralelkenarının alanına eşit olan vektör (ek A)</li>
+<li><strong>cycle</strong> (çevrim) - bir dalganın tam bir salınımı, fazda 360 derece; faz ölçülerinin birimi (6. bölüm)</li>
+<li><strong>cycle slip</strong> - alıcı taşıyıcıyı kaybedip yeniden bulduktan sonra faz ölçüsünün tam sayıda çevrim kadar aniden değişmesi (14. bölüm)</li>
+<li><strong>datum</strong> - ölçülerin serbest bıraktığını sabitleyen kabuller; örneğin bir ağın başlangıç noktası veya bir referans saat (4. bölüm)</li>
+<li><strong>datum integer</strong> (datum tam sayısı) - referans uydunun ambiguity'sine verilen ve öbür GLONASS tam sayılarının dayandığı değer; sabit kalmalıdır, doğru olması gerekmez (20. bölüm)</li>
+<li><strong>day boundary</strong> (gün sınırı) - bir günün ürünlerinden ertesi günün ürünlerine geçiş; yörüngeler ve saatler burada atlayabilir (15. bölüm)</li>
+<li><strong>DCB, DSB</strong> (diferansiyel kod bias'ı, diferansiyel sinyal bias'ı) - iki sinyalin bias'ları arasındaki fark; ölçülebilen tek şey budur (8. bölüm)</li>
+<li><strong>decimal year</strong> (ondalık yıl) - yıl artı yılın geçen kısmı, örneğin 2024.27 (2. bölüm)</li>
+<li><strong>decorrelation</strong> (dekorelasyon) - ambiguity'lerin kovaryans matrisini neredeyse köşegen yapan Z dönüşümü (17. bölüm)</li>
+<li><strong>decoupled clocks</strong> (ayrık saatler) - hem uydularda hem alıcılarda kod ve faz için ayrı saatler (19. bölüm)</li>
+<li><strong>degrees of freedom</strong> (serbestlik derecesi) - bir toplamdaki bağımsız karelerin sayısı; bir dengelemede ölçü sayısı eksi bilinmeyen sayısı (ek A)</li>
+<li><strong>delay lock loop (DLL)</strong> (gecikme kilitlemeli döngü) - alıcının kod kopyasını alınan kodla hizalı tutan kontrol devresi (6. bölüm)</li>
+<li><strong>design matrix</strong> (tasarım matrisi) - ölçülerin bilinmeyenlere göre türevlerinden oluşan matris (4. bölüm)</li>
+<li><strong>differential code bias (DCB)</strong> (diferansiyel kod bias'ı) - bir alıcı veya uyduda iki kod sinyalinin gecikmeleri arasındaki fark (8., 16. ve 23. bölümler)</li>
+<li><strong>dilution of precision (DOP)</strong> - uydu geometrisinin, ölçülen uzaklıkların hatasını çarptığı katsayı (1. bölüm)</li>
+<li><strong>dispersive</strong> (dispersif) - frekansa bağlı; iyonosfer dispersiftir, troposfer ve yörünge hataları değildir (21. bölüm)</li>
+<li><strong>dispersive medium</strong> (dispersif ortam) - bir dalganın hızının frekansına bağlı olduğu ortam; iyonosfer dispersiftir, troposfer değildir (10. bölüm)</li>
+<li><strong>distance-dependent error</strong> (uzaklığa bağlı hata) - bir bazın, uzunluğuyla birlikte büyüyen hatası: iyonosfer, troposfer, yörünge (21. bölüm)</li>
+<li><strong>Doppler shift</strong> (Doppler kayması) - bağıl hareketin alınan frekansta yol açtığı değişim, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">ρ</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0556em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mord">/</span><span class="mord mathnormal">λ</span></span></span></span>; uydu yaklaşırken artıdır (6. bölüm)</li>
+<li><strong>dot product</strong> (skaler çarpım) - iki vektörün bileşenlerinin çarpımlarının toplamı; birinin uzunluğu ile ötekinin onun doğrultusundaki bileşeninin çarpımı (ek A)</li>
+<li><strong>double difference</strong> (ikili fark) - iki uyduya ait iki tekli farkın farkı; bütün saatlerden ve bias'lardan arınmıştır, ambiguity'leri tam sayıdır (18. bölüm)</li>
+<li><strong>easting, northing</strong> (sağa değer, yukarı değer) - bir haritadaki metre cinsinden koordinatlar (3. bölüm)</li>
+<li><strong>eccentricity</strong> (dışmerkezlik) - bir elipsin çemberden sapmasının ölçütü; navigasyon uydularında yaklaşık 0.01 (7. bölüm)</li>
+<li><strong>ECEF</strong> (yer merkezli, yere sabit) - Dünya ile birlikte dönen kartezyen koordinat sistemi (3. bölüm)</li>
+<li><strong>eclipse season</strong> (tutulma mevsimi) - bir uydunun her dolanımda bir kez Dünya'nın gölgesinden geçtiği haftalar (11. bölüm)</li>
+<li><strong>eigenvalue, eigenvector</strong> (özdeğer, özvektör) - bir matrisin yaptığı salt uzatmanın katsayısı ve doğrultusu; bir kovaryans matrisi için hata elipsoidinin eksenleri boyunca varyanslar (ek A)</li>
+<li><strong>elevation</strong> (yükseklik açısı) - bir doğrultunun yatay düzlemin üzerindeki açısı (3. bölüm)</li>
+<li><strong>elevation mask</strong> (yükseklik açısı sınırı) - ufkun üzerinde, altında kalan ölçülerin kullanılmadığı açı (13. bölüm)</li>
+<li><strong>elimination</strong> (eliminasyon) - bir bilinmeyeni, öbürlerinin çözümünü değiştirmeden denklemlerden çıkarmak (4. ve 16. bölümler)</li>
+<li><strong>ellipsoid</strong> (elipsoit) - kısa ekseni çevresinde döndürülmüş elips; enlem, boylam ve yükseklik için Dünya'nın matematiksel şekli (3. bölüm)</li>
+<li><strong>ellipsoidal height</strong> (elipsoit yüksekliği) - elipsoidin üzerinde, normali boyunca ölçülen yükseklik; GNSS'in verdiği yükseklik budur (3. bölüm)</li>
+<li><strong>ENU</strong> - eksenleri doğu, kuzey ve yukarı olan yerel koordinat sistemi (3. bölüm)</li>
+<li><strong>ephemeris</strong> (efemeris) - bir uydunun konumunun hesaplanabildiği veriler; navigasyon mesajında yayınlanır veya dosya olarak yayımlanır (7. bölüm)</li>
+<li><strong>epoch</strong> (epok) - bir ölçünün veya koordinatın ait olduğu an (1. bölüm)</li>
+<li><strong>epoch alignment</strong> (epok hizalama) - bir alıcının zaman etiketlerini, kod ve fazla birlikte, tam saniyelere kaydırmak (14. bölüm)</li>
+<li><strong>equatorial anomaly</strong> (ekvatoral anomali) - manyetik ekvatorun yaklaşık 15 derece kuzeyinde ve güneyinde, elektron içeriği yüksek iki kuşak (10. bölüm)</li>
+<li><strong>equilibrium tide</strong> (denge gelgiti) - akışkan bir Dünya'nın gelgit potansiyeli altında anında alacağı yükseklik; Ay için 0.36 m, Güneş için 0.16 m (12. bölüm)</li>
+<li><strong>error ellipse</strong> (hata elipsi) - yatay belirsizliğin büyüklüğünü ve yönünü gösteren elips; standart elips sonuçların %39'unu içerir (3. bölüm)</li>
+<li><strong>estimable parameter</strong> (kestirilebilir parametre) - bilinmeyenlerin, ölçülerin gerçekten belirlediği birleşimi; örneğin saat artı bir kod bias'ı (8. bölüm)</li>
+<li><strong>ETRS89</strong> - Avrasya levhasının kararlı kısmıyla birlikte hareket eden ve 1989.0 epokunda ITRS ile çakışan Avrupa referans sistemi; ETRF çerçeveleriyle gerçekleştirilir (3. bölüm)</li>
+<li><strong>extended Kalman filter</strong> (genişletilmiş Kalman filtresi) - öngörülen durumda doğrusallaştırılan, doğrusal olmayan ölçüler için filtre (5. bölüm)</li>
+<li><strong>extra-wide lane</strong> - birbirine yakın iki frekansın fazlarının farkı; dalga boyu birkaç metredir (16. ve 19. bölümler)</li>
+<li><strong>extrapolation</strong> (ekstrapolasyon) - düzeltmelerin ağın dışında kullanılması; gürültü ve hata sınırsız büyür (21. bölüm)</li>
+<li><strong>F-distribution</strong> (F dağılımı) - bağımsız iki kestirilmiş varyansın oranının dağılımı; varyans faktörü kestirilmiş bir hata elipsinin büyüklüğünü verir (22. bölüm)</li>
+<li><strong>FDMA</strong> - frequency division multiple access: bütün uydular aynı kodu farklı frekanslarda kullanır; klasik GLONASS sinyalleri böyledir (6. bölüm)</li>
+<li><strong>FDMA (frequency division)</strong> (frekans bölmesi) - uydular taşıyıcı frekanslarıyla ayırt edilir; daha eski GLONASS sinyalleri bunu kullanır (20. bölüm)</li>
+<li><strong>fixed failure rate</strong> (sabit başarısızlık oranı) - ratio test eşiğinin, yanlış tam sayılar verilen küçük bir olasılıkla kabul edilecek biçimde seçilmesi (17. bölüm)</li>
+<li><strong>fixed solution</strong> (fixed çözüm) - ambiguity'lerin tam sayılara sabitlendiği çözüm; hassasiyeti bunların doğru olması koşuluna bağlıdır (17. bölüm)</li>
+<li><strong>flattening</strong> (basıklık) - elipsoidin iki ekseni arasındaki bağıl fark, Dünya için 1/298.257 (3. bölüm)</li>
+<li><strong>flicker noise</strong> - gücü 1/f ile orantılı gürültü; belleği uzundur ve kendine özgü bir zaman ölçeği yoktur (24. bölüm)</li>
+<li><strong>float ambiguity</strong> - tam sayılarla ilişkisi kullanılmadan, gerçel sayı olarak kestirilen ambiguity (15. ve 17. bölümler)</li>
+<li><strong>float solution</strong> (float çözüm) - ambiguity'lerin gerçel sayı olarak kestirildiği çözüm (17. bölüm)</li>
+<li><strong>fractional cycle bias (FCB)</strong> (kesirli çevrim bias'ı) - wide-lane veya narrow-lane'in, çevrimin kesrine indirgenmiş uydu bias'ı (19. bölüm)</li>
+<li><strong>fractional differencing</strong> (kesirli fark alma) - farkı &quot;bir kezin kesri kadar&quot; almak; kuvvet yasasına uyan gürültüyü beyaz gürültüye çevirir ve kovaryans matrisini verir (24. bölüm)</li>
+<li><strong>free network</strong> (serbest ağ) - sabit istasyonu olmayan dengeleme (22. bölüm)</li>
+<li><strong>frequency channel number</strong> (frekans kanalı numarası) - bir GLONASS uydusunun frekanslarını belirleyen, -7 ile +6 arasındaki tam sayı (20. bölüm)</li>
+<li><strong>frequency error</strong> (frekans hatası) - bir osilatörün nominal frekansından bağıl sapması; saatin, geçen süreyle orantılı olarak ileri gitmesine veya geri kalmasına yol açar (2. bölüm)</li>
+<li><strong>gain</strong> (kazanç) - ölçü ile öngörü arasındaki farkın kestirimi düzelttiği katsayı (matris) (4. bölüm)</li>
+<li><strong>Gauss-Markov process</strong> (Gauss-Markov süreci) - varyansı sabit, korelasyonu zaman farkıyla üstel olarak azalan süreç (5. bölüm)</li>
+<li><strong>Gauss-Newton method</strong> (Gauss-Newton yöntemi) - doğrusal olmayan bir en küçük kareler probleminin yinelenen doğrusallaştırmayla çözümü (4. bölüm)</li>
+<li><strong>GEO, IGSO, MEO</strong> - yer sabit (yer sabit), eğik yer eşzamanlı ve orta yükseklikte Dünya yörüngesi (20. bölüm)</li>
+<li><strong>geocentric latitude</strong> (yer merkezli enlem) - Dünya'nın merkezinde, ekvator ile nokta arasındaki açı (3. bölüm)</li>
+<li><strong>geodetic latitude</strong> (jeodezik enlem) - ekvator düzlemi ile elipsoidin normali arasındaki açı; haritalardaki enlem budur (3. bölüm)</li>
+<li><strong>geoid</strong> (jeoit) - durgun denizin alacağı, karaların altında da sürdürülen yüzey; deniz seviyesinden yüksekliklerin sıfırı (3. bölüm)</li>
+<li><strong>geoid height</strong> (jeoit yüksekliği) - jeoidin elipsoitten yüksekliği; ondülasyon da denir (3. bölüm)</li>
+<li><strong>geometry-free combination</strong> (geometry-free kombinasyon) - iki frekanstaki ölçülerin farkı; yalnızca iyonosferi, ambiguity'leri ve bias'ları içerir (8. bölüm)</li>
+<li><strong>global ionosphere map (GIM)</strong> (küresel iyonosfer haritası) - bütün Dünya'nın düşey elektron içeriğinin, sabit istasyonların verilerinden hesaplanan haritası (10. bölüm)</li>
+<li><strong>GMST</strong> - Greenwich ortalama yıldız zamanı; sıfır meridyeni ile ilkbahar noktası arasındaki açı (2. bölüm)</li>
+<li><strong>GNSS</strong> - global navigation satellite system (küresel uydu navigasyon sistemi); GPS, GLONASS, Galileo, BeiDou ve benzeri sistemlerin genel adı (1. bölüm)</li>
+<li><strong>GPS time (GPST)</strong> (GPS zamanı) - GPS'in artık saniyesi olmayan zaman ölçeği, TAI eksi 19 s; 2017'den beri UTC'den 18 s ileridedir (2. bölüm)</li>
+<li><strong>GPS week, seconds of week</strong> (GPS haftası, haftanın saniyesi) - 6 Ocak 1980'den beri geçen hafta sayısı ve haftanın başlangıcı olan pazar günü saat 0'dan beri geçen saniyeler (2. bölüm)</li>
+<li><strong>GPT2w, GPT3</strong> - basıncın, sıcaklığın, nemin ve mapping katsayılarının küresel bir grid üzerindeki, yıllık ve yarı yıllık terimli ampirik modelleri; havayı değil, iklimi anlatırlar (9. bölüm)</li>
+<li><strong>gradient</strong> (gradyan) - bir fonksiyonun kısmi türevlerinden oluşan vektör; yokuş yukarıyı gösterir ve eş değer eğrilerine diktir (ek A)</li>
+<li><strong>GRAPHIC</strong> - tek frekanstaki kod ile fazın ortalaması; iyonosferden arınmıştır, kod gürültüsünün yarısını ve bir ambiguity içerir (16. bölüm)</li>
+<li><strong>gravitational frequency shift</strong> (kütleçekimsel frekans kayması) - çekim alanında daha yüksekte bulunan bir saatin daha hızlı işlemesi; GPS uydularında günde 46 mikrosaniye (2. bölüm)</li>
+<li><strong>Green's function</strong> (Green fonksiyonu) - birim yükten uzaklığın fonksiyonu olarak yer değiştirme; bütün yüklerin etkisini toplamak için kullanılır (12. bölüm)</li>
+<li><strong>ground track</strong> (yer izi) - Dünya üzerinde bir uydunun tam altındaki noktanın izlediği yol (7. bölüm)</li>
+<li><strong>group delay (TGD, BGD)</strong> (grup gecikmesi) - bir uydunun sinyalleri arasındaki gecikme; tek frekans kullananlar uydu saatini düzeltebilsin diye yayınlanır (13. bölüm)</li>
+<li><strong>group velocity</strong> (grup hızı) - dalgadaki bir değişimin, örneğin kodun hızı; iyonosferde ışığın boşluktaki hızından küçüktür (10. bölüm)</li>
+<li><strong>gyration frequency</strong> (jirasyon frekansı) - bir elektronun manyetik alan çizgisi çevresinde dönme frekansı, tesla başına 28 GHz (10. bölüm)</li>
+<li><strong>Hatanaka compression</strong> (Hatanaka sıkıştırması) - epoklar arasındaki farkları saklayan, kayıpsız, sıkı gözlem dosyası biçimi (6. bölüm)</li>
+<li><strong>Hatch filter</strong> (Hatch filtresi) - önceki değerleri fazdaki değişimlerle ileriye taşınan kodun yürüyen ortalaması (13. bölüm)</li>
+<li><strong>height correction (of a mapping function)</strong> (yükseklik düzeltmesi) - deniz seviyesinin üzerindeki istasyonlar için hidrostatik mapping fonksiyonuna eklenen terim (9. bölüm)</li>
+<li><strong>holding</strong> (tutma) - kabul edilen son çözümün tam sayılarını, float çözüm onlarla çelişmediği sürece kullanmak (19. bölüm)</li>
+<li><strong>hydrostatic delay (ZHD)</strong> (hidrostatik gecikme) - troposfer gecikmesinin, havanın toplam yoğunluğuyla orantılı olan ve yüzey basıncından bulunan kısmı; deniz seviyesinde zenitte yaklaşık 2.3 m (9. bölüm)</li>
+<li><strong>hydrostatic equation</strong> (hidrostatik denklem) - basınç ile havanın ağırlığı arasındaki dP = -yoğunluk x yerçekimi ivmesi x dh bağıntısı (9. bölüm)</li>
+<li><strong>IGRF</strong> - International Geomagnetic Reference Field: Dünya'nın manyetik alanının 13. dereceye kadar küresel harmoniklerle modeli (10. bölüm)</li>
+<li><strong>IGS</strong> - International GNSS Service: yörünge, saat ve başka ürünler sağlayan kurumların birliği (7. bölüm)</li>
+<li><strong>IGS20</strong> - ITRF2020'nin seçilmiş GNSS istasyonlarıyla gerçekleştirilmesi; 27 Kasım 2022'den beri IGS ürünlerinin çerçevesi; güncellemeleri IGb20 ve IGc20'dir (3. bölüm)</li>
+<li><strong>inclination</strong> (eğim) - yörünge düzlemi ile ekvator arasındaki açı (7. bölüm)</li>
+<li><strong>independent baselines</strong> (bağımsız bazlar) - birbirinden türetilemeyen bazlar; aynı anda gözlem yapan n istasyon için n-1 tane (22. bölüm)</li>
+<li><strong>inertial system</strong> (inersiyal sistem, inersiyal sistem) - eksenleri yıldızlara göre dönmeyen koordinat sistemi; hareket yasaları en basit biçimini bunda alır (3. bölüm)</li>
+<li><strong>inner constraints</strong> (iç koşullar) - yaklaşık koordinatların ağırlık merkezini koruyan koşullar; ortalamada en küçük varyansları verirler (22. bölüm)</li>
+<li><strong>innovation</strong> - ölçü eksi öngörüsü; bir ölçüdeki yeni bilgi (5. bölüm)</li>
+<li><strong>integer ambiguity</strong> (tam sayı ambiguity) - bir faz ölçüsündeki taşıyıcı dalgaların bilinmeyen tam sayısı (17. bölüm)</li>
+<li><strong>integer least squares (ILS)</strong> (tam sayı en küçük kareler) - float çözüme, onun kovaryans matrisinin metriğinde en yakın tam sayı vektörünü aramak; başarı oranı en yüksek kestirici budur (17. bölüm)</li>
+<li><strong>integer recovery clock</strong> (tam sayı saati) - narrow-lane bias'ını içeren ve böylece kullanıcının ambiguity'lerini tam sayı yapan uydu saati (19. bölüm)</li>
+<li><strong>integer rounding</strong> (tam sayıya yuvarlama) - korelasyonlara bakmadan her float ambiguity'nin yerine en yakın tam sayıyı koymak (17. bölüm)</li>
+<li><strong>integrated water vapour (IWV)</strong> (integre su buharı) - bir metrekarenin üzerindeki su buharının kütlesi (23. bölüm)</li>
+<li><strong>inter-frequency bias</strong> (frekanslar arası bias) - alıcının faz veya kodunun, GLONASS uydusunun frekans kanalına bağlı olan kısmı (20. bölüm)</li>
+<li><strong>inter-frequency bias rate</strong> (frekanslar arası bias eğimi) - faz bias'ının kanal numarası başına metre cinsinden değişimi; aynı marka alıcılar arasında yok olur (20. bölüm)</li>
+<li><strong>inter-frequency clock bias (IFCB)</strong> (frekanslar arası saat bias'ı) - farklı frekans çiftlerinden türetilen uydu saatleri arasındaki, zamanla değişen fark (16. bölüm)</li>
+<li><strong>inter-system bias</strong> (sistemler arası bias) - iki uydu sisteminin alıcı saat hataları arasındaki fark (2. bölüm)</li>
+<li><strong>inter-system bias (ISB)</strong> (sistemler arası bias) - alıcı saatinin iki uydu sistemine göre görünen değerleri arasındaki fark; zaman ölçeklerinden ve alıcıdaki gecikmelerden kaynaklanır (13. bölüm)</li>
+<li><strong>IONEX</strong> - iyonosfer haritaları için dosya formatı (10. bölüm)</li>
+<li><strong>ionosphere</strong> (iyonosfer) - yukarı atmosferin, Güneş ışınımının serbest elektronlar oluşturduğu, yaklaşık 60 ile 1000 km yükseklik arasındaki tabakası (10. bölüm)</li>
+<li><strong>ionosphere-free combination</strong> (ionosphere-free kombinasyon) - iki frekanstaki ölçülerin, birinci derece iyonosferi yok eden katsayılarla toplamı; gürültüsü üç katıdır (8. bölüm)</li>
+<li><strong>ITRF</strong> - International Terrestrial Reference Frame (Uluslararası Yersel Referans Çerçevesi): VLBI, uydulara lazer uzaklık ölçümü, GNSS ve DORIS'ten oluşturulur (3. bölüm)</li>
+<li><strong>Jacobian matrix</strong> (Jacobi matrisi) - birkaç fonksiyonun birkaç değişkene göre kısmi türevlerinden oluşan matris (ek A)</li>
+<li><strong>Joseph form</strong> (Joseph biçimi) - güncelleme sonrası kovaryans için, her kazançta geçerli olan ve matrisi pozitif tutan formül (5. bölüm)</li>
+<li><strong>Kalman filter</strong> (Kalman filtresi) - zamanla değişen bilinmeyenler için yinelemeli en küçük kareler: sırayla öngörü ve güncelleme (5. bölüm)</li>
+<li><strong>Kepler's equation</strong> (Kepler denklemi) - ortalama anomali ile eksantrik anomali arasındaki <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathcal" style="margin-right:0.0894em;">E</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">sin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathcal" style="margin-right:0.0894em;">E</span></span></span></span> bağıntısı; iterasyonla çözülür (7. bölüm)</li>
+<li><strong>Keplerian elements</strong> (Kepler elemanları) - bir yörüngeyi tanımlayan altı sayı: büyük yarı eksen, dışmerkezlik, eğim, düğüm, yerberi argümanı ve bir anomali (7. bölüm)</li>
+<li><strong>Klobuchar model</strong> (Klobuchar modeli) - GPS'in tek frekanslı alıcılar için yayınladığı sekiz katsayılı iyonosfer modeli (10. bölüm)</li>
+<li><strong>lag</strong> (geride kalma) - süreç gürültüsü çok küçük olduğunda kestirimin, gerçek değerdeki bir değişimi izlemekteki gecikmesi (5. bölüm)</li>
+<li><strong>Lagrange interpolation</strong> (Lagrange enterpolasyonu) - verilen noktalardan geçen polinom; hassas yörüngeler için kullanılır, yalnızca noktaların ortasında doğrudur (7. bölüm)</li>
+<li><strong>Lagrange multiplier</strong> (Lagrange çarpanı) - bir koşul altında minimum bulmak için kullanılan yardımcı bilinmeyen (ek A)</li>
+<li><strong>LAMBDA</strong> - least-squares ambiguity decorrelation adjustment: dekorelasyon ve ardından bir elipsoidin içinde arama (17. bölüm)</li>
+<li><strong>latency</strong> (gecikme süresi) - ölçülerin yapılması ile bir ürünün kullanıma hazır olması arasındaki süre (15. bölüm)</li>
+<li><strong>leap second</strong> (artık saniye) - haziran veya aralık sonunda UTC'ye eklenen saniye (2. bölüm)</li>
+<li><strong>least squares</strong> (en küçük kareler) - bilinmeyenleri, residual'ların ağırlıklı kareler toplamı en küçük olacak biçimde seçmek (4. bölüm)</li>
+<li><strong>Legendre polynomials</strong> (Legendre polinomları) - uzaklığın tersinin açılımında ortaya çıkan polinomlar; ikincisi (3x^2 - 1)/2'dir (12. bölüm)</li>
+<li><strong>levelling</strong> (düzeye oturtma) - hassas bir faz eğrisini, mutlak hale getirmek için kodla arasındaki ortalama fark kadar kaydırmak (8. bölüm)</li>
+<li><strong>linear combination model</strong> (doğrusal kombinasyon modeli) - sabit ve doğrusal hataları tam olarak veren, en küçük normlu ağırlıklarla enterpolasyon (21. bölüm)</li>
+<li><strong>linearisation</strong> (doğrusallaştırma) - bir noktanın yakınında, fonksiyonun yerine değerini ve birinci türevlerini koymak (ek A)</li>
+<li><strong>loading</strong> (yükleme) - suyun, karın ve havanın değişen ağırlığı altında yer kabuğunun biçim değiştirmesi (24. bölüm)</li>
+<li><strong>loop, misclosure</strong> (lup, kapanma hatası) - birkaç baz üzerinden kapanan yol; bunların vektörlerinin toplamı, ki hata olmasaydı sıfır olurdu (22. bölüm)</li>
+<li><strong>loss-of-lock indicator (LLI)</strong> (kilit kaybı göstergesi) - gözlem dosyalarında fazdaki olası bir kesintiyi bildiren rakam (6. bölüm)</li>
+<li><strong>Love number, Shida number</strong> (Love sayısı, Shida sayısı) - denge gelgiti ile gerçek Dünya'nın düşey ve yatay yer değiştirmesi arasındaki h ve l katsayıları, 2. derece için 0.61 ve 0.085 (12. bölüm)</li>
+<li><strong>mapping function</strong> (mapping fonksiyonu) - eğik bir yol boyunca olan gecikmenin zenitteki gecikmeye oranı; yükseklik açısının fonksiyonudur (9. bölüm)</li>
+<li><strong>marker</strong> (nokta işareti) - zeminde, koordinatları belirlenen fiziksel nokta (11. bölüm)</li>
+<li><strong>masking</strong> (maskeleme) - bir hatanın, başka hataların, geniş bir sınırın veya çok küçük bir redundancy'nin arkasına gizlendiği için bulunamaması (14. bölüm)</li>
+<li><strong>master station</strong> (ana istasyon, master) - ölçüleri base olarak kullanılan referans istasyonu; öbürlerinin hataları ona göre verilir (21. bölüm)</li>
+<li><strong>master-auxiliary concept (MAC)</strong> (ana-yardımcı istasyon yaklaşımı) - yardımcı istasyonların düzeltmeleri olduğu gibi gönderilir, enterpolasyonu rover yapar (21. bölüm)</li>
+<li><strong>maximum likelihood</strong> (en büyük olabilirlik) - parametreleri, gözlenen verileri en olası kılacak biçimde seçmek (24. bölüm)</li>
+<li><strong>mean temperature of the water vapour</strong> (su buharının ortalama sıcaklığı) - buhar yoğunluğuyla ağırlıklandırılmış ortalama sıcaklık; buhar basıncı, ıslak gecikme ve su içeriği arasında dönüşüm yapmak için gerekir (9. bölüm)</li>
+<li><strong>median</strong> (medyan) - sıralanmış değerlerin ortasındaki değer; outlier'lara duyarsızdır (4. bölüm)</li>
+<li><strong>median absolute deviation</strong> (medyan mutlak sapma) - medyandan mutlak sapmaların medyanı; 1.4826 katı standart sapmanın bir kestirimidir (24. bölüm)</li>
+<li><strong>Melbourne-Wübbena combination</strong> (Melbourne-Wübbena kombinasyonu) - fazların wide-lane'i eksi kodların narrow-lane'i; wide-lane ambiguity'yi geometri ve iyonosfer olmadan verir (8. bölüm)</li>
+<li><strong>meridian convergence</strong> (meridyen yakınsaması) - gerçek kuzey ile bir haritanın yukarı değer ekseni arasındaki açı (3. bölüm)</li>
+<li><strong>MIDAS</strong> - aralarında bir yıl olan bütün konum çiftlerinin eğimlerinin medyanı olarak hız (24. bölüm)</li>
+<li><strong>misfit</strong> (uyumsuzluk) - bir uydunun residual'ının, redundancy sayısının kareköküne bölümü; tek bir ölçü için geçerli sınırla karşılaştırılır (14. bölüm)</li>
+<li><strong>modified Julian date (MJD)</strong> (modifiye Jülyen tarihi) - 17 Kasım 1858 saat 0'dan beri geçen gün sayısı (2. bölüm)</li>
+<li><strong>motion model</strong> (hareket modeli) - bir zaman serisinin başlangıç değeri, hız, mevsimlik hareket ve atlamalarla betimlenmesi (24. bölüm)</li>
+<li><strong>multipath</strong> (çok yolluluk) - bir sinyalin aynı anda birkaç yoldan, doğrudan ve yansımalardan sonra alınması (11. bölüm)</li>
+<li><strong>nadir angle</strong> (nadir açısı) - uyduda, alıcıya ve Dünya'nın merkezine olan doğrultular arasındaki açı; GPS için en çok 14 derece (7. bölüm)</li>
+<li><strong>narrow lane</strong> - çevrim cinsinden iki fazın toplamı; 10.7 cm'lik dalga boyu, ambiguity çözümünün ikinci adımının dalga boyudur (8. bölüm)</li>
+<li><strong>narrow-lane ambiguity</strong> - wide-lane bilindiğinde ionosphere-free ambiguity'de kalan tam sayı; dalga boyu yaklaşık 11 cm'dir (19. bölüm)</li>
+<li><strong>navigation message</strong> (navigasyon mesajı) - bir uydunun düşük hızda gönderdiği veriler: yörünge, saat hatası, zaman, sağlık durumu, iyonosfer modeli (6. bölüm)</li>
+<li><strong>network</strong> (ağ) - gereğinden çok bazla birbirine bağlanmış noktalar kümesi (22. bölüm)</li>
+<li><strong>network RTK</strong> (ağ RTK) - kullanıcının çevresindeki bir referans istasyonları ağından gelen düzeltmelerle bağıl konumlama (21. bölüm)</li>
+<li><strong>Newton's method</strong> (Newton yöntemi) - doğrusal olmayan bir denklemi yinelenen doğrusallaştırmayla çözmek (ek A)</li>
+<li><strong>noon turn, midnight turn</strong> (öğle dönüşü, gece yarısı dönüşü) - beta açısı küçükken bir uydunun, yörüngesinin Güneş'e en yakın ve en uzak noktalarından geçerken 180 dereceye varan hızlı dönüşü (11. bölüm)</li>
+<li><strong>normal equations</strong> (normal denklemler) - <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7079em;"></span><span class="mord mathbf">N</span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7079em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathbf">x</span></span><span style="top:-3.0134em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">^</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathbf">b</span></span></span></span> sistemi; burada <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6861em;"></span><span class="mord mathbf">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8491em;"></span><span class="mord"><span class="mord mathbf">A</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span><span class="mord mathbf">WA</span></span></span></span> olur ve sistemin çözümü en küçük kareler kestirimidir (4. bölüm)</li>
+<li><strong>nuisance parameter</strong> (istenmeyen parametre) - model için gereken, ama değeriyle ilgilenilmeyen bilinmeyen; örneğin alıcı saati (4. bölüm)</li>
+<li><strong>null space</strong> (sıfır uzayı) - bilinmeyenlerin, hesaplanan ölçüleri değiştirmeyen bütün değişimleri (16. bölüm)</li>
+<li><strong>observable-specific bias (OSB)</strong> (sinyale özgü bias) - bir uydunun bir sinyali için, ölçüden çıkarılan düzeltme (19. bölüm)</li>
+<li><strong>observation code</strong> (gözlem kodu) - RINEX 3'te bir ölçünün türünü, bandını ve izleme modunu gösteren üç karakter, örneğin C1C veya L5Q (6. bölüm)</li>
+<li><strong>observation equation</strong> (gözlem denklemi) - bir ölçüyü konum, saatler ve bütün öbür etkilerle ifade eden formül (8. bölüm)</li>
+<li><strong>observation-space representation</strong> (gözlem uzayı gösterimi) - bir yerdeki bütün hataların toplamı olarak verilen düzeltmeler (21. bölüm)</li>
+<li><strong>observed minus computed</strong> (ölçülen eksi hesaplanan) - bir ölçü ile modelin yaklaşık bilinmeyenler için verdiği değer arasındaki fark (4. bölüm)</li>
+<li><strong>ocean tide loading</strong> (okyanus gelgiti yüklemesi) - gelgitle hareket eden su kütlelerinin değişen ağırlığının yer kabuğunda yol açtığı yer değiştirme (12. bölüm)</li>
+<li><strong>one-way ranging</strong> (tek yönlü uzaklık ölçümü) - uzaklığı yalnızca dinleyerek ölçmek; verici ve alıcı farklı saatleri okur, bu yüzden alıcı saat hatası ek bir bilinmeyendir ve dördüncü bir uydu gerekir (1. bölüm)</li>
+<li><strong>ORBEX</strong> - uyduların duruşunu kuaterniyonlarla veren dosya formatı (11. bölüm)</li>
+<li><strong>orbit and clock products</strong> (yörünge ve saat ürünleri) - uyduların yayımlanan konumları ve saat hataları; yayın efemerisindekilerden daha doğrudur (7. ve 15. bölümler)</li>
+<li><strong>orbit-normal mode</strong> (yörünge normali modu) - panel ekseninin yörünge düzlemine dik kaldığı yönelim (11. bölüm)</li>
+<li><strong>orthogonal matrix</strong> (ortogonal matris) - transpozu tersine eşit olan matris, örneğin bir dönme matrisi (ek A)</li>
+<li><strong>OSB</strong> - observable-specific bias (sinyale özgü bias): bir sinyalin, bir ürünün uydu saatine göre bias'ı; ölçüden çıkarılır (8. bölüm)</li>
+<li><strong>outlier</strong> (kaba hatalı ölçü) - hatası, varsayılan doğruluğun çok ötesinde olan tek bir ölçü (14. bölüm)</li>
+<li><strong>partial ambiguity resolution</strong> (kısmi ambiguity çözümü) - ambiguity'lerin yalnızca yeterince iyi belirlenmiş alt kümesini çözmek (17. bölüm)</li>
+<li><strong>perigee</strong> (yerberi) - yörüngenin Dünya'ya en yakın noktası (7. bölüm)</li>
+<li><strong>permanent tide</strong> (kalıcı gelgit) - gelgit biçim değişiminin ortalama değeri; Dünya'yı biraz daha basık yapar (12. bölüm)</li>
+<li><strong>perturbation</strong> (pertürbasyon) - bir yörüngenin, Dünya'nın basıklığı, Ay, Güneş ve ışık basıncı nedeniyle Kepler elipsinden sapması (7. bölüm)</li>
+<li><strong>phase bias</strong> (faz bias'ı) - taşıyıcının elektronikteki gecikmesi ve başlangıç fazları; kestirilen ambiguity'lerin tam sayı olmamasına yol açar (8. bölüm)</li>
+<li><strong>phase centre offset (PCO)</strong> (faz merkezi ofseti) - anten referans noktasından (alıcıda) veya kütle merkezinden (uyduda) bir frekansın ortalama faz merkezine giden vektör (11. bölüm)</li>
+<li><strong>phase centre variation (PCV)</strong> (faz merkezi değişimi) - ofsete ek olarak, fazın sinyalin doğrultusuna bağlı düzeltmesi (11. bölüm)</li>
+<li><strong>phase lock loop (PLL)</strong> (faz kilitlemeli döngü) - alıcının taşıyıcı kopyasını alınan taşıyıcıyla aynı fazda tutan kontrol devresi (6. bölüm)</li>
+<li><strong>phase observation</strong> (faz ölçüsü) - taşıyıcı dalganın fazının ölçülmesi; gürültüsü milimetreler düzeyindedir, ama dalga sayısı bilinmeyen bir tam sayıdır (1. bölüm)</li>
+<li><strong>phase velocity</strong> (faz hızı) - bir dalganın tepelerinin hızı; iyonosferde ışığın boşluktaki hızından büyüktür (10. bölüm)</li>
+<li><strong>phase wind-up</strong> - gönderen ve alan antenin birbirine göre dönmesinin gözlenen fazda yol açtığı değişim; her frekansta tur başına bir çevrim (11. bölüm)</li>
+<li><strong>pierce point</strong> - sinyal yolunun, tek tabaka modelindeki kabuğu kestiği nokta (10. bölüm)</li>
+<li><strong>pilot component</strong> (pilot bileşen) - bir sinyalin veri taşımayan kısmı; daha uzun ortalama süreleriyle izlenebilir (6. bölüm)</li>
+<li><strong>pivot satellite</strong> (pivot uydu) - bir istasyonun uydularında ortak olan her şeyi yok etmek için, o istasyonun değerlerinden çıkarılan uydu (21. bölüm)</li>
+<li><strong>plasma bubble</strong> (plazma kabarcığı) - gün batımından sonra manyetik ekvatorun yakınında iyonosferin içinde yükselen, elektron yoğunluğu düşük bölge (23. bölüm)</li>
+<li><strong>plasma frequency</strong> (plazma frekansı) - serbest elektronların doğal frekansı, iyonosferin maksimumunda yaklaşık 9 MHz; bunun altındaki dalgalar yansıtılır (10. bölüm)</li>
+<li><strong>plasmasphere</strong> (plazmasfer) - iyonosferin üzerinde, navigasyon uydularının yüksekliğine kadar uzanan ince plazma (23. bölüm)</li>
+<li><strong>plate motion</strong> (levha hareketi) - bir tektonik levhanın dönmesi; üzerindeki istasyonları ITRF'te yılda santimetrelerce hareket ettirir (24. bölüm)</li>
+<li><strong>plate motion model</strong> (levha hareketi modeli) - tektonik levhaların dönme vektörleri; levha sınırlarından uzaktaki bir noktanın hızı bunlardan bulunur (3. bölüm)</li>
+<li><strong>polar motion</strong> (kutup hareketi) - dönme ekseninin yer kabuğuna göre, çapı on metre kadar olan bir eğri üzerindeki hareketi (3. bölüm)</li>
+<li><strong>pole tide</strong> (kutup gelgiti) - kutup hareketi nedeniyle merkezkaç kuvvetinin değişmesinin yol açtığı biçim değişimi (12. bölüm)</li>
+<li><strong>position vector convention</strong> (konum vektörü kuralı) - dönmelerde noktaların döndürüldüğü, eksenlerin yerinde kaldığı işaret kuralı; tersi koordinat çerçevesi kuralıdır (3. bölüm)</li>
+<li><strong>positive definite</strong> (pozitif tanımlı) - karesel biçimi sıfır vektörü dışındaki bütün vektörler için artı olan simetrik matrisin özelliği; tekil olmayan her kovaryans matrisi böyledir (ek A)</li>
+<li><strong>post-fit residual</strong> (güncelleme sonrası residual) - filtrenin güncellenmesinden sonra hesaplanan residual (14. bölüm)</li>
+<li><strong>power spectrum</strong> (güç spektrumu) - bir serideki değişimlerin, frekanslarının fonksiyonu olarak şiddeti (24. bölüm)</li>
+<li><strong>ppm</strong> - milyonda bir; bir bazın 1 ppm'i kilometre başına 1 mm'dir (18. bölüm)</li>
+<li><strong>PPP-AR</strong> - bir ağdan gelen uydu faz bias'ları yardımıyla, ambiguity çözümlü PPP (19. bölüm)</li>
+<li><strong>PPP-RTK</strong> - bölgesel bir ağdan gelen ek, hassas atmosfer düzeltmeleriyle PPP (16. ve 21. bölümler)</li>
+<li><strong>precipitable water vapour (PWV)</strong> (yoğuşabilir su buharı) - bir yerin üzerindeki bütün buhar yoğuşsaydı oluşacak su sütununun yüksekliği; 1 mm, metrekare başına 1 kg'a eşittir (23. bölüm)</li>
+<li><strong>precise point positioning (PPP)</strong> (precise point positioning) - tek bir alıcı, kod ve faz, hassas yörünge ve saatlerle konumlama (1. bölüm)</li>
+<li><strong>precision and accuracy</strong> (hassasiyet ve doğruluk) - yinelenen sonuçların birbiriyle uyumu ve gerçekle uyumu (1. bölüm)</li>
+<li><strong>process noise</strong> (süreç gürültüsü) - bir durumun iki epok arasında varsayılan rastgele değişimi; varyans olarak verilir (5. bölüm)</li>
+<li><strong>propagation of covariances</strong> (kovaryans yayılması) - hesaplanan büyüklüklerin kovaryans matrisi için kural, (A.37) denklemi (ek A)</li>
+<li><strong>pseudo-inverse</strong> (sözde ters) - tersin, tekil matrisler için genelleştirilmesi; serbest bir ağın kovaryansı (22. bölüm)</li>
+<li><strong>pseudo-observation</strong> (sanal ölçü) - bir değer ve bir varyansla, ölçü gibi yazılan ön bilgi (4. bölüm)</li>
+<li><strong>pseudorange</strong> - sinyalin iki saatten okunan yolculuk süresi çarpı ışık hızı; uzaklık artı alıcı saat hatası eksi uydu saat hatası, (1.5) denklemi (1. bölüm)</li>
+<li><strong>pull-in region</strong> - bir kestiricinin aynı tam sayı vektörüne götürdüğü bütün float vektörler (17. bölüm)</li>
+<li><strong>quality indicator</strong> (kalite göstergesi) - düzeltmelerle birlikte gönderilen ve rover'a bunların ne kadar belirsiz olduğunu bildiren sayı (21. bölüm)</li>
+<li><strong>quaternion</strong> (kuaterniyon) - bir dönmeyi betimleyen, kareleri toplamı bir olan dört sayı (11. bölüm)</li>
+<li><strong>radius of curvature in the prime vertical</strong> (meridyene dik normal kesitin eğrilik yarıçapı) - elipsoitten dönme eksenine normal boyunca olan uzaklık (3. bölüm)</li>
+<li><strong>radome</strong> (radom) - bir anteni koruyan örtü; sinyali geciktirdiği için anten tipinin bir parçasıdır (11. bölüm)</li>
+<li><strong>RAIM</strong> - receiver autonomous integrity monitoring: fazla ölçülü bir konumun residual'larından yanlış bir uzaklığı bulmak (13. bölüm)</li>
+<li><strong>random walk</strong> - bağımsız adımlarla değişen süreç; varyansı zamanla orantılı büyür; gürültüsü m/sqrt(s) cinsinden verilir (5. bölüm)</li>
+<li><strong>range rate</strong> (uzaklığın değişme hızı) - uydu ile alıcı arasındaki uzaklığın saniyedeki değişimi (13. bölüm)</li>
+<li><strong>range residual</strong> (uzaklık residual'ı) - dengelemeden sonra ölçülen eksi hesaplanan uzaklık (13. bölüm)</li>
+<li><strong>rank</strong> - bir matrisin bağımsız satırlarının veya sütunlarının sayısı (ek A)</li>
+<li><strong>rank defect</strong> (rank eksikliği) - bilinmeyenlerin, hiçbir ölçüyü değiştirmeyen bağımsız değişimlerinin sayısı; normal denklem matrisini tekil yapar (4. bölüm)</li>
+<li><strong>ratio test</strong> - en iyi ikinci tam sayı vektörü ile en iyisinin karesel uzaklıklarını karşılaştıran kabul testi (17. bölüm)</li>
+<li><strong>ray tracing</strong> (ışın izleme) - bir sinyalin yolunu ve gecikmesini, bir refraktivite profilinin tabakaları boyunca adım adım hesaplamak (9. bölüm)</li>
+<li><strong>reanalysis</strong> (yeniden analiz) - geçmişin bütün gözlemlerine tek biçimli bir yolla uydurulmuş hava modeli, örneğin ERA5 (23. bölüm)</li>
+<li><strong>receiver bias calibration</strong> (alıcı bias'ı kalibrasyonu) - sabit alıcı bias'ını elektron içeriğinden, yükseklik açısına farklı bağlılığı yoluyla veya bir haritayla ayırmak (23. bölüm)</li>
+<li><strong>receiver clock error</strong> (alıcı saat hatası) - alıcının gösterdiği zaman ile gerçek zaman arasındaki fark; saat ileriyse artıdır ve belli bir anda bütün uydular için aynıdır (1. bölüm)</li>
+<li><strong>redundancy</strong> (fazla ölçü sayısı) - ölçü sayısı eksi bilinmeyen sayısı; serbestlik derecesi de denir (4. bölüm)</li>
+<li><strong>redundancy number</strong> (redundancy sayısı) - bir ölçüdeki hatanın, kendi residual'ında görünen payı; 0 ile 1 arasındadır (4. bölüm)</li>
+<li><strong>reference frame</strong> (referans çerçevesi) - bir referans sisteminin, belli bir epoktaki koordinatları ve hızları olan noktalarla gerçekleştirilmesi, örneğin ITRF2020 (3. bölüm)</li>
+<li><strong>reference satellite</strong> (referans uydu) - ikili farkların dayandığı uydu; hangisinin seçildiği sonucu değiştirmez (18. bölüm)</li>
+<li><strong>reference system</strong> (referans sistemi) - koordinatların başlangıç noktasının, ölçeğinin ve yöneltmesinin tanımı (3. bölüm)</li>
+<li><strong>refractive index</strong> (kırılma indisi) - ışığın boşluktaki hızının, dalganın bir ortamdaki hızına oranı (9. bölüm)</li>
+<li><strong>refractivity</strong> (refraktivite) - kırılma indisi eksi bir, çarpı bir milyon; deniz seviyesindeki hava için yaklaşık 300 (9. bölüm)</li>
+<li><strong>relative positioning</strong> (bağıl konumlama) - yeri bilinen ikinci bir alıcıya göre konumlama; uydu saatlerinin hatası yok olur (1. bölüm)</li>
+<li><strong>relativistic clock correction</strong> (göreli saat düzeltmesi) - dışmerkez yörüngedeki bir uydu saatinin periyodik hatası, 15 m'ye kadar; kullanıcı hesaplar (7. bölüm)</li>
+<li><strong>reliability</strong> (güvenilirlik) - bir ağın, ölçülerindeki hataları ortaya çıkarma ve bulunamayanların etkisini sınırlama yeteneği (22. bölüm)</li>
+<li><strong>residual</strong> - bir ölçünün ölçülen değeri eksi dengelenmiş değeri (4. bölüm)</li>
+<li><strong>restricted likelihood</strong> (kısıtlanmış olabilirlik) - modelin parametrelerinin aynı verilerden kestirildiğini hesaba katan olabilirlik (24. bölüm)</li>
+<li><strong>RMS</strong> - root mean square: hataların bir referansa göre karesel ortalamasının karekökü; standart sapmadan farklı olarak sabit bir kaymayı da içerir (ek A)</li>
+<li><strong>robust</strong> - medyan gibi, birkaç yanlış değerden pek etkilenmeyen (24. bölüm)</li>
+<li><strong>ROT, ROTI</strong> - elektron içeriğinin değişme hızı ve bunun beş dakikadaki standart sapması; iyonosferdeki düzensizliklerin ölçütü (10. ve 23. bölümler)</li>
+<li><strong>ROTI</strong> - TEC'in değişme hızının beş dakikalık standart sapması; iyonosferdeki düzensizliklerin ölçütü (10. bölüm)</li>
+<li><strong>rover</strong> - konumu bir base'e göre belirlenen, hareketli veya hareketsiz alıcı (18. bölüm)</li>
+<li><strong>RTK</strong> - real-time kinematic: hareketli bir rover için, tam sayıları çözülmüş bazlarla gerçek zamanlı konumlama (18. bölüm)</li>
+<li><strong>Runge-Kutta method</strong> (Runge-Kutta yöntemi) - diferansiyel denklemlerin adım başına dört hesaplamayla sayısal integrasyonu; hatası adımın dördüncü kuvvetiyle orantılıdır (7. bölüm)</li>
+<li><strong>S-basis</strong> (S bazı) - bir rank eksikliğini gidermek için sabitlenen bilinmeyenlerin seçimi; öbür bilinmeyenlerin ne anlama geldiğini bu belirler (16. bölüm)</li>
+<li><strong>Sagnac effect</strong> (Sagnac etkisi) - sinyal yoldayken Dünya'nın dönmesinin ölçülen uzaklıkta yol açtığı değişim, 40 m'ye kadar (7. bölüm)</li>
+<li><strong>satellite-induced code variation</strong> (uydudan kaynaklanan kod değişimi) - BeiDou-2 uydularının yükseklik açısına bağlı kod hatası; B1I'de ufuktan zenite 1 m'den fazla (20. bölüm)</li>
+<li><strong>satellite-induced code variations</strong> (uydudan kaynaklanan kod değişimleri) - BeiDou-2 uydularının kodunda, yükseklik açısına bağlı olan ve uyduda doğan hatalar (15. bölüm)</li>
+<li><strong>scale factor</strong> (ölçek katsayısı) - haritadaki uzunluğun elipsoit üzerindeki uzunluğa bölümü (3. bölüm)</li>
+<li><strong>scintillation</strong> (sintilasyon) - iyonosferdeki küçük yapıların genlikte ve fazda yol açtığı hızlı dalgalanmalar (10. bölüm)</li>
+<li><strong>seasonal motion</strong> (mevsimlik hareket) - bir istasyonun, çoğunlukla değişen yüklerden kaynaklanan yıllık ve yarı yıllık salınımı (24. bölüm)</li>
+<li><strong>second-order effect of the ionosphere</strong> (iyonosferin ikinci derece etkisi) - iyonosfer etkisinin 1/f^3 ile orantılı olan ve Dünya'nın manyetik alanından kaynaklanan kısmı; ionosphere-free kombinasyonda kalır (10. bölüm)</li>
+<li><strong>secular pole</strong> (seküler kutup) - kutbun doğrusal olarak hareket eden ortalama konumu; kutup gelgiti buradan başlayarak sayılır (12. bölüm)</li>
+<li><strong>semi-major axis</strong> (büyük yarı eksen) - bir elipsin en uzun çapının yarısı; yörüngenin periyodunu tek başına belirler (7. bölüm)</li>
+<li><strong>session</strong> (oturum) - birlikte işlenen, kesintisiz ölçü süresi (15. bölüm)</li>
+<li><strong>Shapiro delay</strong> (Shapiro gecikmesi) - bir sinyalin Dünya'nın çekim alanındaki ek yolculuk süresi, 13 ile 19 mm arası (8. bölüm)</li>
+<li><strong>sidereal day</strong> (yıldız günü) - Dünya'nın yıldızlara göre bir dönüşünün süresi, 86 164.1 s (2. bölüm)</li>
+<li><strong>signature</strong> (iz) - bir bilinmeyenin ölçüleri etkileme biçimi, örneğin yükseklik açısının fonksiyonu olarak; izleri benzeyen bilinmeyenler zor ayrılır (15. bölüm)</li>
+<li><strong>similarity transformation</strong> (benzerlik dönüşümü) - koordinatların üç öteleme, üç dönme ve bir ölçekle değiştirilmesi; bunların değişme hızlarıyla birlikte 14 parametre (3. bölüm)</li>
+<li><strong>single difference</strong> (tekli fark) - iki alıcının aynı uyduya ait ölçülerinin farkı; uydu saatinden ve uydu bias'larından arınmıştır (18. bölüm)</li>
+<li><strong>single layer model</strong> (tek tabaka modeli) - bütün elektronların, genellikle 350 ile 450 km arasındaki bir yükseklikte, ince bir kabukta toplandığı basitleştirme (10. bölüm)</li>
+<li><strong>single point positioning (SPP)</strong> (tek noktadan mutlak konumlama) - tek bir alıcının, bir epokun kod ölçülerinden ve yayın efemerislerinden bulunan konumu; doğruluğu bir iki metredir (13. bölüm)</li>
+<li><strong>single, double, triple difference</strong> (tekli, ikili, üçlü fark) - alıcılar arasındaki, ayrıca uydular arasındaki, ayrıca epoklar arasındaki farklar; saatleri, bias'ları ve ambiguity'leri yok ederler (8. bölüm)</li>
+<li><strong>slant and vertical TEC</strong> (eğik ve düşey TEC) - bir uyduya giden yol boyunca ve düşey doğrultudaki elektron içeriği (10. ve 23. bölümler)</li>
+<li><strong>slant delay</strong> (eğik gecikme) - uydu doğrultusundaki iyonosfer veya troposfer gecikmesi (9., 10. ve 16. bölümler)</li>
+<li><strong>smallest detectable error</strong> (bulunabilen en küçük hata) - bir testin verilen bir olasılıkla, örneğin %80 ile bulduğu ölçü hatası; minimal detectable bias da denir (4. bölüm)</li>
+<li><strong>smoother</strong> (geriye doğru yumuşatma) - her epokun durumunu sonraki ölçülerle iyileştiren geriye doğru geçiş (5. bölüm)</li>
+<li><strong>solid Earth tide</strong> (katı Yer gelgiti) - Ay ve Güneş'in katı Yer'de yol açtığı periyodik biçim değişimi; yükseklikte tepeden tepeye ekvatorda 55 cm'ye, Orta Avrupa'da 45 cm'ye kadar (12. bölüm)</li>
+<li><strong>SP3</strong> - eşit aralıklı epoklardaki hassas uydu konumları için dosya formatı; konumlar kütle merkezine aittir (7. bölüm)</li>
+<li><strong>spectral index</strong> (spektral indis) - bir gürültünün kuvvet yasasındaki üs: 0 beyaz, 1 flicker, 2 random walk (24. bölüm)</li>
+<li><strong>spherical harmonics</strong> (küresel harmonikler) - bir küre üzerinde, küredeki her desenin oluşturulabildiği dalga benzeri fonksiyonlar takımı (10. bölüm)</li>
+<li><strong>spread spectrum</strong> - az miktarda veriyi hızlı bir kodla, geniş bir bantta gönderme tekniği; alıcı böylece sinyali korelasyonla gürültünün içinden çıkarabilir (6. bölüm)</li>
+<li><strong>spring tide, neap tide</strong> (büyük gelgit, küçük gelgit) - yeni ayda ve dolunayda, Güneş ve Ay birlikte etki ederken büyük gelgit; yarım ayda küçük gelgit (12. bölüm)</li>
+<li><strong>standard atmosphere</strong> (standart atmosfer) - basıncın ve sıcaklığın yükseklikle değişen sabit ortalama profili; deniz seviyesinde 1013.25 hPa ve 15 °C (9. bölüm)</li>
+<li><strong>standard deviation</strong> (standart sapma) - varyansın karekökü; ortalamadan rastgele bir sapmanın tipik büyüklüğü (ek A)</li>
+<li><strong>standard ellipse</strong> (standart elips) - eksenleri boyunca bir standart sapma olan hata elipsi; hataların %39'unu içerir (22. bölüm)</li>
+<li><strong>standardised residual</strong> (standartlaştırılmış residual) - residual'ın kendi standart sapmasına bölümü (22. bölüm)</li>
+<li><strong>state vector</strong> (durum vektörü) - bir filtrenin epoktan epoka taşıdığı bütün bilinmeyenler (5. bölüm)</li>
+<li><strong>state-space representation</strong> (durum uzayı gösterimi) - nedenlerine göre ayrılmış düzeltmeler: yörüngeler, saatler, bias'lar, iyonosfer, troposfer (21. bölüm)</li>
+<li><strong>static / kinematic</strong> (statik / kinematik) - bütün epoklar için tek bir sabit konumla ya da her epokta yeni bir konumla işleme (15. bölüm)</li>
+<li><strong>steady state</strong> (kararlı durum) - bir filtrenin, kazancın ve varyansların artık değişmediği durumu (5. bölüm)</li>
+<li><strong>step</strong> (atlama) - bir seride, deprem veya anten değişikliği nedeniyle ani yer değiştirme (24. bölüm)</li>
+<li><strong>Student's distribution</strong> (Student dağılımı) - standart normal bir değişkenin, ondan bağımsız kestirilmiş bir varyansın kareköküne bölümünün dağılımı (22. bölüm)</li>
+<li><strong>success rate</strong> (başarı oranı) - kestirilen tam sayıların gerçek tam sayılar olma olasılığı; kovaryans matrisinden hesaplanır (17. bölüm)</li>
+<li><strong>swamping</strong> - yanlış bir ölçü çözümü kendine çektiği için iyi ölçülerin kötü görünmesi (14. bölüm)</li>
+<li><strong>TAI</strong> - uluslararası atom zamanı, birkaç yüz atom saatinin ortalaması (2. bölüm)</li>
+<li><strong>TEC, TECU</strong> (toplam elektron içeriği ve birimi) - bir yol boyunca toplam elektron içeriği; 1 TECU, metrekare başına 10^16 elektrondur (10. ve 23. bölümler)</li>
+<li><strong>TECU</strong> - elektron içeriğinin birimi, metrekare başına 10^16 elektron; 1 TECU, L1'deki kodu 16 cm geciktirir (10. bölüm)</li>
+<li><strong>tidal constituent</strong> (gelgit harmoniği) - frekansı sabit, saf salınım; gelgit M2, S2, K1, O1 gibi birçoğunun toplamıdır (12. bölüm)</li>
+<li><strong>tidal force</strong> (gelgit kuvveti) - bir cismin Dünya'nın bir noktasındaki çekimi ile Dünya'nın merkezindeki çekimi arasındaki fark (12. bölüm)</li>
+<li><strong>tidal potential</strong> (gelgit potansiyeli) - gradyanı gelgit ivmesi olan fonksiyon; en büyük kısmı 2. derecedendir (12. bölüm)</li>
+<li><strong>tide-free, mean-tide coordinates</strong> (gelgitsiz, ortalama gelgitli koordinatlar) - kalıcı gelgit yer değiştirmesini içermeyen ve içeren koordinatlar; ITRF koordinatları gelgitsizdir (12. bölüm)</li>
+<li><strong>time dilation</strong> (zaman genişlemesi) - hareket eden bir saatin yavaşlaması, GPS uydularında günde 7 mikrosaniye (2. bölüm)</li>
+<li><strong>time of emission</strong> (gönderilme anı) - sinyalin uydudan ayrıldığı an; uydu konumu bu an için hesaplanmalıdır (7. bölüm)</li>
+<li><strong>time series</strong> (zaman serisi) - bir istasyonun birçok epoktaki konumları; bir referans konumuna göre doğu, kuzey ve yukarı olarak verilir (24. bölüm)</li>
+<li><strong>time tag</strong> (zaman etiketi) - bir alıcının bir epoka yazdığı zaman; alıcı saatinin hatasını içerir (18. bölüm)</li>
+<li><strong>time to first fix</strong> (ilk fix süresi) - gözlemin başlangıcından kabul edilen ilk tam sayı çözümüne kadar geçen süre (19. bölüm)</li>
+<li><strong>total electron content (TEC)</strong> (toplam elektron içeriği) - sinyal yolu boyunca (eğik, STEC) ya da düşey olarak (VTEC), bir metrekarelik bir sütundaki serbest elektronların sayısı (10. bölüm)</li>
+<li><strong>transition matrix</strong> (geçiş matrisi) - durumun, bir bozucu etki yokken bir epoktan ötekine nasıl sürdüğünü anlatır (5. bölüm)</li>
+<li><strong>Transverse Mercator projection</strong> (Transverse Mercator projeksiyonu, enine Mercator) - bir meridyen boyunca uzanan şeridin konform haritası; UTM ve 3 derecelik dilimler (3. bölüm)</li>
+<li><strong>travelling ionospheric disturbance</strong> (hareketli iyonosfer bozulması) - elektron yoğunluğunda, uzunluğu onlarca ile yüzlerce kilometre arasında olan dalga; uzak istasyonlar arasındaki enterpolasyon onu yakalayamaz (21. bölüm)</li>
+<li><strong>tree</strong> (ağaç) - n istasyonu lup oluşturmadan bağlayan n-1 bazın seçimi (22. bölüm)</li>
+<li><strong>tropospheric gradient</strong> (troposfer gradyanı) - refraktivitenin bir istasyonun üzerinde, kuzey ve doğu yönündeki yatay değişiminin ölçütü; atmosferin eğilmesi gibi etki eder (9. bölüm)</li>
+<li><strong>true, eccentric and mean anomaly</strong> (gerçek, eksantrik ve ortalama anomali) - elipsteki konum için üç açı: Dünya'dan görülen, yardımcı çember üzerinde merkezden görülen ve zamanla düzgün büyüyen (7. bölüm)</li>
+<li><strong>TT</strong> - yersel zaman, TAI artı 32.184 s; Güneş ve Ay konumları için kullanılır (2. bölüm)</li>
+<li><strong>uncombined processing</strong> (uncombined işleme) - her frekansın özgün ölçülerini, her uydunun eğik iyonosfer gecikmesini bilinmeyen alarak işlemek (16. bölüm)</li>
+<li><strong>unit vector</strong> (birim vektör) - uzunluğu bir olan vektör; bir doğrultuyu gösterir (ek A)</li>
+<li><strong>unit vector to the satellite</strong> (uyduya yönelen birim vektör) - alıcıdan uyduya yönelen, uzunluğu bir olan vektör; eksi işaretli bileşenleri uzaklığın türevleridir (1. bölüm)</li>
+<li><strong>user equivalent range error</strong> (kullanıcı eşdeğer uzaklık hatası) - düzeltmelerden sonra bir pseudorange'de kalan bütün hataların uzaklığa yansıtılmış toplamı (13. bölüm)</li>
+<li><strong>UT1</strong> - evrensel zaman, Dünya'nın dönme açısının zaman olarak ifadesi (2. bölüm)</li>
+<li><strong>UTC</strong> - eşgüdümlü evrensel zaman; artık saniyelerle Dünya'nın dönmesine yakın tutulan atom saniyeleri (2. bölüm)</li>
+<li><strong>UTM</strong> - Universal Transverse Mercator: orta meridyendeki ölçeği 0.9996 olan 6° genişliğinde harita dilimleri (3. bölüm)</li>
+<li><strong>vacuum elevation</strong> (vakum yükseklik açısı) - uyduya giden düz çizginin yükseklik açısı; bükülmüş ışının geldiği, biraz daha büyük açıdan farklıdır (9. bölüm)</li>
+<li><strong>variance factor</strong> (varyans faktörü) - residual'ların ağırlıklı kareler toplamının redundancy'ye bölümü; varsayılan doğruluklar doğruysa yaklaşık 1 (4. bölüm)</li>
+<li><strong>velocity (of a station)</strong> (istasyonun hızı) - koordinatlarının, belirtilen bir referans çerçevesinde yılda ortalama değişimi (24. bölüm)</li>
+<li><strong>Vienna Mapping Functions (VMF1, VMF3)</strong> (Viyana mapping fonksiyonları) - ilk katsayısı altı saatte bir sayısal bir hava tahmin modelinden belirlenen mapping fonksiyonları (9. bölüm)</li>
+<li><strong>virtual reference station (VRS)</strong> (sanal referans istasyonu) - rover'ın yakınında, gerçekte var olmayan bir istasyonun hesaplanmış ölçüleri (21. bölüm)</li>
+<li><strong>w-test</strong> (w testi) - tek bir residual'ın, kendi standart sapmasına bölünerek normal dağılıma göre sınanması (4. bölüm)</li>
+<li><strong>wavelength</strong> (dalga boyu) - bir dalganın iki tepesi arasındaki belli bir andaki uzaklık, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span>; navigasyon sinyallerinde 19 ile 25 cm arası (6. bölüm)</li>
+<li><strong>week rollover</strong> (hafta sayacının sıfırlanması) - sınırlı sayıda bitle yazılan hafta numarasının sıfıra dönmesi, GPS'te 1024 haftadan sonra (2. bölüm)</li>
+<li><strong>weight</strong> (ağırlık) - bir ölçünün varyansının tersi; korelasyonlu ölçülerde kovaryans matrisinin tersi (4. bölüm)</li>
+<li><strong>weighted ionosphere</strong> (ağırlıklı iyonosfer) - iki alıcı arasındaki iyonosfer gecikmesinin, önsel değeri sıfır ve standart sapması mesafeyle orantılı bir bilinmeyen olduğu model (18. bölüm)</li>
+<li><strong>wet delay (ZWD)</strong> (ıslak gecikme) - troposfer gecikmesinin, su buharının, ağırlığının ötesinde yol açtığı kısmı; zenitte 0 ile 40 cm arası, değişken, genellikle kestirilir (9. bölüm)</li>
+<li><strong>white noise</strong> (beyaz gürültü) - farklı zamanlardaki değerler birbirinden bağımsızdır (5. bölüm)</li>
+<li><strong>white-noise clock</strong> (beyaz gürültülü saat) - davranışı hakkında hiçbir varsayım yapılmadan her epokta yeniden kestirilen alıcı saati (15. bölüm)</li>
+<li><strong>whitening</strong> (beyazlatma) - korelasyonlu ölçüleri, varyansı 1 olan bağımsız ölçülere dönüştürmek (4. bölüm)</li>
+<li><strong>wide lane</strong> - çevrim cinsinden iki fazın farkı; dalga boyu uzundur (L1 ve L2 için 86 cm), ambiguity'si tam sayıdır (8. bölüm)</li>
+<li><strong>wide-lane ambiguity</strong> - iki frekanstaki ambiguity'lerin farkı; dalga boyu 75 ile 100 cm arasındadır (19. bölüm)</li>
+<li><strong>yaw steering</strong> - güneş panelleri Güneş'e baksın diye uydunun, Dünya'ya yönelen ekseni çevresinde dönmesi (11. bölüm)</li>
+<li><strong>Z-transformation</strong> (Z dönüşümü) - determinantı artı veya eksi bir olan bir tam sayı matrisiyle ambiguity'lerin başka tam sayı kombinasyonlarına geçmek (17. bölüm)</li>
+<li><strong>zenith total delay (ZTD)</strong> (toplam zenit gecikmesi) - hidrostatik ve ıslak zenit gecikmelerinin toplamı (9. bölüm)</li>
+<li><strong>zero baseline</strong> (sıfır baz) - tek bir antene bağlı iki alıcı; gürültülerini sınamaya yarar (8. bölüm)</li>
+</ul>
+
+<nav class="turn" aria-label="Sonraki ve önceki bölüm"><a rel="prev" href="appendix-b-constants.html"><span>Önceki</span>B. Sabitler, frekanslar ve büyüklük mertebeleri</a><a rel="next" href="appendix-d-solutions.html"><span>Sonraki</span>D. Alıştırmaların çözümleri</a></nav>
+</main>
+</div>
+<script>if (matchMedia("(max-width: 64rem)").matches) document.querySelector(".contents details").open = false;</script>
+</body>
+</html>

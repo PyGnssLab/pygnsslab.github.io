@@ -70,6 +70,7 @@
   .print .text pre, .print .text figure, .print .text table, .print .formula { break-inside: avoid; }
 }
 @font-face { font-family: ArchivoPrint; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: ArchivoPrint; src: url(fonts/archivo-tr.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; unicode-range: U+011E-011F, U+0130, U+015E-015F; }
 .print { --paper: #fff; --sky: #eef4fa; --ink: #0f3356; --text: #22303d; --quiet: #4d647b; --line: #c9d8e5; --signal: #ee9013;
   margin: 0; background: #fff; color: var(--text); font: 400 10.5pt/1.5 ArchivoPrint, Arial, sans-serif; color-scheme: light; }
 .print .text > section > * + * { margin-top: 0.8rem; }
