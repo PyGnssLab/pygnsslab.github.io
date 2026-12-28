@@ -89,6 +89,13 @@ pygnsslab relative front.rnx rear.rnx <span class="opt">--moving-base</span> <sp
       </dd>
     </div>
     <div>
+      <dt>With inertial sensors</dt>
+      <dd>
+        <p>An inertial measurement unit carries the track of a vehicle under bridges and between tall buildings, and gives its roll, pitch and heading. It is part of the filter that resolves the ambiguities, so single satellites help and reflected signals stand out. With a base station or without.</p>
+        <pre tabindex="0"><code>pygnsslab ins car.obs imu.csv base.obs <span class="opt">--lever-arm 0.31 0 -0.55</span> <span class="opt">--imu-class industrial</span> <span class="opt">--out track.csv</span></code></pre>
+      </dd>
+    </div>
+    <div>
       <dt>Networks, frames and maps</dt>
       <dd>
         <p>Adjusts a network of baselines, finds the wrong ones and gives realistic error ellipses. Transforms coordinates between ITRF and ETRF and to another epoch, and gives map coordinates in UTM or 3-degree zones and heights above sea level with a geoid model. Writes coordinates with their covariances as SINEX, for combination with others.</p>
@@ -202,7 +209,7 @@ print(sol.summary(ref))</code></pre>
 <section class="wrap learn" aria-labelledby="learn">
   <div>
     <h2 id="learn">Learn how it works</h2>
-    <p>GNSS from the ground up is an open textbook. It starts from zero, derives every formula and ends with everything this software computes: orbits, clocks, the atmosphere, tides, filters and integer ambiguities, with examples and exercises.</p>
+    <p>GNSS from the ground up is an open textbook. It starts from zero, derives every formula and ends with everything this software computes: orbits, clocks, the atmosphere, tides, filters, integer ambiguities and inertial sensors, with examples and exercises.</p>
     <p><a class="button" href="theory/">Read the theory book</a></p>
   </div>
   <ol class="chapters">
@@ -212,6 +219,7 @@ print(sol.summary(ref))</code></pre>
     <li><a href="theory/10-ionosphere.html">The ionosphere</a></li>
     <li><a href="theory/15-precise-point-positioning.html">Precise point positioning</a></li>
     <li><a href="theory/17-integer-ambiguities.html">Integer ambiguities</a></li>
+    <li><a href="theory/25-inertial-sensors.html">Satellites and inertial sensors</a></li>
   </ol>
 </section>
 
