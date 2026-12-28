@@ -188,6 +188,22 @@
   onResize(box, drawRoti);
   drawRoti();
 
+  /* ---- film: one large button instead of the small controls until it runs ----- */
+  var movie = document.getElementById("movie"), roll = document.getElementById("roll");
+  if (movie && roll) {
+    movie.controls = false;
+    roll.hidden = false;
+    var start = function () {
+      if (roll.hidden) return;
+      roll.hidden = true;
+      movie.controls = true;
+      movie.focus();
+      movie.play().catch(function () { /* the controls are there now */ });
+    };
+    roll.addEventListener("click", start);
+    movie.addEventListener("click", start);
+  }
+
   /* ---- copy ---------------------------------------------------------------- */
   document.querySelectorAll("[data-copy]").forEach(function (b) {
     b.addEventListener("click", function () {

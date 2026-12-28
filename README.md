@@ -9,6 +9,7 @@ publishes the `main` branch at https://pygnsslab.github.io.
 | `tr/index.html` | the same page in Turkish. **Do not edit it here**: `tools/build_book.mjs` makes it from `index.html` and the texts in `tools/start_tr.json` |
 | `assets/style.css`, `assets/app.js` | styles with a light and a dark theme, the figures |
 | `assets/data.js` | the data of the figures, computed with pygnsslab by `tools/make_data.py` |
+| `assets/video` | the film of the start page (H.264, 1080p), its still picture and the Turkish subtitles, which are on by default on the Turkish page |
 | `assets/fonts` | Archivo, SIL Open Font License; `archivo-tr.woff2` contains only the letters Ğ ğ İ Ş ş of the same font |
 | `theory/`, `tr/theory/` | the pages of the theory book in English and in Turkish. **Do not edit them here**: they are made from `theory/` and `theory/tr/` of the pygnsslab repository by `tools/build_book.mjs` |
 | `assets/book.css`, `assets/katex` | style of the book, [KaTeX](https://katex.org) for the formulas (MIT licence) |
