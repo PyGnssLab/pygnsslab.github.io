@@ -580,14 +580,14 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </tr>
 <tr>
 <td>Nagoya, base istasyonu 7 ila 10 km uzakta, IMU yok</td>
-<td style="text-align:right">%1</td>
-<td style="text-align:right">%60</td>
+<td style="text-align:right">%3</td>
+<td style="text-align:right">%58</td>
 <td style="text-align:right">%5</td>
 </tr>
 <tr>
 <td>aynısı, IMU ile, sıkı bağlı</td>
-<td style="text-align:right">%2</td>
-<td style="text-align:right">%70</td>
+<td style="text-align:right">%6</td>
+<td style="text-align:right">%65</td>
 <td style="text-align:right">%11</td>
 </tr>
 </tbody>
@@ -595,6 +595,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <ul>
 <li>Tokyo'daki kazanç Austin'deki gibidir.</li>
 <li>Nagoya'da ambiguity'ler nadiren bulunur. 7 ila 10 km üzerinde iyonosfer daha az bilinir (18.9 kısmı) ve binaların arasında yeterince uzun süre görünür kalan uydu azdır. Tam sayılar olmayınca konum kod ölçülerine dayanır. IMU yörüngeyi pürüzsüz yapar ve boşlukları kapatır, ama kalan birkaç uydunun birlikte yanlış olduğunu anlayamaz: bir sürüşte yükseklik beş dakika boyunca 3 ila 4 m yanlıştı, filtre ise 0.2 m standart sapma bildiriyordu. En olası neden yansıyan sinyallerdir.</li>
+<li>Tek neden veri değildir. Başka bir açık program olan RTKLIB-EX, yazarlarının bu sürüşler için hazırladığı ayarlarla, Nagoya'da IMU olmadan epoch'ların %87'sinde ambiguity'leri çözer (<a href="https://github.com/PyGnssLab/pygnsslab/blob/main/studies/other_software/README.md">karşılaştırma</a>). Araçtaki alıcının saniyedeki beş epoch'unun hepsini ve daha çok frekansı kullanır, zayıf sinyalleri dışarıda bırakır. Buradaki gibi saniyede bir epoch'la bu oran %58'dir.</li>
 </ul>
 <blockquote>
 <p>IMU aracın nasıl hareket ettiğini bilir. Nerede olduğunu yalnız uydular söyleyebilir.</p>

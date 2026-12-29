@@ -214,6 +214,7 @@ function startPage() {
   const texts = JSON.parse(fs.readFileSync(path.join(here, "start_tr.json"), "utf8")), used = new Set();
   const say = (text) => {
     const key = text.replace(/\s+/g, " ").trim();
+    if (/^\d+%$/.test(key)) return text.replace(key, "%" + key.slice(0, -1));
     if (!/\p{L}{2}/u.test(key.replace(/&\w+;/g, ""))) return text;
     if (/^[\d.]+ mm(\/yr)?$/.test(key)) return text.replace("/yr", "/yıl");
     if (!(key in texts)) { problems++; console.error(`index.html: no Turkish text for ${JSON.stringify(key)}`); return text; }

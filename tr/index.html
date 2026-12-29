@@ -191,8 +191,23 @@ pygnsslab relative front.rnx rear.rnx <span class="opt">--moving-base</span> <sp
     </tbody>
   </table>
   </div>
-  <p class="limits">Şehirde, IMU ile ve en fazla 5.7&nbsp;km uzaktaki bir base istasyonuyla, Tokyo'daki üç sürüşte konumların %97'si 1&nbsp;m (3B), %74'ü 10&nbsp;cm içindeydi; IMU olmadan %72 ve %45. Base istasyonunun 7 ila 10&nbsp;km uzakta olduğu Nagoya'da konumların %70'i 1&nbsp;m, yalnızca %2'si 10&nbsp;cm içindeydi.</p>
-  <p class="limits">Henüz iyi yapamadıkları: PPP şehir içinde epokların yalnızca bir kısmını çözer. Tek frekansla doğruluğu santimetre düzeyinde kalır; tek frekanslı bazlar da yaklaşık 15&nbsp;km'den sonra güvenilir değildir. Canlı veri akışı desteklenmez.</p>
+  <h3 class="others" id="others">Başka yazılımlarla karşılaştırma</h3>
+  <p class="intro">Aynı ölçüler, aynı referans. Her sınamada RTKLIB'in en iyi sonuç veren sürümü ve ayarları sayıldı; bunlar sonuçlara bakılarak seçildi. RTKLIB, base istasyonu olmadan ambiguity çözemez. Hatalar yatay / düşey, milimetre, medyan.</p>
+  <div class="scroll" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">Test</th><th scope="col">PyGNSSLab</th><th scope="col">RTKLIB</th><th scope="col">CSRS-PPP</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Sabit istasyonda bir gün <span>base istasyonu yok, dünyanın her yerinden 12 istasyon</span></th><td data-axis="PyGNSSLab">2.2 / 2.0</td><td data-axis="RTKLIB">3.4 / 10.3</td><td data-axis="CSRS-PPP">1.3 / 2.0</td></tr>
+      <tr><th scope="row">Hareketli sayılan alıcı <span>base istasyonu yok, aynı günlerin tipik konumu</span></th><td data-axis="PyGNSSLab">5.6 / 8.5</td><td data-axis="RTKLIB">14.8 / 16.7</td><td data-axis="CSRS-PPP">3.7 / 6.7</td></tr>
+      <tr><th scope="row">Sabit bir istasyonda bir saat <span>GPS ve Galileo, base istasyonu yok, 72 oturum</span></th><td data-axis="PyGNSSLab">3.6 / 7.9</td><td data-axis="RTKLIB">15.0 / 19.1</td><td data-axis="CSRS-PPP">–</td></tr>
+      <tr><th scope="row">15&nbsp;m ile 92&nbsp;km arası bazlar, alıcı hareketli varsayıldı <span>dört uydu sistemi, yumuşatılmamış, 14 gün</span></th><td data-axis="PyGNSSLab">5.6 / 10.2</td><td data-axis="RTKLIB">4.7 / 12.9</td><td data-axis="CSRS-PPP">–</td></tr>
+      <tr><th scope="row">Tokyo ve Nagoya'da altı sürüş <span>hatanın 50&nbsp;cm'nin (3B) altında kaldığı yolun payı, gerçek zamandaki gibi hesaplandı, beş uydu sistemi, IMU yok</span></th><td data-axis="PyGNSSLab">%45</td><td data-axis="RTKLIB">%86</td><td data-axis="CSRS-PPP">–</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="limits">Şehirde RTKLIB-EX, yazarlarının bu sürüşler için hazırladığı ayarlarla açıkça daha iyidir. Araçtaki alıcının saniyedeki beş ölçümünün hepsini kullanır; PyGNSSLab yalnızca base istasyonunda da olanları, yani saniyede bir ölçümü kullanır. Base istasyonu olmadan en doğru sonucu çevrimiçi CSRS-PPP hizmeti verir. <a href="https://github.com/PyGnssLab/pygnsslab/blob/main/studies/other_software/README.md">Karşılaştırma nasıl yapıldı (İngilizce)</a></p>
+  <p class="limits">IMU ile ve en fazla 5.7&nbsp;km uzaktaki bir base istasyonuyla, bütün sürüş boyunca yumuşatılınca, Tokyo'daki konumların %97'si 1&nbsp;m (3B), %74'ü 10&nbsp;cm içindeydi; IMU olmadan %72 ve %45. Base istasyonunun 7 ila 10&nbsp;km uzakta olduğu Nagoya'da IMU ile %65'i, IMU olmadan %58'i 1&nbsp;m içindeydi.</p>
+  <p class="limits">Henüz iyi yapamadıkları: şehir içinde, base istasyonu olsa da olmasa da, epokların yalnızca bir kısmında ambiguity çözer. Günlük konumlar için verdiği standart sapmalar fazla küçüktür. Tek frekansla PPP'nin doğruluğu santimetre düzeyinde kalır; tek frekanslı bazlar da yaklaşık 15&nbsp;km'den sonra güvenilir değildir. Canlı veri akışı desteklenmez.</p>
   <p><a href="https://github.com/PyGnssLab/pygnsslab/blob/main/studies/accuracy_matrix/README.md">Her hesap yöntemi, uydu sistemi ve sinyal aynı veriyle (İngilizce)</a></p>
   <p><a href="https://github.com/PyGnssLab/pygnsslab#validation">Bütün doğrulama sonuçları (İngilizce)</a></p>
 </section>
