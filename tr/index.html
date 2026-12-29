@@ -207,7 +207,7 @@ pygnsslab relative front.rnx rear.rnx <span class="opt">--moving-base</span> <sp
   </div>
   <p class="limits">Şehirde RTKLIB-EX, yazarlarının bu sürüşler için hazırladığı ayarlarla açıkça daha iyidir. Atmosferi modellerden alır, aracın hareketini tahmin eder ve saniyedeki beş ölçümün hepsini kullanır. PyGNSSLab'da artık aynı işi yapan seçenekler var: bunlarla bu satırda %54'e ulaşır; nedenleri bulmakta kullanılan sürüş dışarıda bırakılırsa %51'e. Base istasyonu olmadan en doğru sonucu çevrimiçi CSRS-PPP hizmeti verir. <a href="https://github.com/PyGnssLab/pygnsslab/blob/main/studies/other_software/README.md">Karşılaştırma nasıl yapıldı (İngilizce)</a></p>
   <p class="limits">IMU ile ve en fazla 5.7&nbsp;km uzaktaki bir base istasyonuyla, bütün sürüş boyunca yumuşatılınca, Tokyo'daki konumların %97'si 1&nbsp;m (3B), %74'ü 10&nbsp;cm içindeydi; IMU olmadan %72 ve %45. Base istasyonunun 7 ila 10&nbsp;km uzakta olduğu Nagoya'da IMU ile %65'i, IMU olmadan %58'i 1&nbsp;m içindeydi.</p>
-  <p class="limits">Henüz iyi yapamadıkları: şehir içinde, base istasyonu olsa da olmasa da, epokların yalnızca bir kısmında ambiguity çözer. Günlük konumlar için verdiği standart sapmalar fazla küçüktür. Tek frekansla PPP'nin doğruluğu santimetre düzeyinde kalır; tek frekanslı bazlar da yaklaşık 15&nbsp;km'den sonra güvenilir değildir. Canlı veri akışı desteklenmez.</p>
+  <p class="limits">Henüz iyi yapamadıkları: şehir içinde, base istasyonu olsa da olmasa da, epokların yalnızca bir kısmında ambiguity çözer. Sabit istasyonlar arasındaki bazlar için verdiği standart sapmalar fazla küçüktür. Tek frekansla PPP'nin doğruluğu santimetre düzeyinde kalır; tek frekanslı bazlar da yaklaşık 15&nbsp;km'den sonra güvenilir değildir. Canlı veri akışı desteklenmez.</p>
   <p><a href="https://github.com/PyGnssLab/pygnsslab/blob/main/studies/accuracy_matrix/README.md">Her hesap yöntemi, uydu sistemi ve sinyal aynı veriyle (İngilizce)</a></p>
   <p><a href="https://github.com/PyGnssLab/pygnsslab#validation">Bütün doğrulama sonuçları (İngilizce)</a></p>
 </section>
@@ -229,6 +229,7 @@ print(sol.summary(ref))</code></pre>
   position  X   4075580.2399  Y    931854.1260  Z   4801568.3240 m
             lat 49.144201143 deg  lon 12.878915110 deg  h 666.0184 m
   formal sigma  0.0006 0.0002 0.0007 m
+  realistic sigma  east 0.0013  north 0.0020  up 0.0041 m
   satellites per epoch: mean 17.0, min 13
   ambiguity resolution: 2852 epochs fixed (99.0 %), final position fixed
   difference to reference: E      0.3  N      1.4  U     -0.2 mm  (3D 1.4 mm)
