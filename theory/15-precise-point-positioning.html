@@ -305,7 +305,7 @@ r = P - model
 
 minute = obs.<span class="hljs-title function_ invoke__">select</span>(interval=<span class="hljs-number">60</span>)
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">run</span>(<span class="hljs-params">data=minute, **options</span>):
-    <span class="hljs-keyword">return</span> ppp(data, prod.<span class="hljs-property">ephemeris</span>, prod.<span class="hljs-property">antex</span>, prod.<span class="hljs-property">bias</span>, prod.<span class="hljs-property">erp</span>, config=PPPConfig(**options), gpt=vmf3, attitude=prod.<span class="hljs-property">attitude</span>)
+    <span class="hljs-keyword">return</span> ppp(data, prod.<span class="hljs-property">ephemeris</span>, prod.<span class="hljs-property">antex</span>, prod.<span class="hljs-property">bias</span>, prod.<span class="hljs-property">erp</span>, config=PPPConfig(**options), troposphere=vmf3, attitude=prod.<span class="hljs-property">attitude</span>)
 
 full = run()
 <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;complete model minus known coordinates, E N U [mm]:&quot;</span>, np.<span class="hljs-title function_ invoke__">round</span>(<span class="hljs-number">1e3</span> * full.<span class="hljs-title function_ invoke__">enu</span>(known)[-<span class="hljs-number">1</span>]))
