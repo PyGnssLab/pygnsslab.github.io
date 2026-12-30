@@ -820,18 +820,18 @@ rate = np.<span class="hljs-title function_ invoke__">sum</span>(u * (vs - np.<s
 drift = (eph.<span class="hljs-title function_ invoke__">state</span>(names, t, <span class="hljs-number">0.5</span>)[<span class="hljs-number">1</span>] - eph.<span class="hljs-title function_ invoke__">state</span>(names, t, -<span class="hljs-number">0.5</span>)[<span class="hljs-number">1</span>]) * C
 <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;sat   elevation   range rate   satellite clock   sum        software minus sum [mm/s]&quot;</span>)
 <span class="hljs-keyword">for</span> i, s <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(names):
-    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{s}</span><span class="hljs-subst">{np.degrees(np.arcsin(sinE[i])):<span class="hljs-number">9.1</span>f}</span><span class="hljs-subst">{rate[i]:<span class="hljs-number">15.4</span>f}</span><span class="hljs-subst">{-drift[i]:<span class="hljs-number">14.4</span>f}</span><span class="hljs-subst">{rate[i] - drift[i]:<span class="hljs-number">14.4</span>f}</span><span class="hljs-subst">{<span class="hljs-number">1e3</span> * (model[i] - rate[i] + drift[i]):<span class="hljs-number">12.3</span>f}</span>&quot;</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{s}</span><span class="hljs-subst">{np.degrees(np.arcsin(sinE[i])):<span class="hljs-number">9.1</span>f}</span><span class="hljs-subst">{rate[i]:<span class="hljs-number">15.4</span>f}</span><span class="hljs-subst">{-drift[i]:<span class="hljs-number">14.4</span>f}</span><span class="hljs-subst">{rate[i] - drift[i]:<span class="hljs-number">14.4</span>f}</span><span class="hljs-subst">{<span class="hljs-number">1e3</span> * (model[i] - rate[i] + drift[i]):<span class="hljs-number">12.2</span>f}</span>&quot;</span>)
 </code></pre>
 <pre class="output" tabindex="0"><code>sat   elevation   range rate   satellite clock   sum        software minus sum [mm/s]
-G20     66.4        94.9153        0.0005       94.9158      -0.001
-G30     83.1       -40.7259       -0.0023      -40.7282      -0.003
-G11     18.8       617.1745        0.0033      617.1778      -0.001
-G07     54.7       324.2238        0.0010      324.2248      -0.001
-G13     35.7      -494.0505       -0.0002     -494.0506       0.001
-G14     25.9      -607.3207       -0.0033     -607.3240       0.001
-G22     10.2      -674.0042        0.0028     -674.0015      -0.001
-G05     49.8      -356.2697        0.0009     -356.2688       0.002
-G09     22.1       563.7751       -0.0038      563.7712       0.001
+G20     66.4        94.9153        0.0005       94.9158       -0.00
+G30     83.1       -40.7259       -0.0023      -40.7282       -0.00
+G11     18.8       617.1745        0.0033      617.1778       -0.00
+G07     54.7       324.2238        0.0010      324.2248       -0.00
+G13     35.7      -494.0505       -0.0002     -494.0506        0.00
+G14     25.9      -607.3207       -0.0033     -607.3240        0.00
+G22     10.2      -674.0042        0.0028     -674.0015       -0.00
+G05     49.8      -356.2697        0.0009     -356.2688        0.00
+G09     22.1       563.7751       -0.0038      563.7712        0.00
 </code></pre>
 <h3 id="the-accuracy">The accuracy</h3>
 <p>A tracking loop measures the phase to about a millimetre. Over an interval of one second this gives a range rate of some mm/s, and (13.17) holds for the velocity, too. The formal model of the software
