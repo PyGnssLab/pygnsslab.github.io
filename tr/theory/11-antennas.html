@@ -440,7 +440,7 @@ bound of the phase error: 9.2 mm
 <ul>
 <li><strong>Ofsetin işaretini yanlış almak.</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4444em;"></span><span class="mord mathbf">u</span></span></span></span> iki durumda da uyduya bakıyorsa alıcı ofseti çıkarılır, uydu ofseti eklenir (11.2, 11.4).</li>
 <li><strong>Kuzey, doğu, yukarı ile doğu, kuzey, yukarı sırasını karıştırmak.</strong> ANTEX önce kuzeyi verir. Yatay ofsetler yalnızca birkaç milimetre olduğundan bu hata fark edilmez.</li>
-<li><strong>Anten tipini radomsuz yazmak</strong> ya da başlıkta yanlış tip kullanmak: yükseklikte santimetreler.</li>
+<li><strong>Anten tipini radomsuz yazmak</strong> ya da başlıkta yanlış tip kullanmak: yükseklikte santimetreler. Kalibrasyon dosyası tipi hiç tanımıyorsa hiçbir şey düzeltilmez: <code>igs20.atx</code> dosyasında L1'in faz merkezi ARP'nin 9 cm üstündedir (512 antenin medyanı), %5'inde 15 cm'den fazla. Yazılım uyarır.</li>
 <li><strong>Anten yüksekliğini yanlış noktaya ölçmek,</strong> örneğin ARP'nin yüksekliği yerine eğik yükseklik ya da faz merkezinin yüksekliği.</li>
 <li><strong>Uydu antenlerini, ürünlerinkinden farklı bir dosya sürümünden almak:</strong> tam sayı ambiguity elde edilemez.</li>
 <li><strong>Wind-up'ı kodda da düzeltmek.</strong> Yalnızca fazı etkiler.</li>
